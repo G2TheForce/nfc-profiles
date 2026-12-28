@@ -29,7 +29,7 @@ button.go{background:var(--red);color:var(--onred)}button:disabled{opacity:.5;cu
 .colors{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px}.colors label{display:flex;align-items:center;gap:7px;min-height:44px;cursor:pointer;font-size:15px}.colors input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}.colors i{width:28px;height:28px;border-radius:50%;border:2px solid var(--bg)}.colors :checked+i{outline:3px solid var(--red)}.colors :focus-visible+i{outline:3px solid var(--ink)}
 #have button{min-height:44px;font-size:15px}
 .lay{display:flex;gap:8px;align-items:center;margin-bottom:8px}.lay .n{flex:1}.lay input{margin:0}.lay.off input,.lay.off .n b{opacity:.7}.lay small{display:block;font-size:14px;color:var(--mute);font-weight:400}.lay .t{min-width:72px;padding-inline:10px}
-#screen{height:600px;overflow:auto;border-radius:24px;border:8px solid #0c0e11;background:#fff;margin-top:12px;contain:paint}
+#screen{height:600px;overflow:auto;border-radius:24px;border:8px solid #0c0e11;background:#fff;margin-top:12px;contain:paint;--vh:584px}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .icons{display:flex;gap:8px;overflow-x:auto;padding:3px}.icons button{flex:none;width:50px;height:50px;padding:0;display:grid;place-items:center;border-radius:50%}.icons button.on{background:var(--ink);color:var(--bg)}.icons [aria-expanded=true]{outline:3px solid var(--red)}
 .group{margin:0 0 26px}.group h2{font-size:20px;margin-bottom:8px}
@@ -91,6 +91,8 @@ button.x{padding:0;width:46px;font-size:22px}
 <label>Photo<input id="photo" type="file" accept="image/*"></label>
 <label>Logo<input id="logo" type="file" accept="image/*"></label>
 <label>Cover photo<input id="cover" type="file" accept="image/*"></label>
+<label>Page background image<input id="bg" type="file" accept="image/*"></label>
+<label>Background strength<select id="bgtone"><option value="soft">Soft</option><option value="" selected>Medium</option><option value="strong">Strong</option></select></label>
 <label>Gallery photos<input id="gallery" type="file" accept="image/*" multiple></label>
 <label class="wide">PDF (menu, portfolio, brochure)<input id="pdfs" type="file" accept="application/pdf" multiple></label>
 <div class="bar wide" id="have"></div>
@@ -108,12 +110,12 @@ button.x{padding:0;width:46px;font-size:22px}
 <script>
 {
 const T = window.ProfileThemes, $ = id => document.getElementById(id), BASE = 'https://g2theforce.github.io/nfc-profiles/';
-const TEXT = ['name','slug','role','company','tagline','about','phone','whatsapp','viber','email','website','address','dept','cred','badge','phone2','telegram','messenger','email2','booking','map'];
+const TEXT = ['name','slug','role','company','tagline','about','phone','whatsapp','viber','email','website','address','dept','cred','badge','phone2','telegram','messenger','email2','booking','map','bgtone'];
 const GH = window.DeskGitHub || null; // set only in the version hosted on GitHub Pages
 let TAKEN = ['bipin-gurung','ishori-thapa-kc','desk'];
 const SAMPLE = {name:'Aarati Sharma',role:'Interior designer',company:'Ghar Studio',tagline:'Homes that feel like you.',phone:'98XXXXXXXX',whatsapp:'9800005550',email:'hello@example.com',address:'Jhamsikhel, Lalitpur',social:{facebook:'example',instagram:'example',tiktok:'example'}};
 let color = '', theme = 'himal', db = null, assets = null, saver = null, orders = null, editing = null, slugTouched = false, busy = false;
-let held = {photo:null, logo:null, cover:null, gallery:[], files:[]}; // stored files of the order being edited
+let held = {photo:null, logo:null, cover:null, bg:null, gallery:[], files:[]}; // stored files of the order being edited
 let shots = []; // object URLs of newly picked gallery photos
 let local = {}; // object URLs for files picked but not yet saved
 
@@ -266,7 +268,7 @@ const read = () => {
 };
 const fileUrl = id => GH ? BASE + editing + '/' + id : '/_blob/' + id;
 // True once anything at all is filled in; the theme and the page link alone don't count.
-const hasAny = o => Object.keys(o).some(k => !['theme','slug','color','layout'].includes(k)) || !!(held.photo || held.logo || held.cover || held.gallery.length || $('cover').files[0] || $('gallery').files.length || held.files.length || $('photo').files[0] || $('logo').files[0] || $('pdfs').files.length);
+const hasAny = o => Object.keys(o).some(k => !['theme','slug','color','layout','bgtone'].includes(k)) || !!(held.photo || held.logo || held.cover || held.bg || $('bg').files[0] || held.gallery.length || $('cover').files[0] || $('gallery').files.length || held.files.length || $('photo').files[0] || $('logo').files[0] || $('pdfs').files.length);
 // Uses the typed page link, or makes one from whatever is known, and adds a number if it is taken.
 function pickSlug(o) {
   const base = slugify(o.slug || '') || slugify(o.name || '') || slugify(o.company || '') || slugify((o.email || '').split('@')[0]) || 'card-' + Math.random().toString(36).slice(2, 7);
@@ -277,7 +279,7 @@ const blob = f => f ? fileUrl(f.id) : '';
 function preview() {
   markSocial();
   const o = read(); drawLayout(); const empty = !hasAny(o), d = empty ? {...SAMPLE, layout:o.layout} : o;
-  d.photo = local.photo || blob(held.photo); d.logo = local.logo || blob(held.logo); d.cover = local.cover || blob(held.cover); d.gallery = [...held.gallery.map(blob), ...shots];
+  d.photo = local.photo || blob(held.photo); d.logo = local.logo || blob(held.logo); d.cover = local.cover || blob(held.cover); d.bg = local.bg || blob(held.bg); d.gallery = [...held.gallery.map(blob), ...shots];
   d.files = [...held.files.map(f => ({label:f.label, src:'#'})), ...[...$('pdfs').files].map(f => ({label:f.name.replace(/\.pdf$/i,''), src:'#'}))];
   const shown = [...$('reels').children].filter(r => val(r,'url'));
   if (d.reels) d.reels = d.reels.map((r, i) => ({...r, cover:shown[i].url || (r.cover ? fileUrl(r.cover) : '')}));
@@ -294,7 +296,7 @@ $('form').addEventListener('input', e => {
   if (e.target.id === 'slug') slugTouched = true;
   if (e.target.id === 'name' && !slugTouched) $('slug').value = slugify($('name').value);
   if (e.target.id === 'gallery') pickMany(e.target, GAL);
-  if (['photo','logo','cover'].includes(e.target.id)) {
+  if (['photo','logo','cover','bg'].includes(e.target.id)) {
     const k = e.target.id; picked(e.target, SIZE[k], u => { if (local[k]) URL.revokeObjectURL(local[k]); local[k] = u; });
   }
   if (e.target.id === 'pdfs') for (const f of e.target.files) raw(f).catch(x => say(x.message));
@@ -311,7 +313,7 @@ function fill(o, ed = o?.slug || null) {
   for (const k of ['videos','reels','sections','links','others']) $(k).replaceChildren();
   openSocial(null);
   for (const k in local) if (local[k]) URL.revokeObjectURL(local[k]);
-  shots.forEach(u => URL.revokeObjectURL(u)); shots = []; local = {}; held = {photo:o?.photo||null, logo:o?.logo||null, cover:o?.cover||null, gallery:[...(o?.gallery||[])], files:[...(o?.files||[])]};
+  shots.forEach(u => URL.revokeObjectURL(u)); shots = []; local = {}; held = {photo:o?.photo||null, logo:o?.logo||null, cover:o?.cover||null, bg:o?.bg||null, gallery:[...(o?.gallery||[])], files:[...(o?.files||[])]};
   if (o) {
     for (const k of TEXT) $(k).value = o[k] || '';
     for (const k in T.SOCIAL) $('s-'+k).value = o.social?.[k] || '';
@@ -324,7 +326,7 @@ function fill(o, ed = o?.slug || null) {
 function showHeld() {
   const box = $('have'); box.replaceChildren();
   const add = (text, drop) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = text + ' ×'; b.setAttribute('aria-label', 'Remove ' + text); b.onclick = () => { drop(); showHeld(); preview(); }; box.append(b); };
-  for (const [k, n] of [['photo','Photo'],['logo','Logo'],['cover','Cover photo']]) if (held[k]) add(n, () => { held[k] = null; });
+  for (const [k, n] of [['photo','Photo'],['logo','Logo'],['cover','Cover photo'],['bg','Page background']]) if (held[k]) add(n, () => { held[k] = null; });
   held.gallery.forEach((g, i) => add('Gallery ' + (i+1), () => held.gallery.splice(i, 1)));
   held.files.forEach((f, i) => add(f.label, () => held.files.splice(i, 1)));
 }
@@ -362,7 +364,7 @@ async function make(file, max, type) {
   g.drawImage(img, 0, 0, c.width, c.height); img.close?.();
   return new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no({message:'"' + file.name + '" could not be prepared. Try another photo.'}), type, .88));
 }
-const SIZE = {photo:[1200,'image/jpeg'], logo:[500,'image/png'], reel:[1000,'image/jpeg'], cover:[1400,'image/jpeg'], gallery:[1400,'image/jpeg']};
+const SIZE = {photo:[1200,'image/jpeg'], logo:[500,'image/png'], reel:[1000,'image/jpeg'], cover:[1400,'image/jpeg'], gallery:[1400,'image/jpeg'], bg:[1600,'image/jpeg']};
 // Opens a picked picture at once, so a bad file is reported right away and by name.
 async function picked(input, size, done) {
   const f = input.files[0]; done(''); if (!f) return;
@@ -392,7 +394,8 @@ async function deploy(o) {
   busy = true; $('save').disabled = true; say('Building the page...');
   const slug = o.slug, isNew = !editing, url = BASE + slug + '/', out = {}, put = (n, c) => { out[slug + '/' + n] = c; };
   try {
-    if (held.cover) o.cover = held.cover.id; o.gallery = held.gallery.map(g => g.id);
+    if (held.cover) o.cover = held.cover.id; if (held.bg) o.bg = held.bg.id;
+    if ($('bg').files[0]) put(o.bg = 'bg.jpg', await shrink($('bg').files[0], ...SIZE.bg)); o.gallery = held.gallery.map(g => g.id);
     if (held.photo) o.photo = held.photo.id; if (held.logo) o.logo = held.logo.id;
     if ($('photo').files[0]) put(o.photo = 'photo.jpg', await shrink($('photo').files[0], ...SIZE.photo));
     if ($('logo').files[0]) put(o.logo = 'logo.png', await shrink($('logo').files[0], ...SIZE.logo));
@@ -434,7 +437,7 @@ async function watch(slug, html) {
 async function refresh() {
   const s = await GH.load(); TAKEN = s.folders;
   orders = s.orders.map(o => ({...o, live:true, status:waiting.has(o.slug) ? 'wait' : 'live',
-    photo:o.photo && {id:o.photo, label:'photo'}, logo:o.logo && {id:o.logo, label:'logo'}, cover:o.cover && {id:o.cover, label:'cover'}, gallery:(o.gallery||[]).map(g => ({id:g, label:'gallery'})), files:(o.files||[]).map(f => ({id:f.file, label:f.label}))})).sort((a,b) => T.named(a).name.localeCompare(T.named(b).name));
+    photo:o.photo && {id:o.photo, label:'photo'}, logo:o.logo && {id:o.logo, label:'logo'}, cover:o.cover && {id:o.cover, label:'cover'}, bg:o.bg && {id:o.bg, label:'background'}, gallery:(o.gallery||[]).map(g => ({id:g, label:'gallery'})), files:(o.files||[]).map(f => ({id:f.file, label:f.label}))})).sort((a,b) => T.named(a).name.localeCompare(T.named(b).name));
   drawList();
 }
 $('form').addEventListener('submit', async e => {
@@ -451,11 +454,12 @@ $('form').addEventListener('submit', async e => {
   if (GH) return deploy(o);
   busy = true; $('save').disabled = true; say('Saving...');
   try {
-    const next = {cover:held.cover, gallery:[...held.gallery], photo:held.photo, logo:held.logo, files:[...held.files]};
+    const next = {bg:held.bg, cover:held.cover, gallery:[...held.gallery], photo:held.photo, logo:held.logo, files:[...held.files]};
     if (assets) {
       const up = async (b, label) => ({id:(await assets.upload(b)).id, label});
       if ($('photo').files[0]) next.photo = await up(await shrink($('photo').files[0], ...SIZE.photo), 'photo');
       if ($('logo').files[0]) next.logo = await up(await shrink($('logo').files[0], ...SIZE.logo), 'logo');
+      if ($('bg').files[0]) next.bg = await up(await shrink($('bg').files[0], ...SIZE.bg), 'background');
       if ($('cover').files[0]) next.cover = await up(await shrink($('cover').files[0], ...SIZE.cover), 'cover');
       for (const [id, fs] of newPics()) for (const f of fs) o.sections.find(s => s.id === id).photos.push((await assets.upload(await shrink(f, ...SIZE.gallery))).id);
       for (const f of $('gallery').files) next.gallery.push(await up(await shrink(f, ...SIZE.gallery), 'gallery'));
@@ -463,7 +467,7 @@ $('form').addEventListener('submit', async e => {
       for (const [i, r] of rows.entries()) { const f = r.querySelector('.cover').files[0]; if (f) o.reels[i].cover = (await assets.upload(await shrink(f, ...SIZE.reel))).id; }
       for (const f of $('pdfs').files) next.files.push(await up(f, f.name.replace(/\.pdf$/i,'')));
     }
-    if (next.cover) o.cover = next.cover; if (next.gallery.length) o.gallery = next.gallery;
+    if (next.bg) o.bg = next.bg; if (next.cover) o.cover = next.cover; if (next.gallery.length) o.gallery = next.gallery;
     if (next.photo) o.photo = next.photo; if (next.logo) o.logo = next.logo; if (next.files.length) o.files = next.files;
     const ref = db.doc('orders/' + o.slug), old = await ref.get();
     if (!editing && old.exists) throw {message:'That page link is already in use. Try another.'};
@@ -500,7 +504,7 @@ function drawList() {
   }
 }
 // Keeps a half-filled form when the page is updated while open.
-const draft = () => ({ed:editing, o:{...read(), ...(held.photo && {photo:held.photo}), ...(held.logo && {logo:held.logo}), ...(held.cover && {cover:held.cover}), gallery:held.gallery, files:held.files}});
+const draft = () => ({ed:editing, o:{...read(), ...(held.photo && {photo:held.photo}), ...(held.logo && {logo:held.logo}), ...(held.cover && {cover:held.cover}), ...(held.bg && {bg:held.bg}), gallery:held.gallery, files:held.files}});
 const start = s => { const o = s?.o; fill(o && (o.name || o.slug || Object.keys(o).length > 3) ? o : null, s?.ed || null); };
 const hot = window.claude?.hot; hot?.snapshot?.(draft);
 if (hot?.ready) { fill(null); hot.ready(start); } else start(hot?.data);

@@ -31,17 +31,18 @@ const ROOT = path.resolve(opt('--out') || path.join(__dirname, '..'));
   const photo = o.photo && input(o.photo), logo = o.logo && input(o.logo), html = o.html && input(o.html);
   const files = (o.files || []).map(f => ({ label: f.label || path.basename(f.file), from: input(f.file), src: path.basename(f.file).toLowerCase().replace(/[^a-z0-9.]+/g, '-') }));
   const covers = (o.reels || []).map(r => r.cover && input(r.cover));
-  const cover = o.cover && input(o.cover), gallery = (o.gallery || []).map(input);
+  const cover = o.cover && input(o.cover), bg = o.bg && input(o.bg), gallery = (o.gallery || []).map(input);
   const pics = (o.sections || []).map(s => (s.photos || []).map(input));
   const taken = new Set(['index.html', 'contact.vcf', 'qr.png', 'qr.svg', 'photo.jpg', 'logo.png']);
-  for (const f of files) { if (taken.has(f.src) || /^(reel|gallery|sec)-|^cover\.jpg$/.test(f.src)) fail('file name clashes: ' + f.src); taken.add(f.src); }
+  for (const f of files) { if (taken.has(f.src) || /^(reel|gallery|sec)-|^(cover|bg)\.jpg$/.test(f.src)) fail('file name clashes: ' + f.src); taken.add(f.src); }
 
   const url = BASE + o.slug + '/';
   fs.mkdirSync(dir, { recursive: true });
-  const d = { ...o, qr: 'qr.png', photo: photo && 'photo.jpg', logo: logo && 'logo.png', files, sections: (o.sections || []).map((s, i) => s.photos ? { ...s, photos: pics[i].map((p, j) => `sec-${i + 1}-${j + 1}.jpg`) } : s), cover: cover && 'cover.jpg', gallery: gallery.map((g, i) => `gallery-${i + 1}.jpg`), reels: (o.reels || []).map((r, i) => ({ ...r, cover: covers[i] && `reel-${i + 1}.jpg` })) };
+  const d = { ...o, qr: 'qr.png', photo: photo && 'photo.jpg', logo: logo && 'logo.png', files, sections: (o.sections || []).map((s, i) => s.photos ? { ...s, photos: pics[i].map((p, j) => `sec-${i + 1}-${j + 1}.jpg`) } : s), bg: bg && 'bg.jpg', cover: cover && 'cover.jpg', gallery: gallery.map((g, i) => `gallery-${i + 1}.jpg`), reels: (o.reels || []).map((r, i) => ({ ...r, cover: covers[i] && `reel-${i + 1}.jpg` })) };
   // Re-encoding also drops location and camera data from the photo.
   if (photo) await sharp(photo).rotate().resize(1000, 1200, { fit: 'inside', withoutEnlargement: true }).flatten({ background: '#fff' }).jpeg({ quality: 82 }).toFile(path.join(dir, 'photo.jpg'));
   if (logo) await sharp(logo).rotate().resize(400, 200, { fit: 'inside', withoutEnlargement: true }).png().toFile(path.join(dir, 'logo.png'));
+  if (bg) await sharp(bg).rotate().resize(1600, 1600, { fit: 'inside', withoutEnlargement: true }).flatten({ background: '#fff' }).jpeg({ quality: 78 }).toFile(path.join(dir, 'bg.jpg'));
   if (cover) await sharp(cover).rotate().resize(1400, 1000, { fit: 'inside', withoutEnlargement: true }).flatten({ background: '#fff' }).jpeg({ quality: 82 }).toFile(path.join(dir, 'cover.jpg'));
   for (const [i, g] of gallery.entries()) await sharp(g).rotate().resize(1400, 1400, { fit: 'inside', withoutEnlargement: true }).flatten({ background: '#fff' }).jpeg({ quality: 82 }).toFile(path.join(dir, `gallery-${i + 1}.jpg`));
   for (const [i, l] of pics.entries()) for (const [j, p] of l.entries()) await sharp(p).rotate().resize(1400, 1400, { fit: 'inside', withoutEnlargement: true }).flatten({ background: '#fff' }).jpeg({ quality: 82 }).toFile(path.join(dir, `sec-${i + 1}-${j + 1}.jpg`));
@@ -57,9 +58,9 @@ const ROOT = path.resolve(opt('--out') || path.join(__dirname, '..'));
   await QR.toFile(path.join(dir, 'qr.svg'), url, { ...q, type: 'svg' });
 
   fs.mkdirSync(path.dirname(record), { recursive: true });
-  const keep = ['slug', 'name', 'role', 'company', 'tagline', 'about', 'phone', 'whatsapp', 'viber', 'email', 'website', 'address', 'map', 'social', 'links', 'videos', 'reels', 'sections', 'layout', 'others', 'photo', 'logo', 'cover', 'gallery', 'files', 'own', 'color', 'theme', 'cred', 'dept', 'badge', 'phone2', 'email2', 'telegram', 'messenger', 'booking'];
+  const keep = ['slug', 'name', 'role', 'company', 'tagline', 'about', 'phone', 'whatsapp', 'viber', 'email', 'website', 'address', 'map', 'social', 'links', 'videos', 'reels', 'sections', 'layout', 'others', 'bg', 'bgtone', 'photo', 'logo', 'cover', 'gallery', 'files', 'own', 'color', 'theme', 'cred', 'dept', 'badge', 'phone2', 'email2', 'telegram', 'messenger', 'booking'];
   // The record names the built files, so the order desk can load it again.
-  const r = { ...o, photo: d.photo, logo: d.logo, cover: d.cover, gallery: d.gallery, sections: d.sections, own: !!html, files: files.map(f => ({ label: f.label, file: f.src })), reels: d.reels.map(({ cover, ...x }) => cover ? { ...x, cover } : x) };
+  const r = { ...o, photo: d.photo, logo: d.logo, bg: d.bg, cover: d.cover, gallery: d.gallery, sections: d.sections, own: !!html, files: files.map(f => ({ label: f.label, file: f.src })), reels: d.reels.map(({ cover, ...x }) => cover ? { ...x, cover } : x) };
   fs.writeFileSync(record, JSON.stringify(Object.fromEntries(keep.filter(k => r[k] && r[k].length !== 0).map(k => [k, r[k]])), null, 2) + '\n');
   const all = fs.readdirSync(path.dirname(record)).filter(f => f.endsWith('.json')).map(f => JSON.parse(fs.readFileSync(path.join(path.dirname(record), f), 'utf8')));
   fs.writeFileSync(path.join(path.dirname(record), 'LIST.md'), T.list(all, BASE));

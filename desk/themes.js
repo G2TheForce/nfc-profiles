@@ -55,7 +55,7 @@
   const petals = (n, d, r) => Array.from({ length: n }, (_, i) => `<path d="${d}" transform="rotate(${i * 360 / n})"/>`).join('');
   const THEMES = {
     himal: {
-      name: 'Himal', note: 'साँझको हिमाल, शान्त र न्यानो', bar: '#f6a57a',
+      name: 'Himal', bg: '#fff7ec', note: 'साँझको हिमाल, शान्त र न्यानो', bar: '#f6a57a',
       fonts: 'family=Yeseva+One&family=Mukta:wght@400;600;700',
       art: `<svg class="art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="hs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9785f"/><stop offset="1" stop-color="#fbd3a1"/></linearGradient></defs><path fill="url(#hs)" d="M0 0h400v300H0z"/><circle cx="292" cy="92" r="34" fill="#fff1d0"/><path fill="#d98d86" d="M0 205l58-46 40 26 62-78 48 58 36-32 60 62 44-34 52 40v99H0z"/><path fill="#fff4e6" d="M160 107l-31 39 17-6 12 9 13-10 20 7zM244 133l-21 19 13-2 9 7 10-6 9 2z"/><path fill="#8a5270" d="M0 238l70-50 66 48 70-62 72 60 56-38 66 46v58H0z"/><path fill="#3d2b4f" d="M0 268c60-34 110-18 170-6s130-34 230-8v46H0z"/></svg>`,
       css: `.np{background:#fff7ec;color:#33233f;--a:#3d2b4f;--on:#fff7ec;--line:#ecd6c2;--soft:#fbe6d0;font-family:Mukta,system-ui,sans-serif}
@@ -63,16 +63,16 @@
 .np .face{border:5px solid #fff7ec;border-radius:50%}.np .main{border-radius:99px}.np .row{border-bottom:1px solid var(--line)}.np .row i{background:var(--soft);border-radius:50%}`
     },
     neon: {
-      name: 'Neon', note: 'भविष्यको प्रविधि जस्तो, अँध्यारो', bar: '#03110f',
+      name: 'Neon', bg: '#03110f', note: 'भविष्यको प्रविधि जस्तो, अँध्यारो', bar: '#03110f',
       fonts: 'family=Oxanium:wght@500;700&family=Mukta:wght@400;600',
       art: `<svg class="art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#03110f" d="M0 0h400v300H0z"/><g fill="none" stroke="#0a2c27"><path d="M0 230h400M0 246h400M0 268h400M0 298h400M200 218L-120 300M200 218L0 300M200 218L110 300M200 218V300M200 218L290 300M200 218L400 300M200 218L520 300"/></g><g fill="none" stroke="var(--a,#2fe6c0)"><circle cx="200" cy="124" r="88" stroke-width="2" stroke-dasharray="120 24 8 24"/><circle cx="200" cy="124" r="104" stroke="#167a69" stroke-dasharray="2 10" stroke-width="6"/><path d="M20 60h46l14 14M380 60h-46l-14 14M20 188h40l12-12M380 188h-40l-12-12"/></g></svg>`,
-      css: `.np{background:#03110f;color:#e2fff8;--a:#2fe6c0;--on:#03110f;--line:#124239;--soft:#08241f;font-family:Mukta,system-ui,sans-serif}
+      css: `.np{background:#03110f;color:#e2fff8;--a:#2fe6c0;--on:#03110f;--line:#124239;--soft:#08241f;--f:#08241f;font-family:Mukta,system-ui,sans-serif}
 .np h1{font-family:Oxanium,system-ui,sans-serif;font-weight:700}.np .hero{padding-top:54px}.np .art{height:300px}
 .np .face{width:140px;height:140px;border-radius:50%;margin-bottom:56px}.np .main,.np .side{border-radius:0;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
-.np .rows{display:grid;gap:8px}.np .cover~.who{padding-top:22px}.np .foot{background:var(--soft);color:inherit;border-top:2px solid var(--a)}.np .row{background:var(--soft);border-left:3px solid var(--a);padding-inline:14px}.np .row i{color:var(--a)}`
+.np .rows{display:grid;gap:8px}.np .cover~.who{padding-top:22px}.np .foot{color:inherit;border-top:2px solid var(--a)}.np .row{background:var(--soft);border-left:3px solid var(--a);padding-inline:14px}.np .row i{color:var(--a)}`
     },
     executive: {
-      name: 'Executive', note: 'ठूलो फोटो, सफा सेतो, अफिसका लागि', bar: '#ffffff',
+      name: 'Executive', bg: '#ffffff', note: 'ठूलो फोटो, सफा सेतो, अफिसका लागि', bar: '#ffffff',
       fonts: 'family=Newsreader:opsz,wght@6..72,500&family=Mukta:wght@400;600;700',
       art: '',
       css: `.np{background:#fff;color:#14181c;--a:#7a1730;--on:#fff;--line:#dcdfe2;--soft:#f3f1f1;font-family:Mukta,system-ui,sans-serif}
@@ -81,7 +81,7 @@
 .np .logo{left:24px;right:auto}.np .cover{position:static}.np .cover~.face{width:132px;height:150px;aspect-ratio:auto;margin:-75px 0 0 24px;font-size:46px;position:relative;border:4px solid #fff}.np .main{border-radius:4px}.np .side{border-radius:4px}.np .about{text-align:left}.np .row{border-top:1px solid var(--line)}.np .row i{color:var(--a)}`
     },
     mandala: {
-      name: 'Mandala', note: 'सिन्दूर र सयपत्री, नेपाली परम्परा', bar: '#b3151f',
+      name: 'Mandala', bg: '#fff3d6', note: 'सिन्दूर र सयपत्री, नेपाली परम्परा', bar: '#b3151f',
       fonts: 'family=Yatra+One&family=Mukta:wght@400;600;700',
       art: `<svg class="art" viewBox="-200 -170 400 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="var(--a,#b3151f)" d="M-200-170h400v340h-400z"/><g fill="#000" fill-opacity=".2">${petals(16, 'M0-100C26-130 22-168 0-196C-22-168-26-130 0-100', 0)}</g><g fill="#f7a21b">${petals(20, 'M0-84C13-100 11-118 0-130C-11-118-13-100 0-84', 0)}</g><g fill="#ffd873">${petals(20, 'M0-80C6-88 6-96 0-104C-6-96-6-88 0-80', 0)}</g><circle r="80" fill="#fff3d6"/></svg>`,
       css: `.np{background:#fff3d6;color:#4a0d12;--a:#b3151f;--on:#fff3d6;--line:#efcf94;--soft:#ffe3a6;font-family:Mukta,system-ui,sans-serif}
@@ -89,7 +89,7 @@
 .np .face{width:144px;height:144px;border-radius:50%;margin-bottom:116px}.np .main,.np .side{border-radius:14px}.np .row{border-bottom:2px dotted #e0ab4e}.np .row i{background:#f7a21b;border-radius:50% 50% 50% 0}`
     },
     bazaar: {
-      name: 'Bazaar', note: 'चम्किलो रङ, पसल र क्रिएटरका लागि', bar: '#ffd21f',
+      name: 'Bazaar', bg: '#ffd21f', note: 'चम्किलो रङ, पसल र क्रिएटरका लागि', bar: '#ffd21f',
       fonts: 'family=Baloo+2:wght@700;800&family=Mukta:wght@400;600;700',
       art: `<svg class="art" viewBox="0 0 400 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#ffd21f" d="M0 0h400v260H0z"/><circle cx="40" cy="60" r="78" fill="#ff5c8a"/><path fill="#1747d1" d="M400 0v170A170 170 0 0 1 230 0z"/><path fill="#ff7a2f" d="M0 260v-70h70v70z"/><path fill="#fff" d="M330 260a35 35 0 0 1 70 0z"/></svg>`,
       css: `.np{background:#ffd21f;color:#141a33;--a:#1747d1;--on:#fff;--line:#141a33;--soft:#fff;font-family:Mukta,system-ui,sans-serif}
@@ -119,7 +119,8 @@
 .np .about{padding:14px 24px 4px;white-space:pre-line;text-align:center}.np .rows{padding:12px 20px}
 .np .row{display:flex;align-items:center;gap:14px;min-height:62px;padding-block:9px;color:inherit;text-decoration:none}.np .row i{flex:none;width:42px;height:42px;display:grid;place-items:center;font-style:normal}.np .row span{min-width:0}.np .row b,.np .row small{display:block;line-height:1.3}.np .row small{font-size:14px;opacity:.82}
 .np .social{display:flex;gap:8px;overflow-x:auto;margin-inline:-20px;padding:3px 20px 10px}.np .social a{flex:0 0 72px;color:inherit;text-decoration:none;text-align:center;font-size:14px;font-weight:600}.np .social i{font-style:normal;font-weight:700;font-size:21px;width:54px;height:54px;margin:0 auto 5px;display:grid;place-items:center;border-radius:50%;background:var(--a);color:var(--on)}
-.np .foot{background:var(--a);color:var(--on);padding:26px 20px calc(18px + env(safe-area-inset-bottom,0px));font-size:15px;line-height:1.45}
+.np .bg{position:sticky;top:0;flex:none;height:var(--vh,100vh);margin-bottom:calc(-1*var(--vh,100vh));overflow:hidden}.np .bg img,.np .bg span{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.np .hero.plain{padding-top:64px}.np .plain .face{margin-bottom:16px}.np.hasbg .foot{background:color-mix(in srgb,var(--f,var(--a)) 90%,transparent)}
+.np .foot{background:var(--f,var(--a));color:var(--on);padding:26px 20px calc(18px + env(safe-area-inset-bottom,0px));font-size:15px;line-height:1.45}
 .np .fhead{display:flex;justify-content:space-between;align-items:center;gap:18px}.np .fhead>:only-child{margin-inline:0 auto}.np .fname{display:block;font-size:19px;line-height:1.25;margin-bottom:3px}.np .fhead p{font-size:14px;opacity:.88}
 .np .qr{flex:none;margin:0;text-align:center;font-size:13px}.np .qr img{display:block;width:108px;height:108px;border-radius:8px;background:#fff;margin-bottom:4px}.np .fhead>.qr:only-child{margin-inline:auto}
 .np .foot dl{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:dense;gap:12px 18px;margin:20px 0 0;padding-top:18px;border-top:1px solid color-mix(in srgb,currentColor 28%,transparent)}.np .foot dl div{min-width:0}.np .foot .long{grid-column:1/-1}.np .foot dt{font-size:13px;opacity:.82}.np .foot dd{margin:0}.np .foot a{display:inline-block;padding:2px 0;color:inherit;text-decoration:none;font-weight:600}.np .foot a:hover{text-decoration:underline}
@@ -226,7 +227,9 @@
     const code = qr ? `<figure class="qr"><img src="${esc(d.qr)}" alt="QR code for this profile" width="108" height="108"><figcaption>Scan to open</figcaption></figure>` : '';
     const footer = !foot && !qr ? '' : `<footer class="foot"><div class="fhead">${foot ? `<div><b class="fname">${esc(d.name)}</b>${sub ? `<p>${esc(sub)}</p>` : ''}</div>` : ''}${code}</div>${foot && lines.length ? `<dl>${lines.map(l => `<div${String(l.v).length > 19 ? ' class="long"' : ''}><dt>${l.label}</dt><dd><a href="${esc(l.href)}"${/^https?:/.test(l.href) ? ' target="_blank" rel="noopener"' : ''}>${esc(l.v)}</a></dd></div>`).join('')}</dl>` : ''}${foot ? `<p class="legal">© ${new Date().getFullYear()} ${esc(d.company || d.name)}</p>` : ''}</footer>`;
     const c = color(theme, d.color);
-    return `<div class="np" style="--a:${c[1]};--on:${c[2]}"><main class="card"><header class="hero">${d.cover ? `<img class="art cover" src="${esc(d.cover)}" alt="">` : t.art}${d.logo ? `<img class="logo" src="${esc(d.logo)}" alt="${esc(d.company || 'Logo')}">` : ''}${d.photo ? `<img class="face" src="${esc(d.photo)}" alt="${esc(d.name)}">` : `<div class="face" aria-hidden="true">${esc(initials)}</div>`}<div class="who"><h1>${esc(d.name)}${d.cred ? `<small>, ${esc(d.cred)}</small>` : ''}</h1>${sub ? `<p class="role">${esc(sub)}</p>` : ''}${d.tagline ? `<p class="tag">${esc(d.tagline)}</p>` : ''}${d.badge ? `<span class="badge">${esc(d.badge)}</span>` : ''}</div></header>
+    // Whole-page picture under a tint of the theme's own background, strong enough to keep text readable.
+    const tint = { soft: 88, strong: 66 }[d.bgtone] || 78, plain = d.bg && !d.cover && t.art;
+    return `<div class="np${d.bg ? ' hasbg' : ''}" style="--a:${c[1]};--on:${c[2]}">${d.bg ? `<div class="bg" aria-hidden="true"><img src="${esc(d.bg)}" alt=""><span style="background:${t.bg};opacity:${tint / 100}"></span></div>` : ''}<main class="card"><header class="hero${plain ? ' plain' : ''}">${plain ? '' : d.cover ? `<img class="art cover" src="${esc(d.cover)}" alt="">` : t.art}${d.logo ? `<img class="logo" src="${esc(d.logo)}" alt="${esc(d.company || 'Logo')}">` : ''}${d.photo ? `<img class="face" src="${esc(d.photo)}" alt="${esc(d.name)}">` : `<div class="face" aria-hidden="true">${esc(initials)}</div>`}<div class="who"><h1>${esc(d.name)}${d.cred ? `<small>, ${esc(d.cred)}</small>` : ''}</h1>${sub ? `<p class="role">${esc(sub)}</p>` : ''}${d.tagline ? `<p class="tag">${esc(d.tagline)}</p>` : ''}${d.badge ? `<span class="badge">${esc(d.badge)}</span>` : ''}</div></header>
 <div class="acts"><a class="main" href="contact.vcf">Save contact</a><button class="side" type="button" data-share>Share</button></div>
 ${sections}<div class="gap"></div>${footer}</main></div>`;
   }
