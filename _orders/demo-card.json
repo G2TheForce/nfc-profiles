@@ -1,0 +1,21 @@
+{
+  "slug": "demo-card",
+  "name": "Aarati Sharma",
+  "role": "Interior designer",
+  "company": "Demo Studio",
+  "tagline": "This is a sample NFC profile page.",
+  "about": "All details on this page are made up, to show how a finished card looks.",
+  "phone": "+977 9800000000",
+  "whatsapp": "+977 9800000000",
+  "viber": "+977 9800000000",
+  "email": "hello@example.com",
+  "website": "example.com",
+  "address": "Lalitpur, Nepal",
+  "links": [
+    {
+      "label": "Book a visit",
+      "url": "https://example.com"
+    }
+  ],
+  "theme": "himal"
+}

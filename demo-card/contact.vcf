@@ -1,0 +1,12 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Sharma;Aarati;;;
+FN:Aarati Sharma
+ORG:Demo Studio
+TITLE:Interior designer
+TEL;TYPE=CELL:+9779800000000
+EMAIL:hello@example.com
+ADR;TYPE=WORK:;;Lalitpur\, Nepal;;;;
+URL:https://example.com
+URL:https://g2theforce.github.io/nfc-profiles/demo-card/
+END:VCARD
