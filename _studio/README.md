@@ -1,0 +1,21 @@
+# Profile studio
+
+Turns an order (customer details, files, theme) into a profile page, contact file and QR code.
+
+- `themes.js`: the five themes (`himal`, `neon`, `executive`, `mandala`, `bazaar`). The order desk preview and the build both use it.
+- `desk.html`: source of the order desk page on claude.ai. Orders are in its database, collection `orders`.
+- `build.js`: builds one order.
+
+## Deploy an order
+
+1. Read `orders/<slug>` from the order desk database. Download its `photo`, `logo` and `files` by asset id into a folder outside this repo.
+2. Write `order.json` in that folder: the same fields, with `photo` and `logo` as file names and `files` as `[{"label", "file"}]`.
+3. `npm install`, then `node build.js <folder>/order.json`. Add `--replace` to rebuild a profile made earlier.
+4. Check the page, then commit `<slug>/` and `_orders/` and push to `main`.
+5. When the live URL answers, set the order's `status` to `"live"` and `live` to `true`. The desk then shows its link and QR.
+
+## A customer's own HTML
+
+Set `"html": "their-page.html"` in `order.json`. The page is copied unchanged, and the contact file, QR and list entry are added. Edit `<slug>/index.html` directly after that. `--replace` overwrites those edits.
+
+`_orders/` and `_studio/` are not published, but this repo is public: only put in details the customer agreed to publish.

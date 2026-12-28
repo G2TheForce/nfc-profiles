@@ -1,0 +1,213 @@
+<title>NFC order desk</title>
+<meta name="claude:search" content="An order desk for NFC digital profile pages. Enter a customer's details, add a photo, logo or PDF, compare five page themes in a live phone preview, and save the order. Lists every order with its page link and a downloadable QR code. Also: digital business card builder, vCard page maker.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Oxanium:wght@500;700&family=Newsreader:opsz,wght@6..72,500&family=Yatra+One&family=Baloo+2:wght@700;800&family=Mukta:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14161a);--ink:light-dark(#15181d,#f2f3f4);--mute:light-dark(#555c66,#aab0b8);--line:light-dark(#c9ced4,#3b4048);--panel:light-dark(#d5dbe0,#23272d);--red:light-dark(#c91d11,#ff6b5e);--onred:light-dark(#fff,#14161a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Mukta,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:28px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.band>*{max-width:1180px;margin-inline:auto}
+h1{font-size:36px;line-height:1.15;margin:0}h2{font-size:22px;line-height:1.3;margin:0 0 10px}
+.desk{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:36px;align-items:start;margin-top:22px}
+fieldset{border:0;padding:0;margin:0 0 26px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
+legend{font-size:20px;font-weight:700;padding:0;margin-bottom:8px}
+label{display:block;font-weight:600;font-size:16px}.wide{grid-column:1/-1}
+input,textarea{display:block;width:100%;margin-top:3px;font:400 17px Mukta,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:9px 11px;min-height:46px}
+textarea{min-height:84px;resize:vertical}
+input[type=file]{padding:8px}input[type=file]::file-selector-button{font:600 15px Mukta,sans-serif;margin-right:10px;border:0;border-radius:4px;background:var(--panel);color:var(--ink);min-height:30px;padding:2px 12px}
+.hint{font-size:15px;color:var(--mute);margin:0}
+button{font:600 17px Mukta,system-ui,sans-serif;min-height:46px;padding:6px 18px;border:0;border-radius:6px;background:var(--panel);color:var(--ink);cursor:pointer}
+button.go{background:var(--red);color:var(--onred)}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.view{background:var(--panel);border-radius:14px;padding:18px;position:sticky;top:calc(14px + env(safe-area-inset-top,0px))}
+.themes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.themes label{font-size:14px;text-align:center;cursor:pointer}.themes input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.themes i{display:block;height:46px;border-radius:6px;overflow:hidden;border:3px solid transparent;background:#fff}.themes i svg{width:100%;height:100%;display:block}
+.themes :checked+i{border-color:var(--red)}.themes :focus-visible+i{outline:3px solid var(--ink)}
+#screen{height:600px;overflow:auto;border-radius:24px;border:8px solid #0c0e11;background:#fff;margin-top:12px;contain:paint}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#msg{font-weight:600;margin:12px 0 0;min-height:1.5em}
+.order{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:18px;align-items:center;border-top:1px solid var(--line);padding-block:16px}
+.order canvas{width:120px;height:120px;background:#fff;border-radius:6px}.order .wait{width:120px;height:120px;border:2px dashed var(--line);border-radius:6px;display:grid;place-items:center;text-align:center;font-size:14px;color:var(--mute)}
+.order b{font-size:20px}.order p{margin:0;overflow-wrap:anywhere}.order a{color:var(--red)}
+@media(max-width:860px){.desk{grid-template-columns:minmax(0,1fr)}.view{position:static}}
+@media(max-width:560px){fieldset{grid-template-columns:minmax(0,1fr)}.order{grid-template-columns:120px minmax(0,1fr)}.order .bar{grid-column:1/-1}}
+</style>
+<div class="band">
+<h1>नयाँ कार्ड अर्डर</h1>
+<div class="desk">
+<form id="form" novalidate>
+<fieldset><legend>ग्राहक</legend>
+<label>पूरा नाम<input id="name" maxlength="80" autocomplete="off"></label>
+<label>पेज लिङ्क<input id="slug" maxlength="60" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="sita-rai"></label>
+<label>पद<input id="role" maxlength="80"></label>
+<label>कम्पनी<input id="company" maxlength="80"></label>
+<label class="wide">एक लाइन परिचय<input id="tagline" maxlength="140"></label>
+<label class="wide">बारेमा<textarea id="about" maxlength="800"></textarea></label>
+</fieldset>
+<fieldset><legend>सम्पर्क</legend>
+<label>फोन<input id="phone" type="tel" maxlength="24"></label>
+<label>WhatsApp<input id="whatsapp" type="tel" maxlength="24"></label>
+<label>Viber<input id="viber" type="tel" maxlength="24"></label>
+<label>इमेल<input id="email" type="email" maxlength="120"></label>
+<label>वेबसाइट<input id="website" maxlength="300" autocapitalize="none"></label>
+<label>ठेगाना<input id="address" maxlength="140"></label>
+</fieldset>
+<fieldset id="social"><legend>सोसल मिडिया (लिङ्क वा युजरनेम)</legend></fieldset>
+<fieldset><legend>थप लिङ्क</legend>
+<label class="wide">हरेक लाइनमा एउटा: नाम | लिङ्क<textarea id="links" maxlength="2000" placeholder="Book a visit | example.com/book"></textarea></label>
+</fieldset>
+<fieldset id="uploads"><legend>फाइल</legend>
+<label>फोटो<input id="photo" type="file" accept="image/*"></label>
+<label>लोगो<input id="logo" type="file" accept="image/*"></label>
+<label class="wide">PDF (मेनु, पोर्टफोलियो, ब्रोसर)<input id="pdfs" type="file" accept="application/pdf" multiple></label>
+<p class="hint wide" id="have"></p>
+<p class="hint wide">पहिल्यै बनेको HTML वा ZIP छ भने Claude को च्याटमा हाल्नुहोस्। त्यसैमाथि काम हुन्छ।</p>
+</fieldset>
+<div class="bar"><button class="go" id="save" disabled>अर्डर सेभ गर्नुहोस्</button><button type="button" id="clear">खाली गर्नुहोस्</button></div>
+<p id="msg" role="status"></p>
+</form>
+<div class="view"><h2>थिम</h2><div class="themes" id="themes" role="radiogroup" aria-label="थिम"></div><p class="hint" id="note"></p><div id="screen" tabindex="0" aria-label="पेजको नमुना"></div></div>
+</div></div>
+<div class="band"><section><h2>अर्डर लिस्ट</h2><div id="list"><p>अर्डर खोल्दै...</p></div></section></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="themes.js"></script>
+<script>
+{
+const T = window.ProfileThemes, $ = id => document.getElementById(id), BASE = 'https://g2theforce.github.io/nfc-profiles/';
+const TEXT = ['name','slug','role','company','tagline','about','phone','whatsapp','viber','email','website','address'];
+const TAKEN = ['bipin-gurung','ishori-thapa-kc'];
+const SAMPLE = {name:'Aarati Sharma',role:'Interior designer',company:'Ghar Studio',tagline:'Homes that feel like you.',phone:'98XXXXXXXX',whatsapp:'9800005550',email:'hello@example.com',address:'Jhamsikhel, Lalitpur',social:{facebook:'example',instagram:'example',tiktok:'example'}};
+let theme = 'himal', db = null, assets = null, saver = null, orders = null, editing = null, slugTouched = false, busy = false;
+let held = {photo:null, logo:null, files:[]}; // stored files of the order being edited
+let local = {}; // object URLs for files picked but not yet saved
+
+$('social').insertAdjacentHTML('beforeend', Object.entries(T.SOCIAL).map(([k,v]) => `<label>${v[0]}<input id="s-${k}" maxlength="300" autocapitalize="none" spellcheck="false"></label>`).join(''));
+const flat = {executive:'<svg viewBox="0 0 40 40" preserveAspectRatio="xMidYMid slice"><path fill="#e4e1e1" d="M0 0h40v24H0z"/><path fill="#7a1730" d="M6 29h18v4H6z"/></svg>'};
+$('themes').innerHTML = Object.entries(T.THEMES).map(([k,t]) => `<label><input type="radio" name="theme" id="t-${k}" value="${k}"${k===theme?' checked':''}><i>${(t.art||flat[k]).replace(/\bhs\b/g,'hs-mini')}</i>${t.name}</label>`).join('');
+const shadow = $('screen').attachShadow({mode:'open'});
+
+const slugify = s => s.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+const parseLinks = () => $('links').value.split('\n').map(l => l.split('|').map(x => x.trim())).filter(a => a[0] && a[1]).map(a => ({label:a[0], url:a.slice(1).join('|')}));
+const read = () => {
+  const o = {theme};
+  for (const k of TEXT) { const v = $(k).value.trim(); if (v) o[k] = v; }
+  const s = {}; for (const k in T.SOCIAL) { const v = $('s-'+k).value.trim(); if (v) s[k] = v; }
+  if (Object.keys(s).length) o.social = s;
+  const l = parseLinks(); if (l.length) o.links = l;
+  return o;
+};
+const blob = f => f ? '/_blob/' + f.id : '';
+function preview() {
+  const o = read(), empty = !o.name, d = empty ? {...SAMPLE} : o;
+  d.photo = local.photo || blob(held.photo); d.logo = local.logo || blob(held.logo);
+  d.files = [...held.files.map(f => ({label:f.label, src:'#'})), ...[...$('pdfs').files].map(f => ({label:f.name.replace(/\.pdf$/i,''), src:'#'}))];
+  shadow.innerHTML = `<style>${T.css(theme)}</style>` + T.body(d, theme);
+  $('note').textContent = T.THEMES[theme].note + (empty ? '. तल देखिएको डिटेल नमुना मात्र हो।' : '');
+}
+shadow.addEventListener('click', e => { if (e.target.closest('a')) e.preventDefault(); });
+const say = t => { $('msg').textContent = t; };
+
+$('form').addEventListener('input', e => {
+  if (e.target.id === 'slug') slugTouched = true;
+  if (e.target.id === 'name' && !slugTouched) $('slug').value = slugify($('name').value);
+  if (e.target.id === 'photo' || e.target.id === 'logo') {
+    const k = e.target.id; if (local[k]) URL.revokeObjectURL(local[k]);
+    local[k] = e.target.files[0] ? URL.createObjectURL(e.target.files[0]) : '';
+  }
+  preview();
+});
+$('themes').addEventListener('change', e => { theme = e.target.value; preview(); });
+
+function fill(o) {
+  $('form').reset(); editing = o ? o.slug : null; slugTouched = !!o;
+  for (const k in local) if (local[k]) URL.revokeObjectURL(local[k]);
+  local = {}; held = {photo:o?.photo||null, logo:o?.logo||null, files:[...(o?.files||[])]};
+  if (o) {
+    for (const k of TEXT) $(k).value = o[k] || '';
+    for (const k in T.SOCIAL) $('s-'+k).value = o.social?.[k] || '';
+    $('links').value = (o.links||[]).map(l => l.label+' | '+l.url).join('\n');
+    theme = T.THEMES[o.theme] ? o.theme : 'himal'; $('t-'+theme).checked = true;
+  }
+  $('slug').readOnly = !!o; showHeld(); preview();
+}
+function showHeld() {
+  const n = [held.photo && 'फोटो', held.logo && 'लोगो', ...held.files.map(f => f.label)].filter(Boolean);
+  $('have').textContent = n.length ? 'पहिल्यै राखिएको: ' + n.join(', ') : '';
+}
+$('clear').onclick = () => { fill(null); say(''); };
+
+// Shrinks the image, which also removes location data stored in phone photos.
+async function shrink(file, max, type) {
+  const img = await createImageBitmap(file), r = Math.min(1, max / Math.max(img.width, img.height));
+  const c = document.createElement('canvas'); c.width = Math.round(img.width*r); c.height = Math.round(img.height*r);
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  return new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no(new Error('image')), type, .88));
+}
+$('form').addEventListener('submit', async e => {
+  e.preventDefault(); if (busy || !db) return;
+  const o = read();
+  if (!o.name) { say('नाम लेख्नुहोस्।'); return $('name').focus(); }
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(o.slug||'')) { say('पेज लिङ्कमा अंग्रेजी साना अक्षर, अंक र हाइफन मात्र राख्नुहोस्, जस्तै sita-rai।'); return $('slug').focus(); }
+  if (!editing && (TAKEN.includes(o.slug) || orders?.some(x => x.slug === o.slug))) { say('यो पेज लिङ्क पहिल्यै छ। अर्को राख्नुहोस्।'); return $('slug').focus(); }
+  busy = true; $('save').disabled = true; say('सेभ हुँदैछ...');
+  try {
+    const next = {photo:held.photo, logo:held.logo, files:[...held.files]};
+    if (assets) {
+      const up = async (b, label) => ({id:(await assets.upload(b)).id, label});
+      if ($('photo').files[0]) next.photo = await up(await shrink($('photo').files[0], 1200, 'image/jpeg'), 'photo');
+      if ($('logo').files[0]) next.logo = await up(await shrink($('logo').files[0], 500, 'image/png'), 'logo');
+      for (const f of $('pdfs').files) next.files.push(await up(f, f.name.replace(/\.pdf$/i,'')));
+    }
+    if (next.photo) o.photo = next.photo; if (next.logo) o.logo = next.logo; if (next.files.length) o.files = next.files;
+    const ref = db.doc('orders/' + o.slug), old = await ref.get();
+    if (!editing && old.exists) throw {message:'यो पेज लिङ्क पहिल्यै छ। अर्को राख्नुहोस्।'};
+    const was = old.exists ? old.data() : {};
+    await ref.set({...o, status:'ready', live:!!was.live, createdAt:was.createdAt || Date.now(), updatedAt:Date.now()});
+    fill(null); say('सेभ भयो। अब Claude लाई "' + o.slug + ' डिप्लोय गर" भन्नुहोस्।');
+  } catch (err) { say('सेभ भएन। ' + (err?.message || 'फेरि प्रयास गर्नुहोस्।')); }
+  busy = false; $('save').disabled = !db;
+});
+
+function qrCanvas(url, px) {
+  const q = qrcode(0, 'M'); q.addData(url); q.make();
+  const n = q.getModuleCount(), s = Math.floor(px/(n+8)), c = document.createElement('canvas'); c.width = c.height = s*(n+8);
+  const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0,0,c.width,c.height); g.fillStyle = '#000';
+  for (let y=0;y<n;y++) for (let x=0;x<n;x++) if (q.isDark(y,x)) g.fillRect((x+4)*s,(y+4)*s,s,s);
+  return c;
+}
+const el = (t, text) => { const n = document.createElement(t); if (text) n.textContent = text; return n; };
+const btn = (text, fn) => { const b = el('button', text); b.type = 'button'; b.onclick = () => fn(b); return b; };
+function drawList() {
+  const box = $('list'); box.replaceChildren();
+  if (!orders.length) return box.append(el('p', 'अहिलेसम्म अर्डर छैन। माथि डिटेल भरेर सेभ गरेपछि यहाँ आउँछ, र डिप्लोय भएपछि लिङ्क र QR देखिन्छ।'));
+  for (const o of orders) {
+    const url = BASE + o.slug + '/', row = el('div'), info = el('div'), bar = el('div'); row.className = 'order'; bar.className = 'bar';
+    if (o.live) { const c = qrCanvas(url, 480); c.setAttribute('role','img'); c.setAttribute('aria-label','QR: '+url); row.append(c); }
+    else { const w = el('div','डिप्लोयपछि QR आउँछ'); w.className = 'wait'; row.append(w); }
+    info.append(el('b', o.name), el('p', 'थिम: ' + (T.THEMES[o.theme]?.name || '') + '. ' + (o.status === 'live' ? 'लाइभ' : o.live ? 'नयाँ परिवर्तन डिप्लोय हुन बाँकी' : 'डिप्लोय हुन बाँकी')));
+    if (o.live) { const p = el('p'), a = el('a', url); a.href = url; a.target = '_blank'; a.rel = 'noopener'; p.append(a); info.append(p);
+      bar.append(btn('लिङ्क कपी', async b => { try { await navigator.clipboard.writeText(url); b.textContent = 'कपी भयो'; } catch { b.textContent = 'कपी भएन'; } }));
+      if (saver) bar.append(btn('QR डाउनलोड', b => qrCanvas(url, 1000).toBlob(async d => { try { await saver.save({filename:o.slug+'-qr.png', data:d}); } catch (e) { if (e?.code !== 'declined') b.textContent = 'डाउनलोड भएन'; } })));
+    }
+    bar.append(btn('सम्पादन', () => { fill(o); say(o.name + ' को अर्डर सम्पादन हुँदैछ।'); $('name').focus(); }));
+    row.append(info, bar); box.append(row);
+  }
+}
+fill(null);
+const off = t => { $('list').replaceChildren(el('p', t)); };
+const timer = setTimeout(() => { if (!orders) off('अर्डर लिस्ट खुलेन। पेज फेरि खोल्नुहोस्।'); }, 10000);
+(async () => {
+  if (!window.claude?.use) return;
+  db = await claude.use('db');
+  if (!db) { clearTimeout(timer); return off('यहाँ अर्डर सेभ गर्न मिल्दैन। claude.ai मा साइन इन गरेर खोल्नुहोस्।'); }
+  $('save').disabled = false;
+  db.collection('orders').onSnapshot(s => { clearTimeout(timer); orders = s.docs.map(d => ({...d.data(), slug:d.id})).sort((a,b) => (b.createdAt||0)-(a.createdAt||0)); drawList(); },
+    () => { clearTimeout(timer); if (!orders) off('अर्डर लिस्ट खुलेन। पेज फेरि खोल्नुहोस्।'); });
+  assets = await claude.use('assets'); $('uploads').hidden = !assets;
+  saver = await claude.use('downloads'); if (orders) drawList();
+})();
+}
+</script>
