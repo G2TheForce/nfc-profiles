@@ -1,0 +1,82 @@
+{
+  "theme": "himal",
+  "color": "Navy",
+  "name": "jitu magar",
+  "slug": "jitu-magar",
+  "phone": "9861184777",
+  "email": "jitumagar777@gmail.com",
+  "address": "Dhungedhara",
+  "email2": "jitumagar777@gmail.com",
+  "social": {
+    "facebook": "https://www.facebook.com/this1snepal/",
+    "instagram": "https://www.instagram.com/trishultourstravels/",
+    "tiktok": "https://www.tiktok.com/@dailylifenepal6?lang=en",
+    "youtube": "https://www.youtube.com/@Living-LIFE-p1m",
+    "linkedin": "https://www.linkedin.com/in/jitu-magar-3a0142301/"
+  },
+  "videos": [
+    {
+      "url": "https://www.youtube.com/watch?v=Z5sPYLdWbJc",
+      "title": ""
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=Z5sPYLdWbJc",
+      "title": ""
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=Z5sPYLdWbJc",
+      "title": ""
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=Z5sPYLdWbJc",
+      "title": ""
+    }
+  ],
+  "reels": [
+    {
+      "url": "https://www.facebook.com/reel/1447616590351083",
+      "title": ""
+    },
+    {
+      "url": "https://www.facebook.com/reel/3799307523641196",
+      "title": ""
+    },
+    {
+      "url": "https://www.facebook.com/reel/466842032795250",
+      "title": ""
+    }
+  ],
+  "sections": [
+    {
+      "kind": "services",
+      "title": "Services1",
+      "items": [
+        {
+          "a": "Professional general",
+          "b": "22111"
+        }
+      ]
+    },
+    {
+      "kind": "products",
+      "title": "Products",
+      "items": [
+        {
+          "a": "smart visiting cards",
+          "b": "2000"
+        },
+        {
+          "a": "websites",
+          "b": ""
+        },
+        {
+          "a": "web apps",
+          "b": ""
+        }
+      ]
+    }
+  ],
+  "photo": "photo.jpg",
+  "logo": "logo.png",
+  "cover": "cover.jpg"
+}
