@@ -5,8 +5,9 @@ Turns an order (customer details, files, theme) into a profile page, contact fil
 - `themes.js`: the five themes (`himal`, `neon`, `executive`, `mandala`, `bazaar`). The order desk preview and the build both use it.
 - `desk.html`: source of the order desk page on claude.ai. Orders are in its database, collection `orders`.
 - `build.js`: builds one order.
+- `gh.js`, `make-desk.js`: the public order desk at `/nfc-profiles/desk/`, which commits profiles straight to `main` with the user's own token. `desk/` is generated: edit the sources here, then run `node make-desk.js`.
 
-## Deploy an order
+## Deploy an order from the claude.ai desk
 
 1. Read `orders/<slug>` from the order desk database. Download its `photo`, `logo` and `files` by asset id into a folder outside this repo.
 2. Write `order.json` in that folder: the same fields, with `photo` and `logo` as file names and `files` as `[{"label", "file"}]`. Each `reels[].cover` is an asset id in the database and a file name in `order.json`.

@@ -195,5 +195,18 @@ document.querySelectorAll('[data-yt]').forEach(a => a.onclick = e => {
 </html>
 `;
   }
-  return { THEMES, SOCIAL, esc, body, css, page, fontUrl, phoneDigits, webUrl, socialUrl, ytId, icon };
+  function vcard(o, url) {
+    const v = s => String(s || '').replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/([,;])/g, '\\$1');
+    const words = o.name.trim().split(/\s+/), last = words.length > 1 ? words.pop() : '';
+    const tel = phoneDigits(o.phone), web = webUrl(o.website);
+    return ['BEGIN:VCARD', 'VERSION:3.0', `N:${v(last)};${v(words.join(' '))};;;`, `FN:${v(o.name)}`,
+      o.company && `ORG:${v(o.company)}`, o.role && `TITLE:${v(o.role)}`, tel && `TEL;TYPE=CELL:+${tel}`, o.email && `EMAIL:${v(o.email)}`,
+      o.address && `ADR;TYPE=WORK:;;${v(o.address)};;;;`, web && `URL:${web}`, `URL:${url}`, 'END:VCARD'].filter(Boolean).join('\r\n') + '\r\n';
+  }
+  function list(orders, base) {
+    const cell = s => String(s || '').replace(/[|\n]/g, ' ');
+    return '# Profiles\n\n| Name | Theme | Link | QR |\n|---|---|---|---|\n' + [...orders].sort((a, b) => a.slug < b.slug ? -1 : 1)
+      .map(p => `| ${cell(p.name)} | ${p.theme || 'own page'} | ${base}${p.slug}/ | [PNG](../${p.slug}/qr.png), [SVG](../${p.slug}/qr.svg) |`).join('\n') + '\n';
+  }
+  return { vcard, list, THEMES, SOCIAL, esc, body, css, page, fontUrl, phoneDigits, webUrl, socialUrl, ytId, icon };
 });

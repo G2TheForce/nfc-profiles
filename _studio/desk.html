@@ -33,6 +33,7 @@ button.go{background:var(--red);color:var(--onred)}button:disabled{opacity:.5;cu
 .item{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:8px 10px;align-items:end;margin-bottom:12px}.item.one{grid-template-columns:minmax(0,1fr) auto}.item .file{grid-column:1/3}
 .block{background:var(--panel);border-radius:10px;padding:14px;margin-bottom:12px}.block>.bar{margin-bottom:12px;align-items:end;flex-wrap:nowrap}.block>.bar label{flex:1}.block button{background:var(--bg)}
 button.x{padding:0;width:46px;font-size:22px}
+#connect{margin-top:18px;max-width:1180px}#tokenrow{background:var(--panel);border-radius:10px;padding:16px;max-width:620px}#tokenrow a{color:inherit}#tokenrow button{margin-top:10px}#ghmsg{font-weight:600;margin:8px 0 0}#ghmsg:empty{display:none}
 #msg{font-weight:600;margin:12px 0 0;min-height:1.5em}
 .order{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:18px;align-items:center;border-top:1px solid var(--line);padding-block:16px}
 .order canvas{width:120px;height:120px;background:#fff;border-radius:6px}.order .wait{width:120px;height:120px;border:2px dashed var(--line);border-radius:6px;display:grid;place-items:center;text-align:center;font-size:14px;color:var(--mute)}
@@ -42,6 +43,13 @@ button.x{padding:0;width:46px;font-size:22px}
 </style>
 <div class="band">
 <h1>नयाँ कार्ड अर्डर</h1>
+<form id="connect" hidden>
+<div id="tokenrow"><label>GitHub token<input id="token" type="password" autocomplete="current-password" spellcheck="false"></label>
+<p class="hint"><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub मा token बनाउनुहोस्</a>: nfc-profiles repo मात्र छान्नुहोस्, अनि Contents मा Read and write दिनुहोस्। Token यो ट्याब बन्द नगरेसम्म मात्र रहन्छ।</p>
+<button class="go">GitHub जोड्नुहोस्</button></div>
+<div id="connected" class="bar" hidden><span>GitHub जोडिएको छ।</span><button type="button" id="forget">छुटाउनुहोस्</button></div>
+<p id="ghmsg" role="alert"></p>
+</form>
 <div class="desk">
 <form id="form" novalidate>
 <fieldset><legend>ग्राहक</legend>
@@ -86,7 +94,8 @@ button.x{padding:0;width:46px;font-size:22px}
 {
 const T = window.ProfileThemes, $ = id => document.getElementById(id), BASE = 'https://g2theforce.github.io/nfc-profiles/';
 const TEXT = ['name','slug','role','company','tagline','about','phone','whatsapp','viber','email','website','address'];
-const TAKEN = ['bipin-gurung','ishori-thapa-kc'];
+const GH = window.DeskGitHub || null; // set only in the version hosted on GitHub Pages
+let TAKEN = ['bipin-gurung','ishori-thapa-kc','desk'];
 const SAMPLE = {name:'Aarati Sharma',role:'Interior designer',company:'Ghar Studio',tagline:'Homes that feel like you.',phone:'98XXXXXXXX',whatsapp:'9800005550',email:'hello@example.com',address:'Jhamsikhel, Lalitpur',social:{facebook:'example',instagram:'example',tiktok:'example'}};
 let theme = 'himal', db = null, assets = null, saver = null, orders = null, editing = null, slugTouched = false, busy = false;
 let held = {photo:null, logo:null, files:[]}; // stored files of the order being edited
@@ -150,14 +159,15 @@ const read = () => {
   const l = parseLinks(); if (l.length) o.links = l;
   return Object.assign(o, readRows());
 };
-const blob = f => f ? '/_blob/' + f.id : '';
+const fileUrl = id => GH ? BASE + editing + '/' + id : '/_blob/' + id;
+const blob = f => f ? fileUrl(f.id) : '';
 function preview() {
   markSocial();
   const o = read(), empty = !o.name, d = empty ? {...SAMPLE} : o;
   d.photo = local.photo || blob(held.photo); d.logo = local.logo || blob(held.logo);
   d.files = [...held.files.map(f => ({label:f.label, src:'#'})), ...[...$('pdfs').files].map(f => ({label:f.name.replace(/\.pdf$/i,''), src:'#'}))];
   const shown = [...$('reels').children].filter(r => val(r,'url'));
-  if (d.reels) d.reels = d.reels.map((r, i) => ({...r, cover:shown[i].url || (r.cover ? '/_blob/' + r.cover : '')}));
+  if (d.reels) d.reels = d.reels.map((r, i) => ({...r, cover:shown[i].url || (r.cover ? fileUrl(r.cover) : '')}));
   shadow.innerHTML = `<style>${T.css(theme)}</style>` + T.body(d, theme);
   $('note').textContent = T.THEMES[theme].note + (empty ? '. तल देखिएको डिटेल नमुना मात्र हो।' : '');
 }
@@ -205,14 +215,67 @@ async function shrink(file, max, type) {
   c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
   return new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no(new Error('image')), type, .88));
 }
+// GitHub version: builds every file here and commits them together.
+const png = c => new Promise(ok => c.toBlob(ok, 'image/png'));
+function qrSvg(url) {
+  const q = qrcode(0, 'M'); q.addData(url); q.make(); const n = q.getModuleCount(); let p = '';
+  for (let y=0;y<n;y++) for (let x=0;x<n;x++) if (q.isDark(y,x)) p += `M${x+4} ${y+4}h1v1h-1z`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n+8} ${n+8}" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h${n+8}v${n+8}H0z"/><path d="${p}"/></svg>\n`;
+}
+async function deploy(o) {
+  busy = true; $('save').disabled = true; say('पेज बन्दैछ...');
+  const slug = o.slug, isNew = !editing, url = BASE + slug + '/', out = {}, put = (n, c) => { out[slug + '/' + n] = c; };
+  try {
+    if (held.photo) o.photo = held.photo.id; if (held.logo) o.logo = held.logo.id;
+    if ($('photo').files[0]) put(o.photo = 'photo.jpg', await shrink($('photo').files[0], 1200, 'image/jpeg'));
+    if ($('logo').files[0]) put(o.logo = 'logo.png', await shrink($('logo').files[0], 400, 'image/png'));
+    const rows = [...$('reels').children].filter(r => val(r,'url')), stamp = Date.now().toString(36);
+    for (const [i, r] of rows.entries()) { const f = r.querySelector('.cover').files[0]; if (f) put(o.reels[i].cover = `reel-${stamp}-${i}.jpg`, await shrink(f, 1000, 'image/jpeg')); }
+    const files = held.files.map(f => ({label:f.label, file:f.id}));
+    for (const f of $('pdfs').files) {
+      if (f.size > 20e6) throw {message:f.name + ' २० MB भन्दा ठूलो छ।'};
+      const stem = slugify(f.name.replace(/\.pdf$/i,'')) || 'file'; let name = stem + '.pdf', n = 2;
+      while (files.some(x => x.file === name)) name = stem + '-' + n++ + '.pdf';
+      files.push({label:f.name.replace(/\.pdf$/i,''), file:name}); put(name, f);
+    }
+    if (files.length) o.files = files;
+    const html = T.page({...o, qr:'qr.png', files:files.map(f => ({label:f.label, src:f.file}))}, o.theme, url);
+    put('index.html', html); put('contact.vcf', T.vcard(o, url)); put('qr.png', await png(qrCanvas(url, 1000))); put('qr.svg', qrSvg(url));
+    out['_orders/' + slug + '.json'] = JSON.stringify(o, null, 2) + '\n';
+    say('GitHub मा पठाउँदैछ...');
+    await GH.commit((isNew ? 'Add ' : 'Update ') + slug + ' profile', out,
+      s => ({'_orders/LIST.md': T.list([...s.orders.filter(x => x.slug !== slug), o], BASE)}),
+      s => { if (isNew && s.folders.includes(slug)) throw {message:'यो पेज लिङ्क पहिल्यै छ। अर्को राख्नुहोस्।'}; });
+    fill(null); say('GitHub मा पुग्यो। पेज लाइभ हुन १-२ मिनेट लाग्छ...');
+    waiting.add(slug); await refresh(); watch(slug, html);
+  } catch (err) { say('डिप्लोय भएन। ' + ghError(err)); }
+  busy = false; $('save').disabled = false;
+}
+const waiting = new Set();
+const ghError = e => ({401:'GitHub token मिलेन वा म्याद सकियो।', 403:'यो token लाई अनुमति छैन। Contents: Read and write चाहिन्छ।', 404:'यो token ले nfc-profiles repo देख्दैन।'})[e?.status] || e?.message || 'फेरि प्रयास गर्नुहोस्।';
+async function watch(slug, html) {
+  for (let i = 0; i < 40; i++) {
+    await new Promise(r => setTimeout(r, window.DESK_POLL || 8000));
+    try { const r = await fetch(BASE + slug + '/?t=' + Date.now(), {cache:'no-store'}); if (r.ok && await r.text() === html) { waiting.delete(slug); drawList(); return say('लाइभ भयो: ' + BASE + slug + '/'); } } catch {}
+  }
+  say('GitHub ले अलि बढी समय लगाउँदैछ। केही बेरपछि लिङ्क खोलेर हेर्नुहोस्।'); waiting.delete(slug); drawList();
+}
+async function refresh() {
+  const s = await GH.load(); TAKEN = s.folders;
+  orders = s.orders.map(o => ({...o, live:true, status:waiting.has(o.slug) ? 'wait' : 'live',
+    photo:o.photo && {id:o.photo, label:'photo'}, logo:o.logo && {id:o.logo, label:'logo'}, files:(o.files||[]).map(f => ({id:f.file, label:f.label}))})).sort((a,b) => a.name.localeCompare(b.name));
+  drawList();
+}
 $('form').addEventListener('submit', async e => {
-  e.preventDefault(); if (busy || !db) return;
+  e.preventDefault(); if (busy || !(GH || db)) return;
+  if (GH && !GH.on) { say('पहिले माथि GitHub जोड्नुहोस्।'); return $('token').focus(); }
   const o = read();
   if (!o.name) { say('नाम लेख्नुहोस्।'); return $('name').focus(); }
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(o.slug||'')) { say('पेज लिङ्कमा अंग्रेजी साना अक्षर, अंक र हाइफन मात्र राख्नुहोस्, जस्तै sita-rai।'); return $('slug').focus(); }
   if (!editing && (TAKEN.includes(o.slug) || orders?.some(x => x.slug === o.slug))) { say('यो पेज लिङ्क पहिल्यै छ। अर्को राख्नुहोस्।'); return $('slug').focus(); }
   const bad = [...$('videos').querySelectorAll('.url')].find(i => i.value.trim() && !T.ytId(i.value)) || [...$('reels').querySelectorAll('.url')].find(i => i.value.trim() && !T.webUrl(i.value));
   if (bad) { say('यो भिडियोको लिङ्क मिलेन। एपबाट Copy link गरेर फेरि हाल्नुहोस्।'); return bad.focus(); }
+  if (GH) return deploy(o);
   busy = true; $('save').disabled = true; say('सेभ हुँदैछ...');
   try {
     const next = {photo:held.photo, logo:held.logo, files:[...held.files]};
@@ -250,12 +313,12 @@ function drawList() {
     const url = BASE + o.slug + '/', row = el('div'), info = el('div'), bar = el('div'); row.className = 'order'; bar.className = 'bar';
     if (o.live) { const c = qrCanvas(url, 480); c.setAttribute('role','img'); c.setAttribute('aria-label','QR: '+url); row.append(c); }
     else { const w = el('div','डिप्लोयपछि QR आउँछ'); w.className = 'wait'; row.append(w); }
-    info.append(el('b', o.name), el('p', 'थिम: ' + (T.THEMES[o.theme]?.name || '') + '. ' + (o.status === 'live' ? 'लाइभ' : o.live ? 'नयाँ परिवर्तन डिप्लोय हुन बाँकी' : 'डिप्लोय हुन बाँकी')));
+    info.append(el('b', o.name), el('p', 'थिम: ' + (T.THEMES[o.theme]?.name || 'आफ्नै पेज') + '. ' + (o.status === 'live' ? 'लाइभ' : o.status === 'wait' ? 'लाइभ हुँदैछ' : o.live ? 'नयाँ परिवर्तन डिप्लोय हुन बाँकी' : 'डिप्लोय हुन बाँकी')));
     if (o.live) { const p = el('p'), a = el('a', url); a.href = url; a.target = '_blank'; a.rel = 'noopener'; p.append(a); info.append(p);
       bar.append(btn('लिङ्क कपी', async b => { try { await navigator.clipboard.writeText(url); b.textContent = 'कपी भयो'; } catch { b.textContent = 'कपी भएन'; } }));
       if (saver) bar.append(btn('QR डाउनलोड', b => qrCanvas(url, 1000).toBlob(async d => { try { await saver.save({filename:o.slug+'-qr.png', data:d}); } catch (e) { if (e?.code !== 'declined') b.textContent = 'डाउनलोड भएन'; } })));
     }
-    bar.append(btn('सम्पादन', () => { fill(o); say(o.name + ' को अर्डर सम्पादन हुँदैछ।'); $('name').focus(); }));
+    if (!o.own) bar.append(btn('सम्पादन', () => { fill(o); say(o.name + ' को अर्डर सम्पादन हुँदैछ।'); $('name').focus(); }));
     row.append(info, bar); box.append(row);
   }
 }
@@ -267,6 +330,19 @@ if (hot?.ready) { fill(null); hot.ready(start); } else start(hot?.data);
 const off = t => { $('list').replaceChildren(el('p', t)); };
 const timer = setTimeout(() => { if (!orders) off('अर्डर लिस्ट खुलेन। पेज फेरि खोल्नुहोस्।'); }, 10000);
 (async () => {
+  if (GH) {
+    clearTimeout(timer); assets = {}; $('save').textContent = 'डिप्लोय गर्नुहोस्'; $('connect').hidden = false;
+    saver = {save: async f => { const a = el('a'); a.href = URL.createObjectURL(f.data); a.download = f.filename; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1e4); }};
+    const show = async () => {
+      $('save').disabled = !GH.on; $('tokenrow').hidden = GH.on; $('connected').hidden = !GH.on;
+      if (!GH.on) return off('GitHub जोडेपछि अर्डर लिस्ट यहाँ देखिन्छ।');
+      try { await refresh(); $('ghmsg').textContent = ''; }
+      catch (e) { if ([401,403,404].includes(e.status)) { GH.forget(); show(); } else off('अर्डर लिस्ट खुलेन। इन्टरनेट हेरेर पेज फेरि खोल्नुहोस्।'); $('ghmsg').textContent = ghError(e); }
+    };
+    $('connect').onsubmit = e => { e.preventDefault(); if (!$('token').value.trim()) return; GH.connect($('token').value); $('token').value = ''; show(); };
+    $('forget').onclick = () => { GH.forget(); show(); };
+    return show();
+  }
   if (!window.claude?.use) return;
   db = await claude.use('db');
   if (!db) { clearTimeout(timer); return off('यहाँ अर्डर सेभ गर्न मिल्दैन। claude.ai मा साइन इन गरेर खोल्नुहोस्।'); }

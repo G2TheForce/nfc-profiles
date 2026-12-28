@@ -46,23 +46,18 @@ const ROOT = path.resolve(opt('--out') || path.join(__dirname, '..'));
   if (html) fs.copyFileSync(html, path.join(dir, 'index.html')); // client's own page, kept as it is
   else fs.writeFileSync(path.join(dir, 'index.html'), T.page(d, o.theme, url));
 
-  const v = s => String(s || '').replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/([,;])/g, '\\$1');
-  const words = o.name.trim().split(/\s+/), last = words.length > 1 ? words.pop() : '';
-  const tel = T.phoneDigits(o.phone), web = T.webUrl(o.website);
-  fs.writeFileSync(path.join(dir, 'contact.vcf'), ['BEGIN:VCARD', 'VERSION:3.0', `N:${v(last)};${v(words.join(' '))};;;`, `FN:${v(o.name)}`,
-    o.company && `ORG:${v(o.company)}`, o.role && `TITLE:${v(o.role)}`, tel && `TEL;TYPE=CELL:+${tel}`, o.email && `EMAIL:${v(o.email)}`,
-    o.address && `ADR;TYPE=WORK:;;${v(o.address)};;;;`, web && `URL:${web}`, `URL:${url}`, 'END:VCARD'].filter(Boolean).join('\r\n') + '\r\n');
+  fs.writeFileSync(path.join(dir, 'contact.vcf'), T.vcard(o, url));
 
   const q = { errorCorrectionLevel: 'M', margin: 4 };
   await QR.toFile(path.join(dir, 'qr.png'), url, { ...q, width: 1000 });
   await QR.toFile(path.join(dir, 'qr.svg'), url, { ...q, type: 'svg' });
 
   fs.mkdirSync(path.dirname(record), { recursive: true });
-  const keep = ['slug', 'name', 'role', 'company', 'tagline', 'about', 'phone', 'whatsapp', 'viber', 'email', 'website', 'address', 'map', 'social', 'links', 'videos', 'reels', 'sections', 'theme'];
-  fs.writeFileSync(record, JSON.stringify(Object.fromEntries(keep.filter(k => o[k]).map(k => [k, o[k]])), null, 2) + '\n');
-  const all = fs.readdirSync(path.dirname(record)).filter(f => f.endsWith('.json')).sort().map(f => JSON.parse(fs.readFileSync(path.join(path.dirname(record), f), 'utf8')));
-  const cell = s => String(s || '').replace(/[|\n]/g, ' ');
-  fs.writeFileSync(path.join(path.dirname(record), 'LIST.md'), '# Profiles\n\n| Name | Theme | Link | QR |\n|---|---|---|---|\n' +
-    all.map(p => `| ${cell(p.name)} | ${p.theme || 'own page'} | ${BASE}${p.slug}/ | [PNG](../${p.slug}/qr.png), [SVG](../${p.slug}/qr.svg) |`).join('\n') + '\n');
+  const keep = ['slug', 'name', 'role', 'company', 'tagline', 'about', 'phone', 'whatsapp', 'viber', 'email', 'website', 'address', 'map', 'social', 'links', 'videos', 'reels', 'sections', 'photo', 'logo', 'files', 'own', 'theme'];
+  // The record names the built files, so the order desk can load it again.
+  const r = { ...o, photo: d.photo, logo: d.logo, own: !!html, files: files.map(f => ({ label: f.label, file: f.src })), reels: d.reels.map(({ cover, ...x }) => cover ? { ...x, cover } : x) };
+  fs.writeFileSync(record, JSON.stringify(Object.fromEntries(keep.filter(k => r[k] && r[k].length !== 0).map(k => [k, r[k]])), null, 2) + '\n');
+  const all = fs.readdirSync(path.dirname(record)).filter(f => f.endsWith('.json')).map(f => JSON.parse(fs.readFileSync(path.join(path.dirname(record), f), 'utf8')));
+  fs.writeFileSync(path.join(path.dirname(record), 'LIST.md'), T.list(all, BASE));
   console.log(url);
 })().catch(e => fail(e.message));
