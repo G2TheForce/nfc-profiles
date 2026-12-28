@@ -22,7 +22,7 @@ h1{font-size:36px;line-height:1.15;margin:0}h2{font-size:22px;line-height:1.3;ma
 fieldset{border:0;padding:0;margin:0 0 26px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
 legend{font-size:20px;font-weight:700;padding:0;margin-bottom:8px}
 label{display:block;font-weight:600;font-size:16px}.wide{grid-column:1/-1}
-input,textarea{display:block;width:100%;margin-top:3px;font:400 17px Mukta,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:9px 11px;min-height:46px}
+input,textarea,select{display:block;width:100%;margin-top:3px;font:400 17px Mukta,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:9px 11px;min-height:46px}
 textarea{min-height:84px;resize:vertical}
 input[type=file]{padding:8px}input[type=file]::file-selector-button{font:600 15px Mukta,sans-serif;margin-right:10px;border:0;border-radius:4px;background:var(--panel);color:var(--ink);min-height:30px;padding:2px 12px}
 .hint{font-size:15px;color:var(--mute);margin:0}
@@ -36,6 +36,7 @@ button.go{background:var(--red);color:var(--onred)}button:disabled{opacity:.5;cu
 .themes :checked+i{border-color:var(--red)}.themes :focus-visible+i{outline:3px solid var(--ink)}
 .colors{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px}.colors label{display:flex;align-items:center;gap:7px;min-height:44px;cursor:pointer;font-size:15px}.colors input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}.colors i{width:28px;height:28px;border-radius:50%;border:2px solid var(--bg)}.colors :checked+i{outline:3px solid var(--red)}.colors :focus-visible+i{outline:3px solid var(--ink)}
 #have button{min-height:44px;font-size:15px}
+.lay{display:flex;gap:8px;align-items:center;margin-bottom:8px}.lay .n{flex:1}.lay input{margin:0}.lay.off input,.lay.off .n b{opacity:.7}.lay small{display:block;font-size:14px;color:var(--mute);font-weight:400}.lay .t{min-width:72px;padding-inline:10px}
 #screen{height:600px;overflow:auto;border-radius:24px;border:8px solid #0c0e11;background:#fff;margin-top:12px;contain:paint}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .icons{display:flex;gap:8px;overflow-x:auto;padding:3px}.icons button{flex:none;width:50px;height:50px;padding:0;display:grid;place-items:center;border-radius:50%}.icons button.on{background:var(--ink);color:var(--bg)}.icons [aria-expanded=true]{outline:3px solid var(--red)}
@@ -91,9 +92,10 @@ button.x{padding:0;width:46px;font-size:22px}
 <label>Google Maps link<input id="map" maxlength="500" autocapitalize="none"></label>
 </fieldset>
 <div class="group" id="social"><h2>Social media</h2><div class="icons" id="icons"></div><p class="hint" id="socialhint">आइकन थिचेर लिङ्क वा username हाल्नुहोस्।</p></div>
+<div class="group" style="margin-top:-12px"><div id="others"></div><button type="button" id="addother">+ Other social media</button></div>
 <div class="group"><h2>Videos (YouTube, Facebook, Vimeo)</h2><div id="videos"></div><button type="button" id="addvideo">Add video</button></div>
 <div class="group"><h2>Reels (Facebook, Instagram, TikTok, YouTube Shorts)</h2><div id="reels"></div><button type="button" id="addreel">Add reel</button></div>
-<div class="group"><h2>Professional sections</h2><div id="sections"></div><p class="hint" style="margin-bottom:8px">थप्न चाहेको section छान्नुहोस्:</p><div class="bar" id="kinds"></div></div>
+<div class="group"><h2>Add sections</h2><div id="sections"></div><p class="hint" style="margin-bottom:8px">थप्न चाहेको section छान्नुहोस्:</p><div class="bar" id="kinds"></div></div>
 <div class="group"><h2>More links</h2><div id="links"></div><div class="bar" id="linkkinds"></div></div>
 <fieldset id="uploads"><legend>Files</legend>
 <label>Photo<input id="photo" type="file" accept="image/*"></label>
@@ -104,6 +106,7 @@ button.x{padding:0;width:46px;font-size:22px}
 <div class="bar wide" id="have"></div>
 <p class="hint wide">पहिल्यै बनेको HTML वा ZIP छ भने Claude को च्याटमा हाल्नुहोस्। त्यसैमाथि काम हुन्छ।</p>
 </fieldset>
+<div class="group"><h2>Page sections</h2><p class="hint" style="margin-bottom:10px">नाम बदल्नुहोस्, तलमाथि सार्नुहोस् वा लुकाउनुहोस्।</p><div id="layout"></div></div>
 <div class="bar"><button class="go" id="save" disabled>Save order</button><button type="button" id="clear">Clear form</button></div>
 <p id="msg" role="status"></p>
 </form>
@@ -149,17 +152,88 @@ function addReel(v = {}) {
 }
 // kind: [title, first field, second field, has a link]
 const KINDS = {services:['Services','Service','Details or price'], products:['Products','Product','Price or details',1], packages:['Packages','Package','Price and what is included',1], projects:['Projects','Project','Details',1], experience:['Experience','Role and company','Years or details'], education:['Education','Course or degree','College and year'], skills:['Skills','Skill',''], languages:['Languages','Language',''], awards:['Awards','Award or certificate','Given by, and when'], clients:['Clients','Client','What you did',1], reviews:['Reviews','Review','Who said it'], team:['Team','Name','Role or phone',1], events:['Events','Event','Date and place',1], faq:['Questions','Question','Answer'], hours:['Opening hours','Days','Hours'], interests:['Interests','Interest',''], other:['More','Title','Details',1]};
-$('kinds').innerHTML = Object.entries(KINDS).map(([k,v]) => `<button type="button" data-k="${k}">+ ${k === 'other' ? 'Custom section' : v[0]}</button>`).join('');
+$('kinds').innerHTML = Object.entries(KINDS).sort((a, b) => (b[0] === 'other') - (a[0] === 'other')).map(([k,v]) => `<button type="button" data-k="${k}">+ ${k === 'other' ? 'Custom section' : v[0]}</button>`).join('');
+// Custom sections: type -> [label, first field, second field]
+const TYPES = {list:['List','Title','Details'], text:['Text'], buttons:['Buttons','Button text'], tags:['Tags','Tag'], photos:['Photos'], videos:['Videos','Title']};
+const node = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
+const readItems = box => [...box.querySelectorAll('.item')].map(r => ({a:val(r,'a'), b:val(r,'b'), ...(val(r,'url') ? {url:val(r,'url')} : {})}));
 function addSection(s) {
-  const k = KINDS[s.kind] ? s.kind : 'other', K = KINDS[k], box = document.createElement('div'), bar = document.createElement('div'), list = document.createElement('div');
-  box.className = 'block'; box.kind = k; bar.className = 'bar';
-  const move = d => { const o = d < 0 ? box.previousElementSibling : box.nextElementSibling; if (o) { d < 0 ? o.before(box) : o.after(box); preview(); } };
-  bar.append(field('Section name','stitle',s.title || K[0],60), small('↑','Move up',() => move(-1)), small('↓','Move down',() => move(1)), small('×','Remove section',() => { box.remove(); preview(); }));
-  const add = (i = {}) => { const r = document.createElement('div'); r.className = K[2] ? 'item' : 'item one'; r.append(field(K[1],'a',i.a,120)); if (K[2]) r.append(field(K[2],'b',i.b,300)); if (K[3]) { const l = field('Link (optional)','url',i.url,500); l.className = 'file2'; r.append(l); } r.append(small('×','Remove',() => { r.remove(); preview(); })); list.append(r); return r; };
-  (s.items?.length ? s.items : [{}]).forEach(add);
-  const more = document.createElement('button'); more.type = 'button'; more.textContent = 'Add another'; more.onclick = () => add().querySelector('input').focus();
-  box.append(bar, list, more); $('sections').append(box); return box;
+  const kind = KINDS[s.kind] ? s.kind : 'other', K = KINDS[kind], own = kind === 'other', box = node('div','block'), bar = node('div','bar'), inner = node('div');
+  box.kind = kind; box.sid = s.id || 'x' + Date.now().toString(36) + (++uid); box.held = [...(s.photos || [])]; box.shots = []; box.type = own ? (TYPES[s.type] ? s.type : 'list') : '';
+  bar.append(field('Section name','stitle',s.title || (own ? '' : K[0]),60), small('×','Remove section',() => { box.shots.forEach(u => URL.revokeObjectURL(u)); box.remove(); preview(); }));
+  box.append(bar);
+  let text = s.text || '';
+  const draw = items => {
+    inner.replaceChildren(); const t = box.type;
+    if (t === 'text') { const l = node('label','','Text'), a = node('textarea','text'); a.maxLength = 3000; a.value = text; a.id = 'f' + (++uid); a.oninput = () => { text = a.value; }; l.append(a); return inner.append(l); }
+    if (t === 'photos') {
+      const l = field('Photos','pics'), i = l.querySelector('input'), have = node('div','bar'); i.type = 'file'; i.accept = 'image/*'; i.multiple = true;
+      const show = () => have.replaceChildren(...box.held.map((p, n) => { const b = node('button','','Photo ' + (n+1) + ' ×'); b.type = 'button'; b.onclick = () => { box.held.splice(n, 1); show(); preview(); }; return b; }));
+      i.onchange = () => pickMany(i, box); show(); return inner.append(l, have);
+    }
+    const two = t === 'buttons' || t === 'videos', A = own ? TYPES[t][1] : K[1], B = own ? TYPES[t][2] : K[2], link = own ? t === 'list' : K[3], rows = node('div');
+    const add = (i = {}) => {
+      const r = node('div', B || two ? 'item' : 'item one'); r.append(field(A,'a',i.a,120));
+      if (B) r.append(field(B,'b',i.b,300)); if (two) r.append(field('Link','url',i.url,500));
+      if (link) { const l = field('Link (optional)','url',i.url,500); l.className = 'file2'; r.append(l); }
+      r.append(small('×','Remove',() => { r.remove(); preview(); })); rows.append(r); return r;
+    };
+    (items?.length ? items : [{}]).forEach(add);
+    const more = node('button','','Add another'); more.type = 'button'; more.onclick = () => add().querySelector('input').focus();
+    inner.append(rows, more);
+  };
+  if (own) {
+    const l = node('label','','What goes in it'), c = node('select'); c.id = 'f' + (++uid); l.style.marginBottom = '12px';
+    for (const [k, v] of Object.entries(TYPES)) c.append(new Option(v[0], k, false, k === box.type));
+    let kept = s.items || [];
+    c.onchange = () => { const now = readItems(box); if (now.length) kept = now; box.type = c.value; draw(kept); preview(); };
+    l.append(c); box.append(l);
+  }
+  draw(s.items); box.append(inner); $('sections').append(box); return box;
 }
+
+// Order, headings and visibility of everything on the page.
+let layout = [];
+const LABEL = {about:'About', social:'Social media', contact:'Contact details', videos:'Videos', reels:'Reels', photos:'Gallery photos', footer:'Footer with all details', qr:'QR code'};
+const blockOf = k => [...$('sections').children].find(b => b.sid === k);
+function syncLayout() {
+  if (!layout.length) layout = T.layoutOf({});
+  layout = layout.filter(l => LABEL[l.k] || blockOf(l.k));
+  for (const b of $('sections').children) if (!layout.some(l => l.k === b.sid)) layout.splice(layout.findIndex(l => l.k === 'footer'), 0, {k:b.sid, hide:false});
+}
+function moveSection(k, d) {
+  const i = layout.findIndex(l => l.k === k), j = i + d; if (j < 0 || layout[j].k === 'footer') return;
+  [layout[i], layout[j]] = [layout[j], layout[i]]; preview(); $('layout').querySelector(`[data-k="${k}"][data-d="${d}"]`)?.focus();
+}
+let drawn = '';
+function drawLayout() {
+  const sig = layout.map(l => l.k).join();
+  if (sig !== drawn) {
+    drawn = sig;
+    $('layout').replaceChildren(...layout.map(l => {
+      const row = node('div','lay'), n = node('div','n'), fixed = l.k === 'footer' || l.k === 'qr', hide = node('button','t'); row.k = l.k; hide.type = 'button';
+      if (fixed) n.append(node('b','',LABEL[l.k]));
+      else { const i = node('input'); i.id = 'lay-' + l.k; i.maxLength = 60; i.oninput = () => { const b = blockOf(l.k); if (b) b.querySelector('.stitle').value = i.value; else layout.find(x => x.k === l.k).title = i.value.trim(); }; n.append(i, node('small')); }
+      hide.onclick = () => { const x = layout.find(x => x.k === l.k); x.hide = !x.hide; preview(); };
+      row.append(n);
+      if (!fixed) for (const [d, a, w] of [[-1,'↑','Move up'],[1,'↓','Move down']]) { const b = small(a, w, () => moveSection(l.k, d)); b.dataset.k = l.k; b.dataset.d = d; row.append(b); }
+      row.append(hide); return row;
+    }));
+  }
+  for (const row of $('layout').children) {
+    const l = layout.find(x => x.k === row.k), i = row.querySelector('input'), b = blockOf(l.k), name = b ? val(b,'stitle') || 'Custom section' : LABEL[l.k];
+    row.classList.toggle('off', l.hide); const t = row.querySelector('.t'); t.textContent = l.hide ? 'Show' : 'Hide'; t.setAttribute('aria-label', (l.hide ? 'Show ' : 'Hide ') + name);
+    if (!i) continue;
+    i.setAttribute('aria-label', 'Heading for ' + name); i.placeholder = b ? 'Section name' : 'No heading';
+    if (document.activeElement !== i) i.value = b ? val(b,'stitle') : l.title || '';
+    row.querySelector('small').textContent = b ? '' : LABEL[l.k];
+  }
+}
+function addOther(v = {}) {
+  const r = document.createElement('div'); r.className = 'item';
+  r.append(field('App or site name','title',v.name,30), field('Profile link','url',v.url,500), small('×','Remove', () => { r.remove(); preview(); })); $('others').append(r); return r;
+}
+$('addother').onclick = () => addOther().querySelector('input').focus();
 const LINKS = ['Menu','Shop','Portfolio','Google review','Price list','Blog','Custom link'];
 $('linkkinds').innerHTML = LINKS.map(l => `<button type="button" data-l="${l}">+ ${l}</button>`).join('');
 function addLink(l = {}) {
@@ -173,7 +247,17 @@ $('kinds').onclick = e => { const b = e.target.closest('button'); if (b) addSect
 const readRows = () => {
   const o = {}, v = [...$('videos').children].map(r => ({url:val(r,'url'), title:val(r,'title')})).filter(x => x.url);
   const reels = [...$('reels').children].filter(r => val(r,'url')).map(r => ({url:val(r,'url'), title:val(r,'title'), ...(r.cover ? {cover:r.cover} : {})}));
-  const s = [...$('sections').children].map(b => ({kind:b.kind, title:val(b,'stitle') || KINDS[b.kind][0], items:[...b.querySelectorAll('.item')].map(r => ({a:val(r,'a'), b:val(r,'b'), ...(val(r,'url') ? {url:val(r,'url')} : {})})).map(i => i.a ? i : {...i, a:i.b, b:''}).filter(i => i.a)})).filter(x => x.items.length);
+  const host = u => u.replace(/^https?:\/\/(www\.)?/,'').split('/')[0];
+  const s = [...$('sections').children].map(b => {
+    const base = {id:b.sid, kind:b.kind, title:val(b,'stitle') || (b.type ? '' : KINDS[b.kind][0]), ...(b.type && b.type !== 'list' ? {type:b.type} : {})};
+    if (b.type === 'text') return {...base, text:val(b,'text')};
+    if (b.type === 'photos') return {...base, photos:[...b.held]};
+    const items = readItems(b);
+    return {...base, items:b.type === 'videos' ? items.filter(i => i.url) : items.map(i => i.a ? i : {...i, a:i.b || (i.url ? host(i.url) : ''), b:''}).filter(i => i.a)};
+  }).filter(x => x.text || x.items?.length || x.photos && (x.photos.length || blockOf(x.id).querySelector('.pics').files.length));
+  const others = [...$('others').children].map(r => ({name:val(r,'title'), url:val(r,'url')})).filter(x => x.url); if (others.length) o.others = others;
+  syncLayout(); const keep = layout.filter(l => LABEL[l.k] || s.some(x => x.id === l.k)).map(l => ({...l}));
+  if (JSON.stringify(keep) !== JSON.stringify(T.layoutOf({sections:s}))) o.layout = keep;
   if (v.length) o.videos = v; if (reels.length) o.reels = reels; if (s.length) o.sections = s;
   return o;
 };
@@ -193,7 +277,7 @@ const read = () => {
 };
 const fileUrl = id => GH ? BASE + editing + '/' + id : '/_blob/' + id;
 // True once anything at all is filled in; the theme and the page link alone don't count.
-const hasAny = o => Object.keys(o).some(k => !['theme','slug','color'].includes(k)) || !!(held.photo || held.logo || held.cover || held.gallery.length || $('cover').files[0] || $('gallery').files.length || held.files.length || $('photo').files[0] || $('logo').files[0] || $('pdfs').files.length);
+const hasAny = o => Object.keys(o).some(k => !['theme','slug','color','layout'].includes(k)) || !!(held.photo || held.logo || held.cover || held.gallery.length || $('cover').files[0] || $('gallery').files.length || held.files.length || $('photo').files[0] || $('logo').files[0] || $('pdfs').files.length);
 // Uses the typed page link, or makes one from whatever is known, and adds a number if it is taken.
 function pickSlug(o) {
   const base = slugify(o.slug || '') || slugify(o.name || '') || slugify(o.company || '') || slugify((o.email || '').split('@')[0]) || 'card-' + Math.random().toString(36).slice(2, 7);
@@ -203,11 +287,12 @@ function pickSlug(o) {
 const blob = f => f ? fileUrl(f.id) : '';
 function preview() {
   markSocial();
-  const o = read(), empty = !hasAny(o), d = empty ? {...SAMPLE} : o;
+  const o = read(); drawLayout(); const empty = !hasAny(o), d = empty ? {...SAMPLE, layout:o.layout} : o;
   d.photo = local.photo || blob(held.photo); d.logo = local.logo || blob(held.logo); d.cover = local.cover || blob(held.cover); d.gallery = [...held.gallery.map(blob), ...shots];
   d.files = [...held.files.map(f => ({label:f.label, src:'#'})), ...[...$('pdfs').files].map(f => ({label:f.name.replace(/\.pdf$/i,''), src:'#'}))];
   const shown = [...$('reels').children].filter(r => val(r,'url'));
   if (d.reels) d.reels = d.reels.map((r, i) => ({...r, cover:shown[i].url || (r.cover ? fileUrl(r.cover) : '')}));
+  if (d.sections) d.sections = d.sections.map(s => s.photos ? {...s, photos:[...s.photos.map(fileUrl), ...blockOf(s.id).shots]} : s);
   try { d.qr = qrCanvas(BASE + (editing || slugify($('slug').value) || 'preview') + '/', 400).toDataURL(); } catch {}
   shadow.innerHTML = `<style>${T.css(theme)}</style>` + T.body(d, theme);
   $('note').textContent = T.THEMES[theme].note + (empty ? '। तलको डिटेल नमुना मात्र हो।' : '');
@@ -219,7 +304,7 @@ const say = t => { $('msg').textContent = t; };
 $('form').addEventListener('input', e => {
   if (e.target.id === 'slug') slugTouched = true;
   if (e.target.id === 'name' && !slugTouched) $('slug').value = slugify($('name').value);
-  if (e.target.id === 'gallery') pickGallery(e.target);
+  if (e.target.id === 'gallery') pickMany(e.target, GAL);
   if (['photo','logo','cover'].includes(e.target.id)) {
     const k = e.target.id; picked(e.target, SIZE[k], u => { if (local[k]) URL.revokeObjectURL(local[k]); local[k] = u; });
   }
@@ -233,7 +318,8 @@ $('colors').addEventListener('change', e => { color = e.target.value; preview();
 function fill(o, ed = o?.slug || null) {
   $('form').reset(); editing = ed; slugTouched = !!o?.slug;
   for (const r of $('reels').children) if (r.url) URL.revokeObjectURL(r.url);
-  for (const k of ['videos','reels','sections','links']) $(k).replaceChildren();
+  layout = T.layoutOf(o || {}); drawn = '';
+  for (const k of ['videos','reels','sections','links','others']) $(k).replaceChildren();
   openSocial(null);
   for (const k in local) if (local[k]) URL.revokeObjectURL(local[k]);
   shots.forEach(u => URL.revokeObjectURL(u)); shots = []; local = {}; held = {photo:o?.photo||null, logo:o?.logo||null, cover:o?.cover||null, gallery:[...(o?.gallery||[])], files:[...(o?.files||[])]};
@@ -241,7 +327,7 @@ function fill(o, ed = o?.slug || null) {
     for (const k of TEXT) $(k).value = o[k] || '';
     for (const k in T.SOCIAL) $('s-'+k).value = o.social?.[k] || '';
     (o.links||[]).forEach(addLink);
-    (o.videos||[]).forEach(addVideo); (o.reels||[]).forEach(addReel); (o.sections||[]).forEach(addSection);
+    (o.videos||[]).forEach(addVideo); (o.reels||[]).forEach(addReel); (o.sections||[]).forEach((s, i) => addSection({...s, id:s.id || 's' + i})); (o.others||[]).forEach(addOther);
     theme = T.THEMES[o.theme] ? o.theme : 'himal'; $('t-'+theme).checked = true; color = o.color || '';
   }
   if (!o) color = ''; $('t-'+theme).checked = true; drawColors(); $('slug').readOnly = !!editing; showHeld(); preview();
@@ -294,16 +380,18 @@ async function picked(input, size, done) {
   try { const b = await shrink(f, ...size); if (input.files[0] === f) { done(URL.createObjectURL(b)); say(''); preview(); } }
   catch (e) { if (input.files[0] === f) { input.value = ''; say(e.message); preview(); } }
 }
-async function pickGallery(input) {
-  const list = [...input.files]; shots.forEach(u => URL.revokeObjectURL(u)); shots = [];
-  if (list.length > 20) { input.value = ''; say('Choose up to 20 gallery photos at a time.'); return preview(); }
+const GAL = {get shots() { return shots; }, set shots(v) { shots = v; }};
+async function pickMany(input, box) {
+  const list = [...input.files]; box.shots.forEach(u => URL.revokeObjectURL(u)); box.shots = [];
+  if (list.length > 20) { input.value = ''; say('Choose up to 20 photos at a time.'); return preview(); }
   list.forEach(f => raw(f).catch(() => {}));
   const got = []; let bad = '';
   for (const f of list) { try { got.push(URL.createObjectURL(await shrink(f, ...SIZE.gallery))); } catch (e) { bad ||= e.message; } }
   if (input.files.length !== list.length || input.files[0] !== list[0]) return got.forEach(u => URL.revokeObjectURL(u));
   if (bad) { got.forEach(u => URL.revokeObjectURL(u)); input.value = ''; say(bad); return preview(); }
-  shots = got; preview();
+  box.shots = got; preview();
 }
+const newPics = () => [...$('sections').children].filter(b => b.type === 'photos').map(b => [b.sid, [...b.querySelector('.pics').files]]);
 // GitHub version: builds every file here and commits them together.
 const png = c => new Promise(ok => c.toBlob(ok, 'image/png'));
 function qrSvg(url) {
@@ -324,6 +412,7 @@ async function deploy(o) {
     if ($('cover').files[0]) put(o.cover = 'cover.jpg', await shrink($('cover').files[0], ...SIZE.cover));
     for (const [i, f] of [...$('gallery').files].entries()) { const n = `gallery-${stamp}-${i}.jpg`; put(n, await shrink(f, ...SIZE.gallery)); o.gallery.push(n); }
     if (!o.gallery.length) delete o.gallery;
+    let np = 0; for (const [id, fs] of newPics()) for (const f of fs) { const n = `sec-${stamp}-${np++}.jpg`; put(n, await shrink(f, ...SIZE.gallery)); o.sections.find(s => s.id === id).photos.push(n); }
     const files = held.files.map(f => ({label:f.label, file:f.id}));
     for (const f of $('pdfs').files) {
       if (f.size > 20e6) throw {message:f.name + ' is larger than 20 MB.'};
@@ -367,6 +456,8 @@ $('form').addEventListener('submit', async e => {
   if (GH && !orders) return say('Orders are still loading. Try again in a moment.');
   o.slug = editing || pickSlug(o);
   const bad = [...$('videos').querySelectorAll('.url')].find(i => i.value.trim() && !T.webUrl(i.value)) || [...$('reels').querySelectorAll('.url')].find(i => i.value.trim() && !T.webUrl(i.value));
+  const badLink = [...$('others').querySelectorAll('.url')].find(i => i.value.trim() && !(T.webUrl(i.value) && /\.\w/.test(i.value)));
+  if (badLink) { say('For other social media, paste the full profile link.'); return badLink.focus(); }
   if (bad) { say('That video link does not work. Use Copy link in the app and paste it again.'); return bad.focus(); }
   if (GH) return deploy(o);
   busy = true; $('save').disabled = true; say('Saving...');
@@ -377,6 +468,7 @@ $('form').addEventListener('submit', async e => {
       if ($('photo').files[0]) next.photo = await up(await shrink($('photo').files[0], ...SIZE.photo), 'photo');
       if ($('logo').files[0]) next.logo = await up(await shrink($('logo').files[0], ...SIZE.logo), 'logo');
       if ($('cover').files[0]) next.cover = await up(await shrink($('cover').files[0], ...SIZE.cover), 'cover');
+      for (const [id, fs] of newPics()) for (const f of fs) o.sections.find(s => s.id === id).photos.push((await assets.upload(await shrink(f, ...SIZE.gallery))).id);
       for (const f of $('gallery').files) next.gallery.push(await up(await shrink(f, ...SIZE.gallery), 'gallery'));
       const rows = [...$('reels').children].filter(r => val(r,'url'));
       for (const [i, r] of rows.entries()) { const f = r.querySelector('.cover').files[0]; if (f) o.reels[i].cover = (await assets.upload(await shrink(f, ...SIZE.reel))).id; }

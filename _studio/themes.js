@@ -118,7 +118,7 @@
 .np .main{background:var(--a);color:var(--on)}.np .side{background:var(--soft);color:inherit}
 .np .about{padding:14px 24px 4px;white-space:pre-line;text-align:center}.np .rows{padding:12px 20px}
 .np .row{display:flex;align-items:center;gap:14px;min-height:62px;padding-block:9px;color:inherit;text-decoration:none}.np .row i{flex:none;width:42px;height:42px;display:grid;place-items:center;font-style:normal}.np .row span{min-width:0}.np .row b,.np .row small{display:block;line-height:1.3}.np .row small{font-size:14px;opacity:.82}
-.np .social{display:flex;gap:8px;overflow-x:auto;margin-inline:-20px;padding:3px 20px 10px}.np .social a{flex:0 0 72px;color:inherit;text-decoration:none;text-align:center;font-size:14px;font-weight:600}.np .social i{font-style:normal;width:54px;height:54px;margin:0 auto 5px;display:grid;place-items:center;border-radius:50%;background:var(--a);color:var(--on)}
+.np .social{display:flex;gap:8px;overflow-x:auto;margin-inline:-20px;padding:3px 20px 10px}.np .social a{flex:0 0 72px;color:inherit;text-decoration:none;text-align:center;font-size:14px;font-weight:600}.np .social i{font-style:normal;font-weight:700;font-size:21px;width:54px;height:54px;margin:0 auto 5px;display:grid;place-items:center;border-radius:50%;background:var(--a);color:var(--on)}
 .np .foot{margin-top:auto;background:var(--a);color:var(--on);padding:30px 20px calc(30px + env(safe-area-inset-bottom,0px))}.np .fname{display:block;font-size:25px;line-height:1.2}.np .foot dl{margin:16px 0 0}.np .foot dl div{display:flex;gap:12px;padding:5px 0}.np .foot dt{flex:0 0 96px;font-weight:600}.np .foot dd{margin:0;min-width:0}.np .foot a{color:inherit;text-underline-offset:3px}
 .np .qr{margin-top:24px;text-align:center}.np .qr img{display:block;margin:0 auto 8px;width:190px;height:190px;border-radius:12px;background:#fff}
 .np .gap{flex:1 0 34px}
@@ -128,7 +128,7 @@
 .np .shot{display:grid;place-items:center;position:relative;overflow:hidden;background:var(--a);border-radius:12px}.np .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.np .play{position:relative}
 .np .vid,.np .reel{display:block;color:inherit;text-decoration:none}.np .vid+.vid{margin-top:16px}.np .vid .shot{aspect-ratio:16/9}.np .vid b,.np .reel b{display:block;margin-top:6px;line-height:1.3}.np .vid iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px}
 .np .reels{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding-inline:20px;scroll-padding-inline:20px}.np .reel{flex:0 0 150px;scroll-snap-align:start}.np .reel .shot{aspect-ratio:9/16}
-.np ul{list-style:none;margin:0;padding:0}.np .items li{padding:11px 0;border-top:1px solid var(--line)}.np .items b,.np .items span{display:block}.np .items a{color:inherit;text-underline-offset:3px}.np .chips{display:flex;flex-wrap:wrap;gap:8px}.np .chips li{background:var(--soft);border-radius:99px;padding:6px 16px;font-weight:600}
+.np ul{list-style:none;margin:0;padding:0}.np .items li{padding:11px 0;border-top:1px solid var(--line)}.np .items b,.np .items span{display:block}.np .items a{color:inherit;text-underline-offset:3px}.np .text{white-space:pre-line}.np .btns{display:grid;gap:10px}.np .btns a{min-height:52px;display:grid;place-items:center;text-align:center;padding:8px 16px;background:var(--a);color:var(--on);font-weight:600;text-decoration:none;border-radius:12px}.np .chips{display:flex;flex-wrap:wrap;gap:8px}.np .chips li{background:var(--soft);border-radius:99px;padding:6px 16px;font-weight:600}
 .np a:focus-visible,.np button:focus-visible{outline:3px solid currentColor;outline-offset:3px}`;
 
   // Nothing is compulsory. Without a name, the best other detail becomes the heading.
@@ -137,6 +137,17 @@
     const s = Object.values(d.social || {}).find(v => v && !/[/:]/.test(v));
     const name = d.company || d.role || (s && s.replace(/^@/, '')) || d.email || d.phone || d.phone2 || d.whatsapp || d.viber || 'Digital profile';
     return { ...d, name, company: name === d.company ? '' : d.company, role: name === d.role ? '' : d.role };
+  }
+
+  // Page sections in order. Built-in ones have fixed keys; added ones use their own id.
+  const BUILTIN = { about: '', social: 'Social media', contact: '', videos: 'Videos', reels: 'Reels', photos: 'Photos' };
+  const secId = (s, i) => s.id || 's' + i;
+  function layoutOf(d) {
+    const ids = (d.sections || []).map(secId), saved = (d.layout || []).filter(l => l.k in BUILTIN || ids.includes(l.k)), has = k => saved.some(l => l.k === k);
+    const end = k => ({ k, hide: !!(d.layout || []).find(l => l.k === k)?.hide });
+    return [...saved.map(l => ({ k: l.k, ...(l.k in BUILTIN ? { title: l.title ?? BUILTIN[l.k] } : {}), hide: !!l.hide })),
+      ...Object.keys(BUILTIN).filter(k => !has(k)).map(k => ({ k, title: BUILTIN[k], hide: false })),
+      ...ids.filter(k => !has(k)).map(k => ({ k, hide: false })), end('footer'), end('qr')];
   }
 
   function body(d, theme) {
@@ -165,15 +176,37 @@
       const u = socialUrl(k, (d.social || {})[k]);
       return u ? `<a href="${esc(u)}" target="_blank" rel="noopener" ><i>${icon(SOCIAL[k][2])}</i>${SOCIAL[k][0]}</a>` : '';
     }).join('');
-    const videos = (d.videos || []).filter(v => webUrl(v.url)).map(v => {
+    const others = (d.others || []).filter(o => webUrl(o.url)).map(o => `<a href="${esc(webUrl(o.url))}" target="_blank" rel="noopener"><i>${esc([...(o.name || site(o.url))][0].toUpperCase())}</i>${esc(o.name || site(o.url))}</a>`).join('');
+    const out = 'target="_blank" rel="noopener"';
+    const video = v => {
       const id = ytId(v.url);
-      return `<a class="vid" href="${esc(webUrl(v.url))}" target="_blank" rel="noopener"${id ? ` data-yt="${id}"` : ''}><span class="shot">${id ? `<img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy">` : ''}${PLAY}</span><b>${esc(v.title || (id ? 'Watch video' : 'Watch on ' + site(v.url)))}</b></a>`;
-    }).join('');
-    const reels = (d.reels || []).filter(r => webUrl(r.url)).map(r => `<a class="reel" href="${esc(webUrl(r.url))}" target="_blank" rel="noopener"><span class="shot">${r.cover ? `<img src="${esc(r.cover)}" alt="" loading="lazy">` : ''}${PLAY}</span><b>${esc(r.title || site(r.url))}</b></a>`).join('');
-    const sections = (d.sections || []).map(s => {
-      const items = (s.items || []).filter(i => i.a);
-      if (!items.length) return '';
-      return `<section class="sec"><h2>${esc(s.title)}</h2>${CHIPS.includes(s.kind) ? `<ul class="chips">${items.map(i => `<li>${esc(i.a)}</li>`).join('')}</ul>` : `<ul class="items">${items.map(i => `<li><b>${webUrl(i.url) ? `<a href="${esc(webUrl(i.url))}" target="_blank" rel="noopener">${esc(i.a)}</a>` : esc(i.a)}</b>${i.b ? `<span>${esc(i.b)}</span>` : ''}</li>`).join('')}</ul>`}</section>`;
+      return webUrl(v.url) ? `<a class="vid" href="${esc(webUrl(v.url))}" ${out}${id ? ` data-yt="${id}"` : ''}><span class="shot">${id ? `<img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy">` : ''}${PLAY}</span><b>${esc(v.title || (id ? 'Watch video' : 'Watch on ' + site(v.url)))}</b></a>` : '';
+    };
+    const photos = list => list && list.length ? `<div class="photos">${list.map((g, i) => `<a href="${esc(g)}" ${out}><img src="${esc(g)}" alt="Photo ${i + 1}" loading="lazy"></a>`).join('')}</div>` : '';
+    const reels = (d.reels || []).filter(r => webUrl(r.url)).map(r => `<a class="reel" href="${esc(webUrl(r.url))}" ${out}><span class="shot">${r.cover ? `<img src="${esc(r.cover)}" alt="" loading="lazy">` : ''}${PLAY}</span><b>${esc(r.title || site(r.url))}</b></a>`).join('');
+    const content = s => {
+      const items = (s.items || []).filter(i => i.a), list = f => items.length ? f() : '';
+      if (s.type === 'text') return s.text ? `<p class="text">${esc(s.text)}</p>` : '';
+      if (s.type === 'photos') return photos(s.photos);
+      if (s.type === 'videos') return (s.items || []).map(i => video({ url: i.url, title: i.a })).join('');
+      if (s.type === 'buttons') return list(() => `<div class="btns">${items.filter(i => webUrl(i.url)).map(i => `<a href="${esc(webUrl(i.url))}" ${out}>${esc(i.a)}</a>`).join('')}</div>`);
+      if (s.type === 'tags' || CHIPS.includes(s.kind)) return list(() => `<ul class="chips">${items.map(i => `<li>${esc(i.a)}</li>`).join('')}</ul>`);
+      return list(() => `<ul class="items">${items.map(i => `<li><b>${webUrl(i.url) ? `<a href="${esc(webUrl(i.url))}" ${out}>${esc(i.a)}</a>` : esc(i.a)}</b>${i.b ? `<span>${esc(i.b)}</span>` : ''}</li>`).join('')}</ul>`);
+    };
+    const parts = {
+      about: d.about ? `<p class="about">${esc(d.about)}</p>` : '',
+      social: social || others ? `<div class="social">${social}${others}</div>` : '',
+      contact: rows ? `<nav class="rows" aria-label="Contact">${rows}</nav>` : '',
+      videos: (d.videos || []).map(video).join(''),
+      reels: reels ? `<div class="reels" tabindex="0" aria-label="Reels">${reels}</div>` : '',
+      photos: photos(d.gallery)
+    }, titles = {};
+    (d.sections || []).forEach((s, i) => { parts[secId(s, i)] = content(s); titles[secId(s, i)] = s.title; });
+    const layout = layoutOf(d), hidden = k => layout.find(l => l.k === k).hide;
+    const sections = layout.filter(l => parts[l.k] && !l.hide).map(l => {
+      const title = titles[l.k] ?? l.title, wide = l.k === 'about' || l.k === 'contact'; // these carry their own side padding
+      const head = title ? `<h2>${esc(title)}</h2>` : '';
+      return wide ? (head ? `<section><div class="sec">${head}</div>${parts[l.k]}</section>` : parts[l.k]) : `<section class="sec">${head}${parts[l.k]}</section>`;
     }).join('');
     // Footer: every contact detail as text; one line when the same number is used for several apps.
     const lines = [], same = {};
@@ -186,11 +219,12 @@
     if (webUrl(d.website)) lines.push({ label: 'Website', v: String(d.website).replace(/^https?:\/\//, '').replace(/\/$/, ''), href: webUrl(d.website) });
     if (d.address) lines.push({ label: 'Address', v: d.address, href: webUrl(d.map) || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(d.address) });
     const sub = [d.role, d.dept, d.company].filter(Boolean).join(', ');
-    const footer = `<footer class="foot"><b class="fname">${esc(d.name)}</b>${sub ? `<p>${esc(sub)}</p>` : ''}${lines.length ? `<dl>${lines.map(l => `<div><dt>${l.label}</dt><dd><a href="${esc(l.href)}"${/^https?:/.test(l.href) ? ' target="_blank" rel="noopener"' : ''}>${esc(l.v)}</a></dd></div>`).join('')}</dl>` : ''}${d.qr ? `<div class="qr"><img src="${esc(d.qr)}" alt="QR code for this profile" width="190" height="190"><p>Scan to open this profile</p></div>` : ''}</footer>`;
+    const foot = !hidden('footer'), qr = d.qr && !hidden('qr');
+    const footer = !foot && !qr ? '' : `<footer class="foot">${foot ? `<b class="fname">${esc(d.name)}</b>${sub ? `<p>${esc(sub)}</p>` : ''}` : ''}${foot && lines.length ? `<dl>${lines.map(l => `<div><dt>${l.label}</dt><dd><a href="${esc(l.href)}"${/^https?:/.test(l.href) ? ' target="_blank" rel="noopener"' : ''}>${esc(l.v)}</a></dd></div>`).join('')}</dl>` : ''}${qr ? `<div class="qr"><img src="${esc(d.qr)}" alt="QR code for this profile" width="190" height="190"><p>Scan to open this profile</p></div>` : ''}</footer>`;
     const c = color(theme, d.color);
     return `<div class="np" style="--a:${c[1]};--on:${c[2]}"><main class="card"><header class="hero">${d.cover ? `<img class="art cover" src="${esc(d.cover)}" alt="">` : t.art}${d.logo ? `<img class="logo" src="${esc(d.logo)}" alt="${esc(d.company || 'Logo')}">` : ''}${d.photo ? `<img class="face" src="${esc(d.photo)}" alt="${esc(d.name)}">` : `<div class="face" aria-hidden="true">${esc(initials)}</div>`}<div class="who"><h1>${esc(d.name)}${d.cred ? `<small>, ${esc(d.cred)}</small>` : ''}</h1>${sub ? `<p class="role">${esc(sub)}</p>` : ''}${d.tagline ? `<p class="tag">${esc(d.tagline)}</p>` : ''}${d.badge ? `<span class="badge">${esc(d.badge)}</span>` : ''}</div></header>
 <div class="acts"><a class="main" href="contact.vcf">Save contact</a><button class="side" type="button" data-share>Share</button></div>
-${d.about ? `<p class="about">${esc(d.about)}</p>` : ''}${social ? `<section class="sec"><h2>Social media</h2><div class="social">${social}</div></section>` : ''}<nav class="rows" aria-label="Contact">${rows}</nav>${videos ? `<section class="sec"><h2>Videos</h2>${videos}</section>` : ''}${reels ? `<section class="sec"><h2>Reels</h2><div class="reels" tabindex="0" aria-label="Reels">${reels}</div></section>` : ''}${(d.gallery || []).length ? `<section class="sec"><h2>Photos</h2><div class="photos">${d.gallery.map((g, i) => `<a href="${esc(g)}" target="_blank" rel="noopener"><img src="${esc(g)}" alt="Photo ${i + 1}" loading="lazy"></a>`).join('')}</div></section>` : ''}${sections}<div class="gap"></div>${footer}</main></div>`;
+${sections}<div class="gap"></div>${footer}</main></div>`;
   }
 
   const css = theme => BASE + (THEMES[theme] || THEMES.himal).css;
@@ -259,5 +293,5 @@ document.querySelectorAll('[data-yt]').forEach(a => a.onclick = e => {
     return '# Profiles\n\n| Name | Theme | Link | QR |\n|---|---|---|---|\n' + [...orders].sort((a, b) => a.slug < b.slug ? -1 : 1)
       .map(p => `| ${cell(named(p).name)} | ${p.theme || 'own page'} | ${base}${p.slug}/ | [PNG](../${p.slug}/qr.png), [SVG](../${p.slug}/qr.svg) |`).join('\n') + '\n';
   }
-  return { COLORS, CHIPS, named, vcard, list, THEMES, SOCIAL, esc, body, css, page, fontUrl, phoneDigits, webUrl, socialUrl, ytId, icon };
+  return { BUILTIN, layoutOf, COLORS, CHIPS, named, vcard, list, THEMES, SOCIAL, esc, body, css, page, fontUrl, phoneDigits, webUrl, socialUrl, ytId, icon };
 });

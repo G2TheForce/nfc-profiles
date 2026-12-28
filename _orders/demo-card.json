@@ -26,6 +26,18 @@
   ],
   "sections": [
     {
+      "id": "actions",
+      "kind": "other",
+      "title": "Quick actions",
+      "type": "buttons",
+      "items": [
+        {
+          "a": "Get a quote",
+          "url": "https://example.com"
+        }
+      ]
+    },
+    {
       "kind": "services",
       "title": "Services",
       "items": [
@@ -63,6 +75,24 @@
           "b": "10 am to 5 pm"
         }
       ]
+    }
+  ],
+  "layout": [
+    {
+      "k": "about"
+    },
+    {
+      "k": "actions"
+    },
+    {
+      "k": "social",
+      "title": "Follow me"
+    }
+  ],
+  "others": [
+    {
+      "name": "Discord",
+      "url": "https://discord.com/"
     }
   ],
   "theme": "himal",
