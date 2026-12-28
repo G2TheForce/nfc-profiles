@@ -42,7 +42,7 @@ button.x{padding:0;width:46px;font-size:22px}
 @media(max-width:560px){.item{grid-template-columns:minmax(0,1fr) auto}.item label{grid-column:1}.item .file{grid-column:1}.item .x{grid-column:2;grid-row:1}fieldset{grid-template-columns:minmax(0,1fr)}.order{grid-template-columns:120px minmax(0,1fr)}.order .bar{grid-column:1/-1}}
 </style>
 <div class="band">
-<h1>New card order</h1>
+<h1>नयाँ कार्ड अर्डर</h1>
 <form id="connect" hidden>
 <div id="tokenrow"><label>GitHub token<input id="token" type="password" autocomplete="current-password" spellcheck="false"></label>
 <p class="hint"><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Create a token on GitHub</a>: choose "Only select repositories", pick nfc-profiles, then set Contents to "Read and write". The token is kept only until you close this tab.</p>
@@ -52,7 +52,7 @@ button.x{padding:0;width:46px;font-size:22px}
 </form>
 <div class="desk">
 <form id="form" novalidate>
-<p class="hint" style="margin-bottom:16px">Nothing is required. The page is made from whatever details you have.</p>
+<p class="hint" style="margin-bottom:16px">कुनै पनि कुरा अनिवार्य छैन। जति डिटेल छ, त्यतिले नै पेज बन्छ।</p>
 <fieldset><legend>Customer</legend>
 <label>Full name<input id="name" maxlength="80" autocomplete="off"></label>
 <label>Page link<input id="slug" maxlength="60" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Made for you if left empty"></label>
@@ -69,10 +69,10 @@ button.x{padding:0;width:46px;font-size:22px}
 <label>Website<input id="website" maxlength="300" autocapitalize="none"></label>
 <label>Address<input id="address" maxlength="140"></label>
 </fieldset>
-<div class="group" id="social"><h2>Social media</h2><div class="icons" id="icons"></div><p class="hint" id="socialhint">Tap an icon to add a link or username.</p></div>
+<div class="group" id="social"><h2>Social media</h2><div class="icons" id="icons"></div><p class="hint" id="socialhint">आइकन थिचेर लिङ्क वा username हाल्नुहोस्।</p></div>
 <div class="group"><h2>YouTube videos</h2><div id="videos"></div><button type="button" id="addvideo">Add video</button></div>
 <div class="group"><h2>Reels (Facebook, Instagram, TikTok)</h2><div id="reels"></div><button type="button" id="addreel">Add reel</button></div>
-<div class="group"><h2>Professional sections</h2><div id="sections"></div><p class="hint" style="margin-bottom:8px">Choose a section to add:</p><div class="bar" id="kinds"></div></div>
+<div class="group"><h2>Professional sections</h2><div id="sections"></div><p class="hint" style="margin-bottom:8px">थप्न चाहेको section छान्नुहोस्:</p><div class="bar" id="kinds"></div></div>
 <fieldset><legend>More links</legend>
 <label class="wide">One per line: name | link<textarea id="links" maxlength="2000" placeholder="Book a visit | example.com/book"></textarea></label>
 </fieldset>
@@ -81,7 +81,7 @@ button.x{padding:0;width:46px;font-size:22px}
 <label>Logo<input id="logo" type="file" accept="image/*"></label>
 <label class="wide">PDF (menu, portfolio, brochure)<input id="pdfs" type="file" accept="application/pdf" multiple></label>
 <p class="hint wide" id="have"></p>
-<p class="hint wide">Already have an HTML page or ZIP? Send it to Claude in the chat to work from it.</p>
+<p class="hint wide">पहिल्यै बनेको HTML वा ZIP छ भने Claude को च्याटमा हाल्नुहोस्। त्यसैमाथि काम हुन्छ।</p>
 </fieldset>
 <div class="bar"><button class="go" id="save" disabled>Save order</button><button type="button" id="clear">Clear form</button></div>
 <p id="msg" role="status"></p>
@@ -181,7 +181,7 @@ function preview() {
   const shown = [...$('reels').children].filter(r => val(r,'url'));
   if (d.reels) d.reels = d.reels.map((r, i) => ({...r, cover:shown[i].url || (r.cover ? fileUrl(r.cover) : '')}));
   shadow.innerHTML = `<style>${T.css(theme)}</style>` + T.body(d, theme);
-  $('note').textContent = T.THEMES[theme].note + (empty ? '. The details below are only a sample.' : '');
+  $('note').textContent = T.THEMES[theme].note + (empty ? '। तलको डिटेल नमुना मात्र हो।' : '');
 }
 shadow.addEventListener('error', e => { if (e.target.tagName === 'IMG') e.target.style.display = 'none'; }, true); // YouTube thumbnails only load on the live page
 shadow.addEventListener('click', e => { if (e.target.closest('a')) e.preventDefault(); });

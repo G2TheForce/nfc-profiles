@@ -47,7 +47,7 @@
   const petals = (n, d, r) => Array.from({ length: n }, (_, i) => `<path d="${d}" transform="rotate(${i * 360 / n})"/>`).join('');
   const THEMES = {
     himal: {
-      name: 'Himal', note: 'Mountains at dusk, calm and warm', bar: '#f6a57a',
+      name: 'Himal', note: 'साँझको हिमाल, शान्त र न्यानो', bar: '#f6a57a',
       fonts: 'family=Yeseva+One&family=Mukta:wght@400;600;700',
       art: `<svg class="art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="hs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9785f"/><stop offset="1" stop-color="#fbd3a1"/></linearGradient></defs><path fill="url(#hs)" d="M0 0h400v300H0z"/><circle cx="292" cy="92" r="34" fill="#fff1d0"/><path fill="#d98d86" d="M0 205l58-46 40 26 62-78 48 58 36-32 60 62 44-34 52 40v99H0z"/><path fill="#fff4e6" d="M160 107l-31 39 17-6 12 9 13-10 20 7zM244 133l-21 19 13-2 9 7 10-6 9 2z"/><path fill="#8a5270" d="M0 238l70-50 66 48 70-62 72 60 56-38 66 46v58H0z"/><path fill="#3d2b4f" d="M0 268c60-34 110-18 170-6s130-34 230-8v46H0z"/></svg>`,
       css: `.np{background:#fff7ec;color:#33233f;--a:#3d2b4f;--on:#fff7ec;--line:#ecd6c2;--soft:#fbe6d0;font-family:Mukta,system-ui,sans-serif}
@@ -55,7 +55,7 @@
 .np .face{border:5px solid #fff7ec;border-radius:50%}.np .main{border-radius:99px}.np .row{border-bottom:1px solid var(--line)}.np .row i{background:var(--soft);border-radius:50%}`
     },
     neon: {
-      name: 'Neon', note: 'Dark and futuristic', bar: '#03110f',
+      name: 'Neon', note: 'भविष्यको प्रविधि जस्तो, अँध्यारो', bar: '#03110f',
       fonts: 'family=Oxanium:wght@500;700&family=Mukta:wght@400;600',
       art: `<svg class="art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#03110f" d="M0 0h400v300H0z"/><g fill="none" stroke="#0a2c27"><path d="M0 230h400M0 246h400M0 268h400M0 298h400M200 218L-120 300M200 218L0 300M200 218L110 300M200 218V300M200 218L290 300M200 218L400 300M200 218L520 300"/></g><g fill="none" stroke="#2fe6c0"><circle cx="200" cy="124" r="88" stroke-width="2" stroke-dasharray="120 24 8 24"/><circle cx="200" cy="124" r="104" stroke="#167a69" stroke-dasharray="2 10" stroke-width="6"/><path d="M20 60h46l14 14M380 60h-46l-14 14M20 188h40l12-12M380 188h-40l-12-12"/></g></svg>`,
       css: `.np{background:#03110f;color:#e2fff8;--a:#2fe6c0;--on:#03110f;--line:#124239;--soft:#08241f;font-family:Mukta,system-ui,sans-serif}
@@ -64,7 +64,7 @@
 .np .rows{display:grid;gap:8px}.np .row{background:var(--soft);border-left:3px solid var(--a);padding-inline:14px}.np .row i{color:var(--a)}`
     },
     executive: {
-      name: 'Executive', note: 'Large photo on clean white, for the office', bar: '#ffffff',
+      name: 'Executive', note: 'ठूलो फोटो, सफा सेतो, अफिसका लागि', bar: '#ffffff',
       fonts: 'family=Newsreader:opsz,wght@6..72,500&family=Mukta:wght@400;600;700',
       art: '',
       css: `.np{background:#fff;color:#14181c;--a:#7a1730;--on:#fff;--line:#dcdfe2;--soft:#f3f1f1;font-family:Mukta,system-ui,sans-serif}
@@ -73,7 +73,7 @@
 .np .logo{left:24px;right:auto}.np .main{border-radius:4px}.np .side{border-radius:4px}.np .about{text-align:left}.np .social{justify-content:flex-start}.np .row{border-top:1px solid var(--line)}.np .row i{color:var(--a)}`
     },
     mandala: {
-      name: 'Mandala', note: 'Vermilion and marigold, traditional Nepali', bar: '#b3151f',
+      name: 'Mandala', note: 'सिन्दूर र सयपत्री, नेपाली परम्परा', bar: '#b3151f',
       fonts: 'family=Yatra+One&family=Mukta:wght@400;600;700',
       art: `<svg class="art" viewBox="-200 -170 400 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#b3151f" d="M-200-170h400v340h-400z"/><g fill="#8f0e19">${petals(16, 'M0-100C26-130 22-168 0-196C-22-168-26-130 0-100', 0)}</g><g fill="#f7a21b">${petals(20, 'M0-84C13-100 11-118 0-130C-11-118-13-100 0-84', 0)}</g><g fill="#ffd873">${petals(20, 'M0-80C6-88 6-96 0-104C-6-96-6-88 0-80', 0)}</g><circle r="80" fill="#fff3d6"/></svg>`,
       css: `.np{background:#fff3d6;color:#4a0d12;--a:#b3151f;--on:#fff3d6;--line:#efcf94;--soft:#ffe3a6;font-family:Mukta,system-ui,sans-serif}
@@ -81,7 +81,7 @@
 .np .face{width:144px;height:144px;border-radius:50%;margin-bottom:116px}.np .main,.np .side{border-radius:14px}.np .row{border-bottom:2px dotted #e0ab4e}.np .row i{background:#f7a21b;border-radius:50% 50% 50% 0}`
     },
     bazaar: {
-      name: 'Bazaar', note: 'Bright colours, for shops and creators', bar: '#ffd21f',
+      name: 'Bazaar', note: 'चम्किलो रङ, पसल र क्रिएटरका लागि', bar: '#ffd21f',
       fonts: 'family=Baloo+2:wght@700;800&family=Mukta:wght@400;600;700',
       art: `<svg class="art" viewBox="0 0 400 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#ffd21f" d="M0 0h400v260H0z"/><circle cx="40" cy="60" r="78" fill="#ff5c8a"/><path fill="#1747d1" d="M400 0v170A170 170 0 0 1 230 0z"/><path fill="#ff7a2f" d="M0 260v-70h70v70z"/><path fill="#fff" d="M330 260a35 35 0 0 1 70 0z"/></svg>`,
       css: `.np{background:#ffd21f;color:#141a33;--a:#1747d1;--on:#fff;--line:#141a33;--soft:#fff;font-family:Mukta,system-ui,sans-serif}
