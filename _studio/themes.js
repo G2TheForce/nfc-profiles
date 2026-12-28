@@ -69,7 +69,7 @@
       css: `.np{background:#03110f;color:#e2fff8;--a:#2fe6c0;--on:#03110f;--line:#124239;--soft:#08241f;font-family:Mukta,system-ui,sans-serif}
 .np h1{font-family:Oxanium,system-ui,sans-serif;font-weight:700}.np .hero{padding-top:54px}.np .art{height:300px}
 .np .face{width:140px;height:140px;border-radius:50%;margin-bottom:56px}.np .main,.np .side{border-radius:0;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
-.np .rows{display:grid;gap:8px}.np .foot{background:var(--soft);color:inherit;border-top:2px solid var(--a)}.np .row{background:var(--soft);border-left:3px solid var(--a);padding-inline:14px}.np .row i{color:var(--a)}`
+.np .rows{display:grid;gap:8px}.np .cover~.who{padding-top:22px}.np .foot{background:var(--soft);color:inherit;border-top:2px solid var(--a)}.np .row{background:var(--soft);border-left:3px solid var(--a);padding-inline:14px}.np .row i{color:var(--a)}`
     },
     executive: {
       name: 'Executive', note: 'ठूलो फोटो, सफा सेतो, अफिसका लागि', bar: '#ffffff',
@@ -122,10 +122,10 @@
 .np .foot{background:var(--a);color:var(--on);padding:26px 20px calc(18px + env(safe-area-inset-bottom,0px));font-size:15px;line-height:1.45}
 .np .fhead{display:flex;justify-content:space-between;align-items:center;gap:18px}.np .fhead>:only-child{margin-inline:0 auto}.np .fname{display:block;font-size:19px;line-height:1.25;margin-bottom:3px}.np .fhead p{font-size:14px;opacity:.88}
 .np .qr{flex:none;margin:0;text-align:center;font-size:13px}.np .qr img{display:block;width:108px;height:108px;border-radius:8px;background:#fff;margin-bottom:4px}.np .fhead>.qr:only-child{margin-inline:auto}
-.np .foot dl{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;margin:20px 0 0;padding-top:18px;border-top:1px solid color-mix(in srgb,currentColor 28%,transparent)}.np .foot dl div{min-width:0}.np .foot dl div:last-child:nth-child(odd){grid-column:1/-1}.np .foot dt{font-size:13px;opacity:.82}.np .foot dd{margin:0}.np .foot a{display:inline-block;padding:2px 0;color:inherit;text-decoration:none;font-weight:600}.np .foot a:hover{text-decoration:underline}
+.np .foot dl{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:dense;gap:12px 18px;margin:20px 0 0;padding-top:18px;border-top:1px solid color-mix(in srgb,currentColor 28%,transparent)}.np .foot dl div{min-width:0}.np .foot .long{grid-column:1/-1}.np .foot dt{font-size:13px;opacity:.82}.np .foot dd{margin:0}.np .foot a{display:inline-block;padding:2px 0;color:inherit;text-decoration:none;font-weight:600}.np .foot a:hover{text-decoration:underline}
 .np .legal{margin-top:20px;padding-top:12px;border-top:1px solid color-mix(in srgb,currentColor 28%,transparent);font-size:13px;opacity:.88}
 .np .gap{flex:1 0 34px}
-.np img.cover{height:210px;object-fit:cover}.np .cover~.face{margin-bottom:16px}.np .cover~.who{padding-top:22px}.np h1 small{font-size:.55em}.np .badge{display:inline-block;margin-top:12px;background:var(--a);color:var(--on);border-radius:99px;padding:4px 16px;font-weight:600;font-size:15px}
+.np img.cover{height:210px;object-fit:cover}.np .cover~.face{margin-bottom:16px}.np h1 small{font-size:.55em}.np .badge{display:inline-block;margin-top:12px;background:var(--a);color:var(--on);border-radius:99px;padding:4px 16px;font-weight:600;font-size:15px}
 .np .photos{display:grid;grid-template-columns:1fr 1fr;gap:10px}.np .photos img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}.np .photos a:first-child:nth-last-child(odd){grid-column:1/-1}.np .photos a:first-child:nth-last-child(odd) img{aspect-ratio:16/10}
 .np .sec{padding:26px 20px 0}.np h2{font-size:25px;line-height:1.2;margin:0 0 12px;font-weight:700}
 .np .shot{display:grid;place-items:center;position:relative;overflow:hidden;background:var(--a);border-radius:12px}.np .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.np .play{position:relative}
@@ -168,7 +168,7 @@
       tg && row(tg, I.chat, 'Telegram', /[/:]/.test(d.telegram) ? '' : d.telegram),
       ms && row(ms, I.chat, 'Messenger', /[/:]/.test(d.messenger) ? '' : d.messenger),
       d.email && row('mailto:' + d.email, I.mail, 'Email', d.email),
-      d.email2 && row('mailto:' + d.email2, I.mail, 'Second email', d.email2),
+      d.email2 && d.email2 !== d.email && row('mailto:' + d.email2, I.mail, 'Second email', d.email2),
       row(book, I.day, 'Book an appointment'),
       row(webUrl(d.website), I.web, 'Website', String(d.website || '').replace(/^https?:\/\//, '').replace(/\/$/, '')),
       (d.address || webUrl(d.map)) && row(webUrl(d.map) || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(d.address), I.pin, 'Location', d.address || 'Open map'),
@@ -218,13 +218,13 @@
       if (same[n]) same[n].label += ', ' + label; else lines.push(same[n] = { label, v, href });
     }
     if (d.email) lines.push({ label: 'Email', v: d.email, href: 'mailto:' + d.email });
-    if (d.email2) lines.push({ label: 'Email 2', v: d.email2, href: 'mailto:' + d.email2 });
+    if (d.email2 && d.email2 !== d.email) lines.push({ label: 'Email 2', v: d.email2, href: 'mailto:' + d.email2 });
     if (webUrl(d.website)) lines.push({ label: 'Website', v: String(d.website).replace(/^https?:\/\//, '').replace(/\/$/, ''), href: webUrl(d.website) });
     if (d.address) lines.push({ label: 'Address', v: d.address, href: webUrl(d.map) || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(d.address) });
     const sub = [d.role, d.dept, d.company].filter(Boolean).join(', ');
     const foot = !hidden('footer'), qr = d.qr && !hidden('qr');
     const code = qr ? `<figure class="qr"><img src="${esc(d.qr)}" alt="QR code for this profile" width="108" height="108"><figcaption>Scan to open</figcaption></figure>` : '';
-    const footer = !foot && !qr ? '' : `<footer class="foot"><div class="fhead">${foot ? `<div><b class="fname">${esc(d.name)}</b>${sub ? `<p>${esc(sub)}</p>` : ''}</div>` : ''}${code}</div>${foot && lines.length ? `<dl>${lines.map(l => `<div><dt>${l.label}</dt><dd><a href="${esc(l.href)}"${/^https?:/.test(l.href) ? ' target="_blank" rel="noopener"' : ''}>${esc(l.v)}</a></dd></div>`).join('')}</dl>` : ''}${foot ? `<p class="legal">© ${new Date().getFullYear()} ${esc(d.company || d.name)}</p>` : ''}</footer>`;
+    const footer = !foot && !qr ? '' : `<footer class="foot"><div class="fhead">${foot ? `<div><b class="fname">${esc(d.name)}</b>${sub ? `<p>${esc(sub)}</p>` : ''}</div>` : ''}${code}</div>${foot && lines.length ? `<dl>${lines.map(l => `<div${String(l.v).length > 19 ? ' class="long"' : ''}><dt>${l.label}</dt><dd><a href="${esc(l.href)}"${/^https?:/.test(l.href) ? ' target="_blank" rel="noopener"' : ''}>${esc(l.v)}</a></dd></div>`).join('')}</dl>` : ''}${foot ? `<p class="legal">© ${new Date().getFullYear()} ${esc(d.company || d.name)}</p>` : ''}</footer>`;
     const c = color(theme, d.color);
     return `<div class="np" style="--a:${c[1]};--on:${c[2]}"><main class="card"><header class="hero">${d.cover ? `<img class="art cover" src="${esc(d.cover)}" alt="">` : t.art}${d.logo ? `<img class="logo" src="${esc(d.logo)}" alt="${esc(d.company || 'Logo')}">` : ''}${d.photo ? `<img class="face" src="${esc(d.photo)}" alt="${esc(d.name)}">` : `<div class="face" aria-hidden="true">${esc(initials)}</div>`}<div class="who"><h1>${esc(d.name)}${d.cred ? `<small>, ${esc(d.cred)}</small>` : ''}</h1>${sub ? `<p class="role">${esc(sub)}</p>` : ''}${d.tagline ? `<p class="tag">${esc(d.tagline)}</p>` : ''}${d.badge ? `<span class="badge">${esc(d.badge)}</span>` : ''}</div></header>
 <div class="acts"><a class="main" href="contact.vcf">Save contact</a><button class="side" type="button" data-share>Share</button></div>
