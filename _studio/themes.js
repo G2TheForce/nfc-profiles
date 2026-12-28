@@ -25,7 +25,7 @@
     linkedin: ['LinkedIn', 'https://linkedin.com/in/', '<path d="M5 10v9M10 19v-9M10 14c0-5 8-5.5 8 0v5"/><circle cx="5" cy="5.5" r="1" fill="currentColor"/>'],
     x: ['X', 'https://x.com/', '<path d="M4 4l16 16M20 4L4 20"/>'],
     threads: ['Threads', 'https://www.threads.com/@', '<text x="12" y="17" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="currentColor" stroke="none">@</text>'],
-    snapchat: ['Snapchat', 'https://www.snapchat.com/add/', '<path d="M12 3c-3 0-4.5 2-4.500 5v2.500L5.500 11l2 1.500c-.5 2-2 3-3.500 3.500 1 1 2.500 1 3.500 1.200C8.500 19 10 18.500 12 20c2-1.500 3.500-1 4.500-2.800 1-.2 2.500-.2 3.500-1.200-1.500-.5-3-1.500-3.500-3.500l2-1.500-2-.5V8c0-3-1.500-5-4.500-5z"/>'],
+    snapchat: ['Snapchat', 'https://www.snapchat.com/add/', '<path d="M12 3c-3 0-4.5 2-4.5 5v2.500L5.5 11l2 1.500c-.5 2-2 3-3.5 3.5 1 1 2.5 1 3.5 1.200C8.5 19 10 18.5 12 20c2-1.5 3.5-1 4.5-2.8 1-.2 2.5-.2 3.5-1.2-1.5-.5-3-1.5-3.5-3.500l2-1.5-2-.5V8c0-3-1.5-5-4.5-5z"/>'],
     pinterest: ['Pinterest', 'https://www.pinterest.com/', '<text x="12" y="17" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="currentColor" stroke="none">P</text>'],
     github: ['GitHub', 'https://github.com/', '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>'],
     behance: ['Behance', 'https://www.behance.net/', '<text x="12" y="17" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="currentColor" stroke="none">Be</text>']
@@ -41,8 +41,13 @@
   const site = v => { const h = (webUrl(v).match(/^https?:\/\/([^/]+)/) || [])[1] || ''; return /facebook|fb\./.test(h) ? 'Facebook' : /instagram/.test(h) ? 'Instagram' : /tiktok/.test(h) ? 'TikTok' : /youtu/.test(h) ? 'YouTube' : /vimeo/.test(h) ? 'Vimeo' : h.replace(/^www\./, ''); };
   const PLAY = '<svg class="play" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#000" opacity=".65"/><path fill="#fff" d="M19 14l16 10-16 10z"/></svg>';
   const I = {
-    call: '<path d="M5 4h4l2 5-2.5 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+    call: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.700c.1 1 .4 1.9.7 2.800a2 2 0 0 1-.5 2.100L8.1 9.900a16 16 0 0 0 6 6l1.3-1.300a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.8.7a2 2 0 0 1 1.7 2z"/>',
     chat: '<path d="M4 20l1.3-4A8 8 0 1 1 8.5 19z"/>',
+    office: '<path d="M5 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16M16 10h2a2 2 0 0 1 2 2v9M3 21h18M9 7h3M9 11h3M9 15h3"/>',
+    whatsapp: '<path d="M3.5 20.5l1.2-4.2A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l.5-2-2-.8-1 .9a5 5 0 0 1-2.2-2.2l.9-1-.8-2z"/>',
+    viber: '<path d="M6 3h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-5l-4 4v-4H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z"/><path d="M12.5 6.5a4 4 0 0 1 4 4M8 7c0 4 2.5 6.5 6.5 6.5"/>',
+    telegram: '<path d="M21 3.5L3 10.700l6.5 2.500L12.5 20.500z"/><path d="M9.5 13.200L21 3.5"/>',
+    messenger: '<path d="M12 3a9 8.5 0 0 0-5 15.500V21.500l3-1.600A9 8.5 0 1 0 12 3z"/><path d="M7.5 13l3-3 3 2.5 3-3"/>',
     mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
     web: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/>',
     pin: '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
@@ -50,52 +55,52 @@
     day: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',
     link: '<path d="M7 17L17 7M9 7h8v8"/>'
   };
-  const icon = p => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+  const icon = p => `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 
   const petals = (n, d, r) => Array.from({ length: n }, (_, i) => `<path d="${d}" transform="rotate(${i * 360 / n})"/>`).join('');
   const THEMES = {
     himal: {
       name: 'Himal', bg: '#fff7ec', note: 'साँझको हिमाल, शान्त र न्यानो', bar: '#f6a57a',
       fonts: 'family=Yeseva+One&family=Mukta:wght@400;600;700',
-      art: `<svg class="art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="hs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9785f"/><stop offset="1" stop-color="#fbd3a1"/></linearGradient></defs><path fill="url(#hs)" d="M0 0h400v300H0z"/><circle cx="292" cy="92" r="34" fill="#fff1d0"/><path fill="#d98d86" d="M0 205l58-46 40 26 62-78 48 58 36-32 60 62 44-34 52 40v99H0z"/><path fill="#fff4e6" d="M160 107l-31 39 17-6 12 9 13-10 20 7zM244 133l-21 19 13-2 9 7 10-6 9 2z"/><path fill="#8a5270" d="M0 238l70-50 66 48 70-62 72 60 56-38 66 46v58H0z"/><path fill="#3d2b4f" d="M0 268c60-34 110-18 170-6s130-34 230-8v46H0z"/></svg>`,
+      art: `<svg class="art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="hs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9785f"/><stop offset="1" stop-color="#fbd3a1"/></linearGradient></defs><path fill="url(#hs)" d="M0 0h400v300H0z"/><circle cx="292" cy="136" r="27" fill="#fff1d0"/><path fill="#d98d86" d="M0 205l58-46 40 26 62-78 48 58 36-32 60 62 44-34 52 40v99H0z"/><path fill="#fff4e6" d="M160 107l-31 39 17-6 12 9 13-10 20 7zM244 133l-21 19 13-2 9 7 10-6 9 2z"/><path fill="#8a5270" d="M0 238l70-50 66 48 70-62 72 60 56-38 66 46v58H0z"/><path fill="#3d2b4f" d="M0 268c60-34 110-18 170-6s130-34 230-8v46H0z"/></svg>`,
       css: `.np{background:#fff7ec;color:#33233f;--a:#3d2b4f;--on:#fff7ec;--line:#ecd6c2;--soft:#fbe6d0;font-family:Mukta,system-ui,sans-serif}
-.np h1{font-family:"Yeseva One",Georgia,serif;font-weight:400}.np .hero{padding-top:200px}.np .art{height:270px}
-.np .face{border:5px solid #fff7ec;border-radius:50%}.np .main{border-radius:99px}`
+.np h1{font-family:"Yeseva One",Georgia,serif;font-weight:400}.np .hero{padding-top:148px}.np .art{height:205px}
+.np .face{border:4px solid #fff7ec;border-radius:50%}.np .main{border-radius:99px}`
     },
     neon: {
       name: 'Neon', bg: '#03110f', note: 'भविष्यको प्रविधि जस्तो, अँध्यारो', bar: '#03110f',
       fonts: 'family=Oxanium:wght@500;700&family=Mukta:wght@400;600',
-      art: `<svg class="art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#03110f" d="M0 0h400v300H0z"/><g fill="none" stroke="#0a2c27"><path d="M0 230h400M0 246h400M0 268h400M0 298h400M200 218L-120 300M200 218L0 300M200 218L110 300M200 218V300M200 218L290 300M200 218L400 300M200 218L520 300"/></g><g fill="none" stroke="var(--a,#2fe6c0)"><circle cx="200" cy="124" r="88" stroke-width="2" stroke-dasharray="120 24 8 24"/><circle cx="200" cy="124" r="104" stroke="#167a69" stroke-dasharray="2 10" stroke-width="6"/><path d="M20 60h46l14 14M380 60h-46l-14 14M20 188h40l12-12M380 188h-40l-12-12"/></g></svg>`,
+      art: `<svg class="art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path fill="#03110f" d="M0 0h400v300H0z"/><g fill="none" stroke="#0a2c27"><path d="M0 230h400M0 246h400M0 268h400M0 298h400M200 218L-120 300M200 218L0 300M200 218L110 300M200 218V300M200 218L290 300M200 218L400 300M200 218L520 300"/></g><g fill="none" stroke="var(--a,#2fe6c0)"><circle cx="200" cy="100" r="66" stroke-width="2" stroke-dasharray="90 18 6 18"/><circle cx="200" cy="100" r="78" stroke="#167a69" stroke-dasharray="2 10" stroke-width="6"/><path d="M20 48h46l14 14M380 48h-46l-14 14M20 150h40l12-12M380 150h-40l-12-12"/></g></svg>`,
       css: `.np{background:#03110f;color:#e2fff8;--a:#2fe6c0;--on:#03110f;--line:#124239;--soft:#08241f;--f:#08241f;font-family:Mukta,system-ui,sans-serif}
-.np h1{font-family:Oxanium,system-ui,sans-serif;font-weight:700}.np .hero{padding-top:54px}.np .art{height:300px}
-.np .face{width:140px;height:140px;border-radius:50%;margin-bottom:56px}.np .main,.np .side{border-radius:0;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
-.np .cover~.who{padding-top:22px}.np .foot{color:inherit;border-top:2px solid var(--a)}.np .row{border-radius:0;border-left:3px solid var(--a)}.np .row i{border-radius:0;background:none;color:var(--a);width:28px;height:28px}`
+.np h1{font-family:Oxanium,system-ui,sans-serif;font-weight:700}.np .hero{padding-top:43px}.np .art{height:240px}
+.np .face{width:108px;height:108px;border-radius:50%;margin-bottom:32px}.np .main,.np .side{border-radius:0;clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px)}
+.np .cover~.who{padding-top:12px}.np .foot{color:inherit;border-top:2px solid var(--a)}.np .row{border-radius:3px;border-left:2px solid var(--a)}.np .row i{border-radius:0;background:none;color:var(--a);width:22px}.np .social i{border-radius:8px}`
     },
     executive: {
       name: 'Executive', bg: '#ffffff', note: 'ठूलो फोटो, सफा सेतो, अफिसका लागि', bar: '#ffffff',
       fonts: 'family=Newsreader:opsz,wght@6..72,500&family=Mukta:wght@400;600;700',
       art: '',
       css: `.np{background:#fff;color:#14181c;--a:#7a1730;--on:#fff;--line:#dcdfe2;--soft:#f3f1f1;font-family:Mukta,system-ui,sans-serif}
-.np h1{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:44px}.np .hero{padding:0;text-align:left}
-.np .face{width:100%;height:auto;aspect-ratio:1/1.05;border-radius:0;margin:0;font-size:120px}.np .who{padding:24px 24px 0}
-.np .logo{left:24px;right:auto}.np .cover{position:static}.np .cover~.face{width:132px;height:150px;aspect-ratio:auto;margin:-75px 0 0 24px;font-size:46px;position:relative;border:4px solid #fff}.np .main{border-radius:4px}.np .side{border-radius:4px}.np .about{text-align:left}.np .row{border-radius:6px}.np .row i{border-radius:6px}`
+.np h1{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:34px}.np .hero{padding:0;text-align:left}
+.np .face{width:100%;height:auto;aspect-ratio:1.2/1;border-radius:0;margin:0;font-size:84px}.np .who{padding:16px 18px 0}
+.np .logo{left:16px;right:auto}.np .cover{position:static}.np .cover~.face{width:104px;height:116px;aspect-ratio:auto;margin:-60px 0 0 18px;font-size:34px;position:relative;border:4px solid #fff}.np .main{border-radius:4px}.np .side{border-radius:4px}.np .about{text-align:left}.np .row,.np .row i,.np .social i{border-radius:6px}`
     },
     mandala: {
       name: 'Mandala', bg: '#fff3d6', note: 'सिन्दूर र सयपत्री, नेपाली परम्परा', bar: '#b3151f',
       fonts: 'family=Yatra+One&family=Mukta:wght@400;600;700',
-      art: `<svg class="art" viewBox="-200 -170 400 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="var(--a,#b3151f)" d="M-200-170h400v340h-400z"/><g fill="#000" fill-opacity=".2">${petals(16, 'M0-100C26-130 22-168 0-196C-22-168-26-130 0-100', 0)}</g><g fill="#f7a21b">${petals(20, 'M0-84C13-100 11-118 0-130C-11-118-13-100 0-84', 0)}</g><g fill="#ffd873">${petals(20, 'M0-80C6-88 6-96 0-104C-6-96-6-88 0-80', 0)}</g><circle r="80" fill="#fff3d6"/></svg>`,
+      art: `<svg class="art" viewBox="-240 -150 480 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="var(--a,#b3151f)" d="M-400-300h800v600h-800z"/><g fill="#000" fill-opacity=".2">${petals(16, 'M0-100C26-130 22-168 0-196C-22-168-26-130 0-100', 0)}</g><g fill="#f7a21b">${petals(20, 'M0-84C13-100 11-118 0-130C-11-118-13-100 0-84', 0)}</g><g fill="#ffd873">${petals(20, 'M0-80C6-88 6-96 0-104C-6-96-6-88 0-80', 0)}</g><circle r="80" fill="#fff3d6"/></svg>`,
       css: `.np{background:#fff3d6;color:#4a0d12;--a:#b3151f;--on:#fff3d6;--line:#efcf94;--soft:#ffe3a6;font-family:Mukta,system-ui,sans-serif}
-.np h1{font-family:"Yatra One",Mukta,serif;font-weight:400}.np .hero{padding-top:98px}.np .art{height:340px}
-.np .face{width:144px;height:144px;border-radius:50%;margin-bottom:116px}.np .main,.np .side{border-radius:14px}.np .row i{background:#f7a21b;color:#4a0d12;border-radius:50% 50% 50% 0}`
+.np h1{font-family:"Yatra One",Mukta,serif;font-weight:400}.np .hero{padding-top:64px}.np .art{height:240px}
+.np .face{width:112px;height:112px;border-radius:50%;margin-bottom:76px}.np .main,.np .side{border-radius:12px}.np .row i{background:#f7a21b;color:#4a0d12}`
     },
     bazaar: {
       name: 'Bazaar', bg: '#ffd21f', note: 'चम्किलो रङ, पसल र क्रिएटरका लागि', bar: '#ffd21f',
       fonts: 'family=Baloo+2:wght@700;800&family=Mukta:wght@400;600;700',
       art: `<svg class="art" viewBox="0 0 400 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#ffd21f" d="M0 0h400v260H0z"/><circle cx="40" cy="60" r="78" fill="#ff5c8a"/><path fill="#1747d1" d="M400 0v170A170 170 0 0 1 230 0z"/><path fill="#ff7a2f" d="M0 260v-70h70v70z"/><path fill="#fff" d="M330 260a35 35 0 0 1 70 0z"/></svg>`,
       css: `.np{background:#ffd21f;color:#141a33;--a:#1747d1;--on:#fff;--line:#141a33;--soft:#fff;font-family:Mukta,system-ui,sans-serif}
-.np h1{font-family:"Baloo 2",Mukta,sans-serif;font-weight:800}.np .hero{padding-top:60px}.np .art{height:250px}
-.np .face{width:190px;height:190px;border-radius:38px;border:6px solid #fff;transform:rotate(-3deg)}.np .main,.np .side{border-radius:18px}
-.np .row{background:#fff;border-radius:20px}.np .row:nth-child(4n+2){background:#ff9fbb}.np .row:nth-child(4n+3){background:#a9c4ff}`
+.np h1{font-family:"Baloo 2",Mukta,sans-serif;font-weight:800}.np .hero{padding-top:42px}.np .art{height:180px}
+.np .face{width:126px;height:126px;border-radius:28px;border:5px solid #fff;transform:rotate(-3deg)}.np .main,.np .side{border-radius:13px}
+.np .row{background:#fff}.np .row:nth-child(4n+2){background:#ff9fbb}.np .row:nth-child(4n+3){background:#a9c4ff}`
     }
   };
   // Button, icon and footer colours: [name, background, text]. The first is the theme's own.
@@ -111,34 +116,34 @@
   const CARDS = ['services', 'products', 'packages', 'projects', 'clients', 'team', 'events'], GRID = CARDS.slice(1);
   const viewOf = s => s.view || (s.type === 'cards' || GRID.includes(s.kind) ? 'grid' : 'list');
   const CHIPS = ['skills', 'languages', 'interests'];
-  const BASE = `.np,.np *{box-sizing:border-box}.np{min-height:100%;display:flex;flex-direction:column;font-size:17px;line-height:1.5;overflow-wrap:anywhere}
-.np .card{width:100%;max-width:460px;margin:0 auto;position:relative;flex:1;display:flex;flex-direction:column}.np .hero{position:relative;text-align:center;padding-inline:20px;isolation:isolate}
+  const BASE = `.np,.np *{box-sizing:border-box}.np{min-height:100%;display:flex;flex-direction:column;font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+.np .card{width:100%;max-width:460px;margin:0 auto;position:relative;flex:1;display:flex;flex-direction:column}.np .hero{position:relative;text-align:center;padding-inline:16px;isolation:isolate}
 .np .art{position:absolute;inset:0 0 auto;width:100%;z-index:-1;display:block}
-.np .face{width:132px;height:132px;object-fit:cover;display:grid;place-items:center;margin:0 auto 16px;background:var(--soft);color:var(--a);font-size:46px;font-weight:700}
-.np .logo{position:absolute;top:18px;right:18px;height:48px;max-width:120px;object-fit:contain;background:#fff;border-radius:10px;padding:6px}
-.np h1{font-size:38px;line-height:1.1;margin:0 0 6px;text-wrap:balance}.np p{margin:0}.np .role{font-weight:600}.np .tag{margin-top:10px}
-.np .acts{display:flex;gap:10px;padding:22px 20px 6px}.np .acts>*{flex:1;min-height:52px;display:grid;place-items:center;font:600 17px Mukta,system-ui,sans-serif;text-decoration:none;cursor:pointer;border:0;border-radius:99px}
+.np .face{width:108px;height:108px;object-fit:cover;display:grid;place-items:center;margin:0 auto 10px;background:var(--soft);color:var(--a);font-size:36px;font-weight:700}
+.np .logo{position:absolute;top:12px;right:12px;height:40px;max-width:100px;object-fit:contain;background:#fff;border-radius:9px;padding:5px}
+.np h1{font-size:30px;line-height:1.12;margin:0 0 3px;text-wrap:balance}.np p{margin:0}.np .role{font-weight:600}.np .tag{margin-top:5px}
+.np .acts{display:flex;gap:8px;padding:14px 16px 2px}.np .acts>*{flex:1;min-height:44px;display:grid;place-items:center;font:600 15px Mukta,system-ui,sans-serif;text-decoration:none;cursor:pointer;border:0;border-radius:99px}
 .np .main{background:var(--a);color:var(--on)}.np .side{background:var(--soft);color:inherit}
-.np .about{padding:14px 24px 4px;white-space:pre-line;text-align:center}.np .rows{padding:14px 20px;display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:dense;gap:10px}
-.np .row{display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding:14px;background:var(--soft);border-radius:14px;color:inherit;text-decoration:none}.np .row.wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:12px}.np .row i{flex:none;width:38px;height:38px;border-radius:50%;background:var(--a);color:var(--on);display:grid;place-items:center;font-style:normal}.np .row span{min-width:0}.np .row b,.np .row small{display:block;line-height:1.3}.np .row small{font-size:14px;opacity:.82}
-.np .social{display:flex;gap:8px;overflow-x:auto;margin-inline:-20px;padding:3px 20px 10px}.np .social a{flex:0 0 72px;color:inherit;text-decoration:none;text-align:center;font-size:14px;font-weight:600}.np .social i{font-style:normal;font-weight:700;font-size:21px;width:54px;height:54px;margin:0 auto 5px;display:grid;place-items:center;border-radius:50%;background:var(--a);color:var(--on)}
-.np .bg{position:sticky;top:0;flex:none;height:var(--vh,100vh);margin-bottom:calc(-1*var(--vh,100vh));overflow:hidden}.np .bg img,.np .bg span{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.np .hero.plain{padding-top:64px}.np .plain .face{margin-bottom:16px}.np.hasbg .foot{background:color-mix(in srgb,var(--f,var(--a)) 90%,transparent)}
-.np .foot{background:var(--f,var(--a));color:var(--on);padding:26px 20px calc(18px + env(safe-area-inset-bottom,0px));font-size:15px;line-height:1.45}
-.np .fhead{display:flex;justify-content:space-between;align-items:center;gap:18px}.np .fhead>:only-child{margin-inline:0 auto}.np .fname{display:block;font-size:19px;line-height:1.25;margin-bottom:3px}.np .fhead p{font-size:14px;opacity:.88}
-.np .qr{flex:none;margin:0;text-align:center;font-size:13px}.np .qr img{display:block;width:108px;height:108px;border-radius:8px;background:#fff;margin-bottom:4px}.np .fhead>.qr:only-child{margin-inline:auto}
-.np .foot dl{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:dense;gap:12px 18px;margin:20px 0 0;padding-top:18px;border-top:1px solid color-mix(in srgb,currentColor 28%,transparent)}.np .foot dl div{min-width:0}.np .foot .long{grid-column:1/-1}.np .foot dt{font-size:13px;opacity:.82}.np .foot dd{margin:0}.np .foot a{display:inline-block;padding:2px 0;color:inherit;text-decoration:none;font-weight:600}.np .foot a:hover{text-decoration:underline}
-.np .legal{margin-top:20px;padding-top:12px;border-top:1px solid color-mix(in srgb,currentColor 28%,transparent);font-size:13px;opacity:.88}
-.np .gap{flex:1 0 34px}
-.np img.cover{height:210px;object-fit:cover}.np .cover~.face{margin-bottom:16px}.np h1 small{font-size:.55em}.np .badge{display:inline-block;margin-top:12px;background:var(--a);color:var(--on);border-radius:99px;padding:4px 16px;font-weight:600;font-size:15px}
-.np .photos{display:grid;grid-template-columns:1fr 1fr;gap:10px}.np .photos img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}.np .photos a:first-child:nth-last-child(odd){grid-column:1/-1}.np .photos a:first-child:nth-last-child(odd) img{aspect-ratio:16/10}
-.np .sec{padding:26px 20px 0}.np h2{font-size:25px;line-height:1.2;margin:0 0 12px;font-weight:700}
-.np .shot{display:grid;place-items:center;position:relative;overflow:hidden;background:var(--a);border-radius:12px}.np .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.np .play{position:relative}
-.np .vid,.np .reel{display:block;color:inherit;text-decoration:none}.np .vid .shot{aspect-ratio:16/9}.np .vid b,.np .reel b{display:block;margin-top:5px;font-size:14px;line-height:1.3}.np .vids{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px}.np .vid.on{grid-column:1/-1}.np .shot .play{width:34px;height:34px}.np .vid iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px}
-.np .reels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 8px}.np .reel .shot{aspect-ratio:4/5}
-.np ul{list-style:none;margin:0;padding:0}.np .items li{padding:11px 0;border-top:1px solid var(--line)}.np .items b,.np .items span{display:block}.np .items a{color:inherit;text-underline-offset:3px}.np .cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}.np article{display:flex;flex-direction:column;background:var(--soft);border-radius:14px;overflow:hidden;font-size:14px;line-height:1.4}.np .pic{display:block;aspect-ratio:1;color:inherit;text-decoration:none}.np .pic img,.np .nopic{display:grid;place-items:center;width:100%;height:100%;object-fit:cover}.np .nopic{background:var(--a);color:var(--on);font-size:44px;font-weight:700}
-.np .info{flex:1;display:flex;flex-direction:column;gap:3px;padding:11px 12px 12px}.np .nm{color:inherit;font-size:16px;font-weight:700;line-height:1.3;text-decoration:none}.np .pr{font-weight:600}.np .info p{white-space:pre-line;opacity:.86}.np .info>:nth-last-child(2):not(:only-child){margin-bottom:7px}.np .buy{margin-top:auto;min-height:42px;display:grid;place-items:center;background:var(--a);color:var(--on);border-radius:10px;font-weight:600;font-size:15px;text-decoration:none}
-.np .lines{grid-template-columns:1fr;gap:10px}.np .lines article{flex-direction:row}.np .lines .pic{flex:0 0 96px;aspect-ratio:auto;min-height:96px}
-.np .text{white-space:pre-line}.np .btns{display:grid;gap:10px}.np .btns a{min-height:52px;display:grid;place-items:center;text-align:center;padding:8px 16px;background:var(--a);color:var(--on);font-weight:600;text-decoration:none;border-radius:12px}.np .chips{display:flex;flex-wrap:wrap;gap:8px}.np .chips li{background:var(--soft);border-radius:99px;padding:6px 16px;font-weight:600}
+.np .about{padding:10px 18px 2px;white-space:pre-line;text-align:center}.np .rows{padding:14px 16px 2px;display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:dense;gap:7px}
+.np .row{display:flex;align-items:center;gap:9px;min-height:50px;padding:8px 9px;background:var(--soft);border-radius:12px;color:inherit;text-decoration:none}.np .row.wide{grid-column:1/-1}.np .row i{flex:none;width:32px;height:32px;border-radius:10px;background:var(--a);color:var(--on);display:grid;place-items:center;font-style:normal}.np .row span{min-width:0}.np .row b,.np .row small{display:block;line-height:1.25}.np .row b{font-size:14px}.np .row small{font-size:13px;opacity:.82}
+.np .social{display:flex;gap:4px;overflow-x:auto;margin-inline:-16px;padding:2px 12px 4px}.np .social a{flex:0 0 67px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:inherit;text-decoration:none;text-align:center;font-size:13px;line-height:1.25;font-weight:600}.np .social i{font-style:normal;font-weight:700;font-size:17px;width:42px;height:42px;margin:0 auto 4px;display:grid;place-items:center;border-radius:13px;background:var(--a);color:var(--on)}
+.np .bg{position:sticky;top:0;flex:none;height:var(--vh,100vh);margin-bottom:calc(-1*var(--vh,100vh));overflow:hidden}.np .bg img,.np .bg span{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.np .hero.plain{padding-top:36px}.np .plain .face{margin-bottom:10px}.np.hasbg .foot{background:color-mix(in srgb,var(--f,var(--a)) 90%,transparent)}
+.np .foot{background:var(--f,var(--a));color:var(--on);padding:18px 16px calc(12px + env(safe-area-inset-bottom,0px));font-size:14px;line-height:1.4}
+.np .fhead{display:flex;justify-content:space-between;align-items:center;gap:18px}.np .fhead>:only-child{margin-inline:0 auto}.np .fname{display:block;font-size:17px;line-height:1.25;margin-bottom:3px}.np .fhead p{font-size:13px;opacity:.88}
+.np .qr{flex:none;margin:0;text-align:center;font-size:13px}.np .qr img{display:block;width:92px;height:92px;border-radius:7px;background:#fff;margin-bottom:4px}.np .fhead>.qr:only-child{margin-inline:auto}
+.np .foot dl{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:dense;gap:8px 16px;margin:14px 0 0;padding-top:12px;border-top:1px solid color-mix(in srgb,currentColor 28%,transparent)}.np .foot dl div{min-width:0}.np .foot .long{grid-column:1/-1}.np .foot dt{font-size:13px;opacity:.82}.np .foot dd{margin:0}.np .foot a{display:inline-block;padding:2px 0;color:inherit;text-decoration:none;font-weight:600}.np .foot a:hover{text-decoration:underline}
+.np .legal{margin-top:12px;padding-top:9px;border-top:1px solid color-mix(in srgb,currentColor 28%,transparent);font-size:13px;opacity:.88}
+.np .gap{flex:1 0 22px}
+.np img.cover{height:170px;object-fit:cover}.np .cover~.face{margin-bottom:10px}.np h1 small{font-size:.55em}.np .badge{display:inline-block;margin-top:8px;background:var(--a);color:var(--on);border-radius:99px;padding:2px 12px;font-weight:600;font-size:13px}
+.np .photos{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.np .photos img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
+.np .sec{padding:16px 16px 0}.np h2{font-size:18px;line-height:1.25;margin:0 0 8px;font-weight:700}
+.np .shot{display:grid;place-items:center;position:relative;overflow:hidden;background:var(--a);border-radius:10px}.np .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.np .play{position:relative}
+.np .vid,.np .reel{display:block;color:inherit;text-decoration:none}.np .vid .shot{aspect-ratio:16/9}.np .vid b,.np .reel b{display:block;margin-top:4px;font-size:13px;line-height:1.3}.np .vids{display:grid;grid-template-columns:1fr 1fr;gap:9px 7px}.np .vid.on{grid-column:1/-1}.np .shot .play{width:28px;height:28px}.np .vid iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px}
+.np .reels{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 7px}.np .reel .shot{aspect-ratio:4/5}
+.np ul{list-style:none;margin:0;padding:0}.np .items li{padding:7px 0;border-top:1px solid var(--line)}.np .items b,.np .items span{display:block}.np .items a{color:inherit;text-underline-offset:3px}.np .cards{display:grid;grid-template-columns:1fr 1fr;gap:8px}.np article{display:flex;flex-direction:column;background:var(--soft);border-radius:12px;overflow:hidden;font-size:13px;line-height:1.35}.np .pic{display:block;aspect-ratio:4/3;color:inherit;text-decoration:none}.np .pic img,.np .nopic{display:grid;place-items:center;width:100%;height:100%;object-fit:cover}.np .nopic{background:var(--a);color:var(--on);font-size:32px;font-weight:700}
+.np .info{flex:1;display:flex;flex-direction:column;gap:1px;padding:8px 10px 9px}.np .nm{color:inherit;font-size:14px;font-weight:700;line-height:1.3;text-decoration:none}.np .pr{font-weight:600}.np .info p{white-space:pre-line;opacity:.86}.np .info>:nth-last-child(2):not(:only-child){margin-bottom:6px}.np .buy{margin-top:auto;min-height:36px;display:grid;place-items:center;background:var(--a);color:var(--on);border-radius:9px;font-weight:600;font-size:14px;text-decoration:none}
+.np .lines{grid-template-columns:1fr;gap:7px}.np .lines article{flex-direction:row}.np .lines .pic{flex:0 0 72px;aspect-ratio:auto;min-height:72px}
+.np .text{white-space:pre-line}.np .btns{display:grid;gap:7px}.np .btns a{min-height:44px;display:grid;place-items:center;text-align:center;padding:8px 16px;background:var(--a);color:var(--on);font-weight:600;text-decoration:none;border-radius:12px}.np .chips{display:flex;flex-wrap:wrap;gap:6px}.np .chips li{background:var(--soft);border-radius:99px;padding:3px 12px;font-size:14px;font-weight:600}
 .np a:focus-visible,.np button:focus-visible{outline:3px solid currentColor;outline-offset:3px}`;
 
   // Nothing is compulsory. Without a name, the best other detail becomes the heading.
@@ -169,20 +174,20 @@
     const tg = d.telegram && handleUrl('https://t.me/', d.telegram), ms = d.messenger && handleUrl('https://m.me/', d.messenger), book = webUrl(d.booking);
     const rows = [
       tel && row('tel:+' + tel, I.call, 'Call', d.phone),
-      tel2 && row('tel:+' + tel2, I.call, 'Office phone', d.phone2),
-      wa && row('https://wa.me/' + wa, I.chat, 'WhatsApp', d.whatsapp),
-      vb && row('viber://chat?number=%2B' + vb, I.chat, 'Viber', d.viber),
-      tg && row(tg, I.chat, 'Telegram', /[/:]/.test(d.telegram) ? '' : d.telegram),
-      ms && row(ms, I.chat, 'Messenger', /[/:]/.test(d.messenger) ? '' : d.messenger),
+      tel2 && row('tel:+' + tel2, I.office, 'Office', d.phone2),
+      wa && row('https://wa.me/' + wa, I.whatsapp, 'WhatsApp', d.whatsapp),
+      vb && row('viber://chat?number=%2B' + vb, I.viber, 'Viber', d.viber),
+      tg && row(tg, I.telegram, 'Telegram', /[/:]/.test(d.telegram) ? '' : d.telegram),
+      ms && row(ms, I.messenger, 'Messenger', /[/:]/.test(d.messenger) ? '' : d.messenger),
       d.email && row('mailto:' + d.email, I.mail, 'Email', d.email),
-      d.email2 && d.email2 !== d.email && row('mailto:' + d.email2, I.mail, 'Second email', d.email2),
-      row(book, I.day, 'Book an appointment'),
+      d.email2 && d.email2 !== d.email && row('mailto:' + d.email2, I.mail, 'Email 2', d.email2),
+      row(book, I.day, 'Book now'),
       row(webUrl(d.website), I.web, 'Website', String(d.website || '').replace(/^https?:\/\//, '').replace(/\/$/, '')),
       (d.address || webUrl(d.map)) && row(webUrl(d.map) || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(d.address), I.pin, 'Location', d.address || 'Open map'),
       ...(d.links || []).map(l => row(webUrl(l.url), I.link, l.label)),
       ...(d.files || []).map(f => f.src && `<a class="row" href="${esc(f.src)}" target="_blank" rel="noopener"><i>${icon(I.file)}</i><span><b>${esc(f.label)}</b><small>Open file</small></span></a>`)
     ].filter(Boolean);
-    const wide = rows.map(r => ((r.match(/<small>(.*?)<\/small>/) || [])[1] || '').length > 18), narrow = rows.map((r, i) => i).filter(i => !wide[i]);
+    const wide = rows.map(r => ((r.match(/<small>(.*?)<\/small>/) || [])[1] || '').length > 15), narrow = rows.map((r, i) => i).filter(i => !wide[i]);
     if (narrow.length % 2) wide[narrow[narrow.length - 1]] = true;
     const contact = rows.map((r, i) => wide[i] ? r.replace('class="row"', 'class="row wide"') : r).join('');
     const social = Object.keys(SOCIAL).map(k => {
@@ -244,7 +249,7 @@
     if (d.address) lines.push({ label: 'Address', v: d.address, href: webUrl(d.map) || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(d.address) });
     const sub = [d.role, d.dept, d.company].filter(Boolean).join(', ');
     const foot = !hidden('footer'), qr = d.qr && !hidden('qr');
-    const code = qr ? `<figure class="qr"><img src="${esc(d.qr)}" alt="QR code for this profile" width="108" height="108"><figcaption>Scan to open</figcaption></figure>` : '';
+    const code = qr ? `<figure class="qr"><img src="${esc(d.qr)}" alt="QR code for this profile" width="92" height="92"><figcaption>Scan to open</figcaption></figure>` : '';
     const footer = !foot && !qr ? '' : `<footer class="foot"><div class="fhead">${foot ? `<div><b class="fname">${esc(d.name)}</b>${sub ? `<p>${esc(sub)}</p>` : ''}</div>` : ''}${code}</div>${foot && lines.length ? `<dl>${lines.map(l => `<div${String(l.v).length > 19 ? ' class="long"' : ''}><dt>${l.label}</dt><dd><a href="${esc(l.href)}"${/^https?:/.test(l.href) ? ' target="_blank" rel="noopener"' : ''}>${esc(l.v)}</a></dd></div>`).join('')}</dl>` : ''}${foot ? `<p class="legal">© ${new Date().getFullYear()} ${esc(d.company || d.name)}</p>` : ''}</footer>`;
     const c = color(theme, d.color);
     // Whole-page picture under a tint of the theme's own background, strong enough to keep text readable.
