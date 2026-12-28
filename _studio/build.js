@@ -16,7 +16,6 @@ const ROOT = path.resolve(opt('--out') || path.join(__dirname, '..'));
   const o = JSON.parse(fs.readFileSync(src, 'utf8'));
   const from = path.resolve(opt('--files') || path.dirname(src));
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(o.slug || '')) fail('slug must be lowercase letters, digits and hyphens');
-  if (!String(o.name || '').trim()) fail('name is missing');
   if (!o.html && !T.THEMES[o.theme]) fail('theme must be one of: ' + Object.keys(T.THEMES).join(', '));
 
   const dir = path.join(ROOT, o.slug), record = path.join(ROOT, '_orders', o.slug + '.json');

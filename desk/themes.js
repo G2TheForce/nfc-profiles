@@ -109,7 +109,16 @@
 .np ul{list-style:none;margin:0;padding:0}.np .items li{padding:11px 0;border-top:1px solid var(--line)}.np .items b,.np .items span{display:block}.np .chips{display:flex;flex-wrap:wrap;gap:8px}.np .chips li{background:var(--soft);border-radius:99px;padding:6px 16px;font-weight:600}
 .np a:focus-visible,.np button:focus-visible,.np summary:focus-visible{outline:3px solid currentColor;outline-offset:3px}`;
 
+  // Nothing is compulsory. Without a name, the best other detail becomes the heading.
+  function named(d) {
+    if (String(d.name || '').trim()) return d;
+    const s = Object.values(d.social || {}).find(v => v && !/[/:]/.test(v));
+    const name = d.company || d.role || (s && s.replace(/^@/, '')) || d.email || d.phone || d.whatsapp || d.viber || 'Digital profile';
+    return { ...d, name, company: name === d.company ? '' : d.company, role: name === d.role ? '' : d.role };
+  }
+
   function body(d, theme) {
+    d = named(d);
     const t = THEMES[theme] || THEMES.himal;
     const initials = String(d.name || '?').trim().split(/\s+/).map(w => [...w][0]).slice(0, 2).join('').toUpperCase();
     const row = (href, ic, label, small) => href ? `<a class="row" href="${esc(href)}"${/^https?:/.test(href) ? ' target="_blank" rel="noopener"' : ''}><i>${icon(ic)}</i><span><b>${esc(label)}</b>${small ? `<small>${esc(small)}</small>` : ''}</span></a>` : '';
@@ -147,6 +156,7 @@ ${d.about ? `<p class="about">${esc(d.about)}</p>` : ''}<nav class="rows" aria-l
   const fontUrl = names => 'https://fonts.googleapis.com/css2?' + names.map(n => THEMES[n].fonts).join('&') + '&display=swap';
 
   function page(d, theme, url) {
+    d = named(d);
     const t = THEMES[theme];
     const title = [d.name, d.role || d.company].filter(Boolean).join(' | ');
     const desc = d.tagline || [d.role, d.company].filter(Boolean).join(', ') || d.name;
@@ -197,16 +207,16 @@ document.querySelectorAll('[data-yt]').forEach(a => a.onclick = e => {
   }
   function vcard(o, url) {
     const v = s => String(s || '').replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/([,;])/g, '\\$1');
-    const words = o.name.trim().split(/\s+/), last = words.length > 1 ? words.pop() : '';
+    const name = named(o).name, words = name.trim().split(/\s+/), last = words.length > 1 ? words.pop() : '';
     const tel = phoneDigits(o.phone), web = webUrl(o.website);
-    return ['BEGIN:VCARD', 'VERSION:3.0', `N:${v(last)};${v(words.join(' '))};;;`, `FN:${v(o.name)}`,
+    return ['BEGIN:VCARD', 'VERSION:3.0', `N:${v(last)};${v(words.join(' '))};;;`, `FN:${v(name)}`,
       o.company && `ORG:${v(o.company)}`, o.role && `TITLE:${v(o.role)}`, tel && `TEL;TYPE=CELL:+${tel}`, o.email && `EMAIL:${v(o.email)}`,
       o.address && `ADR;TYPE=WORK:;;${v(o.address)};;;;`, web && `URL:${web}`, `URL:${url}`, 'END:VCARD'].filter(Boolean).join('\r\n') + '\r\n';
   }
   function list(orders, base) {
     const cell = s => String(s || '').replace(/[|\n]/g, ' ');
     return '# Profiles\n\n| Name | Theme | Link | QR |\n|---|---|---|---|\n' + [...orders].sort((a, b) => a.slug < b.slug ? -1 : 1)
-      .map(p => `| ${cell(p.name)} | ${p.theme || 'own page'} | ${base}${p.slug}/ | [PNG](../${p.slug}/qr.png), [SVG](../${p.slug}/qr.svg) |`).join('\n') + '\n';
+      .map(p => `| ${cell(named(p).name)} | ${p.theme || 'own page'} | ${base}${p.slug}/ | [PNG](../${p.slug}/qr.png), [SVG](../${p.slug}/qr.svg) |`).join('\n') + '\n';
   }
-  return { vcard, list, THEMES, SOCIAL, esc, body, css, page, fontUrl, phoneDigits, webUrl, socialUrl, ytId, icon };
+  return { named, vcard, list, THEMES, SOCIAL, esc, body, css, page, fontUrl, phoneDigits, webUrl, socialUrl, ytId, icon };
 });
