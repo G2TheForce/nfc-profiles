@@ -42,53 +42,53 @@ button.x{padding:0;width:46px;font-size:22px}
 @media(max-width:560px){.item{grid-template-columns:minmax(0,1fr) auto}.item label{grid-column:1}.item .file{grid-column:1}.item .x{grid-column:2;grid-row:1}fieldset{grid-template-columns:minmax(0,1fr)}.order{grid-template-columns:120px minmax(0,1fr)}.order .bar{grid-column:1/-1}}
 </style>
 <div class="band">
-<h1>नयाँ कार्ड अर्डर</h1>
+<h1>New card order</h1>
 <form id="connect" hidden>
 <div id="tokenrow"><label>GitHub token<input id="token" type="password" autocomplete="current-password" spellcheck="false"></label>
-<p class="hint"><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub मा token बनाउनुहोस्</a>: nfc-profiles repo मात्र छान्नुहोस्, अनि Contents मा Read and write दिनुहोस्। Token यो ट्याब बन्द नगरेसम्म मात्र रहन्छ।</p>
-<button class="go">GitHub जोड्नुहोस्</button></div>
-<div id="connected" class="bar" hidden><span>GitHub जोडिएको छ।</span><button type="button" id="forget">छुटाउनुहोस्</button></div>
+<p class="hint"><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Create a token on GitHub</a>: choose "Only select repositories", pick nfc-profiles, then set Contents to "Read and write". The token is kept only until you close this tab.</p>
+<button class="go">Connect GitHub</button></div>
+<div id="connected" class="bar" hidden><span>GitHub is connected.</span><button type="button" id="forget">Disconnect</button></div>
 <p id="ghmsg" role="alert"></p>
 </form>
 <div class="desk">
 <form id="form" novalidate>
-<p class="hint" style="margin-bottom:16px">कुनै पनि कुरा अनिवार्य छैन। जति डिटेल छ, त्यतिले नै पेज बन्छ।</p>
-<fieldset><legend>ग्राहक</legend>
-<label>पूरा नाम<input id="name" maxlength="80" autocomplete="off"></label>
-<label>पेज लिङ्क<input id="slug" maxlength="60" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="खाली छोडे आफैँ बन्छ"></label>
-<label>पद<input id="role" maxlength="80"></label>
-<label>कम्पनी<input id="company" maxlength="80"></label>
-<label class="wide">एक लाइन परिचय<input id="tagline" maxlength="140"></label>
-<label class="wide">बारेमा<textarea id="about" maxlength="800"></textarea></label>
+<p class="hint" style="margin-bottom:16px">Nothing is required. The page is made from whatever details you have.</p>
+<fieldset><legend>Customer</legend>
+<label>Full name<input id="name" maxlength="80" autocomplete="off"></label>
+<label>Page link<input id="slug" maxlength="60" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Made for you if left empty"></label>
+<label>Role<input id="role" maxlength="80"></label>
+<label>Company<input id="company" maxlength="80"></label>
+<label class="wide">One-line introduction<input id="tagline" maxlength="140"></label>
+<label class="wide">About<textarea id="about" maxlength="800"></textarea></label>
 </fieldset>
-<fieldset><legend>सम्पर्क</legend>
-<label>फोन<input id="phone" type="tel" maxlength="24"></label>
+<fieldset><legend>Contact</legend>
+<label>Phone<input id="phone" type="tel" maxlength="24"></label>
 <label>WhatsApp<input id="whatsapp" type="tel" maxlength="24"></label>
 <label>Viber<input id="viber" type="tel" maxlength="24"></label>
-<label>इमेल<input id="email" type="email" maxlength="120"></label>
-<label>वेबसाइट<input id="website" maxlength="300" autocapitalize="none"></label>
-<label>ठेगाना<input id="address" maxlength="140"></label>
+<label>Email<input id="email" type="email" maxlength="120"></label>
+<label>Website<input id="website" maxlength="300" autocapitalize="none"></label>
+<label>Address<input id="address" maxlength="140"></label>
 </fieldset>
-<div class="group" id="social"><h2>सोसल मिडिया</h2><div class="icons" id="icons"></div><p class="hint" id="socialhint">आइकन थिचेर लिङ्क वा युजरनेम हाल्नुहोस्।</p></div>
-<div class="group"><h2>YouTube भिडियो</h2><div id="videos"></div><button type="button" id="addvideo">भिडियो थप्नुहोस्</button></div>
-<div class="group"><h2>Reels (Facebook, Instagram, TikTok)</h2><div id="reels"></div><button type="button" id="addreel">Reel थप्नुहोस्</button></div>
-<div class="group"><h2>प्रोफेसनल सेक्सन</h2><div id="sections"></div><p class="hint" style="margin-bottom:8px">थप्न चाहेको सेक्सन छान्नुहोस्:</p><div class="bar" id="kinds"></div></div>
-<fieldset><legend>थप लिङ्क</legend>
-<label class="wide">हरेक लाइनमा एउटा: नाम | लिङ्क<textarea id="links" maxlength="2000" placeholder="Book a visit | example.com/book"></textarea></label>
+<div class="group" id="social"><h2>Social media</h2><div class="icons" id="icons"></div><p class="hint" id="socialhint">Tap an icon to add a link or username.</p></div>
+<div class="group"><h2>YouTube videos</h2><div id="videos"></div><button type="button" id="addvideo">Add video</button></div>
+<div class="group"><h2>Reels (Facebook, Instagram, TikTok)</h2><div id="reels"></div><button type="button" id="addreel">Add reel</button></div>
+<div class="group"><h2>Professional sections</h2><div id="sections"></div><p class="hint" style="margin-bottom:8px">Choose a section to add:</p><div class="bar" id="kinds"></div></div>
+<fieldset><legend>More links</legend>
+<label class="wide">One per line: name | link<textarea id="links" maxlength="2000" placeholder="Book a visit | example.com/book"></textarea></label>
 </fieldset>
-<fieldset id="uploads"><legend>फाइल</legend>
-<label>फोटो<input id="photo" type="file" accept="image/*"></label>
-<label>लोगो<input id="logo" type="file" accept="image/*"></label>
-<label class="wide">PDF (मेनु, पोर्टफोलियो, ब्रोसर)<input id="pdfs" type="file" accept="application/pdf" multiple></label>
+<fieldset id="uploads"><legend>Files</legend>
+<label>Photo<input id="photo" type="file" accept="image/*"></label>
+<label>Logo<input id="logo" type="file" accept="image/*"></label>
+<label class="wide">PDF (menu, portfolio, brochure)<input id="pdfs" type="file" accept="application/pdf" multiple></label>
 <p class="hint wide" id="have"></p>
-<p class="hint wide">पहिल्यै बनेको HTML वा ZIP छ भने Claude को च्याटमा हाल्नुहोस्। त्यसैमाथि काम हुन्छ।</p>
+<p class="hint wide">Already have an HTML page or ZIP? Send it to Claude in the chat to work from it.</p>
 </fieldset>
-<div class="bar"><button class="go" id="save" disabled>अर्डर सेभ गर्नुहोस्</button><button type="button" id="clear">खाली गर्नुहोस्</button></div>
+<div class="bar"><button class="go" id="save" disabled>Save order</button><button type="button" id="clear">Clear form</button></div>
 <p id="msg" role="status"></p>
 </form>
-<div class="view"><h2>थिम</h2><div class="themes" id="themes" role="radiogroup" aria-label="थिम"></div><p class="hint" id="note"></p><div id="screen" tabindex="0" aria-label="पेजको नमुना"></div></div>
+<div class="view"><h2>Theme</h2><div class="themes" id="themes" role="radiogroup" aria-label="Theme"></div><p class="hint" id="note"></p><div id="screen" tabindex="0" aria-label="Page preview"></div></div>
 </div></div>
-<div class="band"><section><h2>अर्डर लिस्ट</h2><div id="list"><p>अर्डर खोल्दै...</p></div></section></div>
+<div class="band"><section><h2>Orders</h2><div id="list"><p>Loading orders...</p></div></section></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script src="themes.js"></script>
 <script>
@@ -115,25 +115,25 @@ const small = (text, name, fn) => { const b = document.createElement('button'); 
 const val = (row, c) => row.querySelector('.'+c)?.value.trim() || '';
 function addVideo(v = {}) {
   const r = document.createElement('div'); r.className = 'item';
-  r.append(field('YouTube लिङ्क','url',v.url), field('शीर्षक','title',v.title,120), small('×','हटाउनुहोस्', () => { r.remove(); preview(); })); $('videos').append(r); return r;
+  r.append(field('YouTube link','url',v.url), field('Title','title',v.title,120), small('×','Remove', () => { r.remove(); preview(); })); $('videos').append(r); return r;
 }
 function addReel(v = {}) {
   const r = document.createElement('div'); r.className = 'item'; r.cover = v.cover || null;
-  r.append(field('Reel लिङ्क','url',v.url), field('शीर्षक','title',v.title,120), small('×','हटाउनुहोस्', () => { r.remove(); preview(); }));
-  const f = field(r.cover ? 'कभर फोटो (राखिएको छ)' : 'कभर फोटो','cover'); f.className = 'file'; const i = f.querySelector('input'); i.type = 'file'; i.accept = 'image/*';
+  r.append(field('Reel link','url',v.url), field('Title','title',v.title,120), small('×','Remove', () => { r.remove(); preview(); }));
+  const f = field(r.cover ? 'Cover photo (already added)' : 'Cover photo','cover'); f.className = 'file'; const i = f.querySelector('input'); i.type = 'file'; i.accept = 'image/*';
   i.onchange = () => picked(i, SIZE.cover, u => { if (r.url) URL.revokeObjectURL(r.url); r.url = u; });
   f.hidden = !assets; r.append(f); $('reels').append(r); return r;
 }
-const KINDS = {services:['Services','सेवा','विवरण वा मूल्य'], experience:['Experience','पद र कम्पनी','साल वा विवरण'], education:['Education','पढाइ','कलेज र साल'], skills:['Skills','सीप',''], awards:['Awards','अवार्ड वा सर्टिफिकेट','कसले, कहिले'], hours:['Opening hours','दिन','समय'], other:['More','शीर्षक','विवरण']};
-$('kinds').innerHTML = Object.entries(KINDS).map(([k,v]) => `<button type="button" data-k="${k}">+ ${k === 'other' ? 'आफ्नै सेक्सन' : v[0]}</button>`).join('');
+const KINDS = {services:['Services','Service','Details or price'], experience:['Experience','Role and company','Years or details'], education:['Education','Course or degree','College and year'], skills:['Skills','Skill',''], awards:['Awards','Award or certificate','Given by, and when'], hours:['Opening hours','Days','Hours'], other:['More','Title','Details']};
+$('kinds').innerHTML = Object.entries(KINDS).map(([k,v]) => `<button type="button" data-k="${k}">+ ${k === 'other' ? 'Custom section' : v[0]}</button>`).join('');
 function addSection(s) {
   const k = KINDS[s.kind] ? s.kind : 'other', K = KINDS[k], box = document.createElement('div'), bar = document.createElement('div'), list = document.createElement('div');
   box.className = 'block'; box.kind = k; bar.className = 'bar';
   const move = d => { const o = d < 0 ? box.previousElementSibling : box.nextElementSibling; if (o) { d < 0 ? o.before(box) : o.after(box); preview(); } };
-  bar.append(field('सेक्सनको नाम','stitle',s.title || K[0],60), small('↑','माथि सार्नुहोस्',() => move(-1)), small('↓','तल सार्नुहोस्',() => move(1)), small('×','सेक्सन हटाउनुहोस्',() => { box.remove(); preview(); }));
-  const add = (i = {}) => { const r = document.createElement('div'); r.className = K[2] ? 'item' : 'item one'; r.append(field(K[1],'a',i.a,120)); if (K[2]) r.append(field(K[2],'b',i.b,300)); r.append(small('×','हटाउनुहोस्',() => { r.remove(); preview(); })); list.append(r); return r; };
+  bar.append(field('Section name','stitle',s.title || K[0],60), small('↑','Move up',() => move(-1)), small('↓','Move down',() => move(1)), small('×','Remove section',() => { box.remove(); preview(); }));
+  const add = (i = {}) => { const r = document.createElement('div'); r.className = K[2] ? 'item' : 'item one'; r.append(field(K[1],'a',i.a,120)); if (K[2]) r.append(field(K[2],'b',i.b,300)); r.append(small('×','Remove',() => { r.remove(); preview(); })); list.append(r); return r; };
   (s.items?.length ? s.items : [{}]).forEach(add);
-  const more = document.createElement('button'); more.type = 'button'; more.textContent = 'अर्को थप्नुहोस्'; more.onclick = () => add().querySelector('input').focus();
+  const more = document.createElement('button'); more.type = 'button'; more.textContent = 'Add another'; more.onclick = () => add().querySelector('input').focus();
   box.append(bar, list, more); $('sections').append(box); return box;
 }
 $('addvideo').onclick = () => addVideo().querySelector('input').focus();
@@ -181,7 +181,7 @@ function preview() {
   const shown = [...$('reels').children].filter(r => val(r,'url'));
   if (d.reels) d.reels = d.reels.map((r, i) => ({...r, cover:shown[i].url || (r.cover ? fileUrl(r.cover) : '')}));
   shadow.innerHTML = `<style>${T.css(theme)}</style>` + T.body(d, theme);
-  $('note').textContent = T.THEMES[theme].note + (empty ? '. तल देखिएको डिटेल नमुना मात्र हो।' : '');
+  $('note').textContent = T.THEMES[theme].note + (empty ? '. The details below are only a sample.' : '');
 }
 shadow.addEventListener('error', e => { if (e.target.tagName === 'IMG') e.target.style.display = 'none'; }, true); // YouTube thumbnails only load on the live page
 shadow.addEventListener('click', e => { if (e.target.closest('a')) e.preventDefault(); });
@@ -215,14 +215,14 @@ function fill(o, ed = o?.slug || null) {
   $('slug').readOnly = !!editing; showHeld(); preview();
 }
 function showHeld() {
-  const n = [held.photo && 'फोटो', held.logo && 'लोगो', ...held.files.map(f => f.label)].filter(Boolean);
-  $('have').textContent = n.length ? 'पहिल्यै राखिएको: ' + n.join(', ') : '';
+  const n = [held.photo && 'photo', held.logo && 'logo', ...held.files.map(f => f.label)].filter(Boolean);
+  $('have').textContent = n.length ? 'Already added: ' + n.join(', ') : '';
 }
 $('clear').onclick = () => { fill(null); say(''); };
 
 // Files are read when picked: on Android the link to a picked file can stop working later.
 const bytes = new WeakMap(), ready = new WeakMap();
-const raw = f => { if (!bytes.has(f)) { const p = f.arrayBuffer(); p.catch(() => {}); bytes.set(f, p); } return bytes.get(f).catch(() => { throw {message:'"' + f.name + '" फाइल फोनबाट पढ्न सकिएन। पेज Chrome मा खोलेर फेरि छान्नुहोस्।'}; }); };
+const raw = f => { if (!bytes.has(f)) { const p = f.arrayBuffer(); p.catch(() => {}); bytes.set(f, p); } return bytes.get(f).catch(() => { throw {message:'"' + f.name + '" could not be read from your phone. Open this page in Chrome and choose the file again.'}; }); };
 const viaImg = b => new Promise((ok, no) => { const i = new Image(), u = URL.createObjectURL(b); i.onload = () => { ok(i); setTimeout(() => URL.revokeObjectURL(u), 1e4); }; i.onerror = () => { URL.revokeObjectURL(u); no(new Error('decode')); }; i.src = u; });
 // Phones often save HEIC photos, sometimes under a .jpg name. Browsers can't open those, so a decoder is loaded when needed.
 const isHeic = buf => { const s = String.fromCharCode(...new Uint8Array(buf, 0, Math.min(32, buf.byteLength))); return s.slice(4, 8) === 'ftyp' && /hei[cxms]|hev[cxms]|mif1|msf1/.test(s.slice(8)); };
@@ -235,10 +235,10 @@ async function viaHeif(buf) {
   await new Promise((ok, no) => img.display(d, x => x ? ok() : no(new Error('heic')))); g.putImageData(d, 0, 0); return c;
 }
 async function open(file) {
-  const buf = await raw(file); if (!buf.byteLength) throw {message:'"' + file.name + '" फाइल खाली आयो। पेज Chrome मा खोलेर फेरि छान्नुहोस्।'};
+  const buf = await raw(file); if (!buf.byteLength) throw {message:'"' + file.name + '" came through empty. Open this page in Chrome and choose the file again.'};
   const b = new Blob([buf], {type:file.type});
   for (const go of [() => createImageBitmap(b), () => viaImg(b), () => { if (isHeic(buf)) return viaHeif(buf); throw new Error('format'); }]) { try { return await go(); } catch {} }
-  throw {message:'"' + file.name + '" फोटो खुलेन' + (isHeic(buf) ? ' (HEIC फोटो)' : '') + '। त्यसको स्क्रिनसट वा अर्को JPG/PNG फोटो हाल्नुहोस्।'};
+  throw {message:'"' + file.name + '" could not be opened' + (isHeic(buf) ? ' (it is a HEIC photo)' : '') + '. Use a screenshot of it, or another JPG or PNG.'};
 }
 // Shrinks the image, which also removes location data stored in phone photos.
 function shrink(file, max, type) {
@@ -250,7 +250,7 @@ async function make(file, max, type) {
   const c = document.createElement('canvas'); c.width = Math.round(w*r); c.height = Math.round(ht*r);
   const g = c.getContext('2d'); if (type === 'image/jpeg') { g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); }
   g.drawImage(img, 0, 0, c.width, c.height); img.close?.();
-  return new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no({message:'"' + file.name + '" फोटो तयार भएन।'}), type, .88));
+  return new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no({message:'"' + file.name + '" could not be prepared. Try another photo.'}), type, .88));
 }
 const SIZE = {photo:[1200,'image/jpeg'], logo:[500,'image/png'], cover:[1000,'image/jpeg']};
 // Opens a picked picture at once, so a bad file is reported right away and by name.
@@ -267,7 +267,7 @@ function qrSvg(url) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n+8} ${n+8}" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h${n+8}v${n+8}H0z"/><path d="${p}"/></svg>\n`;
 }
 async function deploy(o) {
-  busy = true; $('save').disabled = true; say('पेज बन्दैछ...');
+  busy = true; $('save').disabled = true; say('Building the page...');
   const slug = o.slug, isNew = !editing, url = BASE + slug + '/', out = {}, put = (n, c) => { out[slug + '/' + n] = c; };
   try {
     if (held.photo) o.photo = held.photo.id; if (held.logo) o.logo = held.logo.id;
@@ -277,7 +277,7 @@ async function deploy(o) {
     for (const [i, r] of rows.entries()) { const f = r.querySelector('.cover').files[0]; if (f) put(o.reels[i].cover = `reel-${stamp}-${i}.jpg`, await shrink(f, ...SIZE.cover)); }
     const files = held.files.map(f => ({label:f.label, file:f.id}));
     for (const f of $('pdfs').files) {
-      if (f.size > 20e6) throw {message:f.name + ' २० MB भन्दा ठूलो छ।'};
+      if (f.size > 20e6) throw {message:f.name + ' is larger than 20 MB.'};
       const stem = slugify(f.name.replace(/\.pdf$/i,'')) || 'file'; let name = stem + '.pdf', n = 2;
       while (files.some(x => x.file === name)) name = stem + '-' + n++ + '.pdf';
       files.push({label:f.name.replace(/\.pdf$/i,''), file:name}); put(name, new Blob([await raw(f)]));
@@ -286,23 +286,23 @@ async function deploy(o) {
     const html = T.page({...o, qr:'qr.png', files:files.map(f => ({label:f.label, src:f.file}))}, o.theme, url);
     put('index.html', html); put('contact.vcf', T.vcard(o, url)); put('qr.png', await png(qrCanvas(url, 1000))); put('qr.svg', qrSvg(url));
     out['_orders/' + slug + '.json'] = JSON.stringify(o, null, 2) + '\n';
-    say('GitHub मा पठाउँदैछ...');
+    say('Sending to GitHub...');
     await GH.commit((isNew ? 'Add ' : 'Update ') + slug + ' profile', out,
       s => ({'_orders/LIST.md': T.list([...s.orders.filter(x => x.slug !== slug), o], BASE)}),
-      s => { if (isNew && s.folders.includes(slug)) throw {message:'यो पेज लिङ्क पहिल्यै छ। अर्को राख्नुहोस्।'}; });
-    fill(null); say('GitHub मा पुग्यो। पेज लाइभ हुन १-२ मिनेट लाग्छ...');
+      s => { if (isNew && s.folders.includes(slug)) throw {message:'That page link is already in use. Try another.'}; });
+    fill(null); say('Sent to GitHub. The page goes live in 1 to 2 minutes...');
     waiting.add(slug); await refresh(); watch(slug, html);
-  } catch (err) { say('डिप्लोय भएन। ' + ghError(err)); }
+  } catch (err) { say('Not deployed. ' + ghError(err)); }
   busy = false; $('save').disabled = false;
 }
 const waiting = new Set();
-const ghError = e => ({401:'GitHub token मिलेन वा म्याद सकियो।', 403:'यो token लाई अनुमति छैन। Contents: Read and write चाहिन्छ।', 404:'यो token ले nfc-profiles repo देख्दैन।'})[e?.status] || e?.message || 'फेरि प्रयास गर्नुहोस्।';
+const ghError = e => ({401:'The GitHub token is wrong or has expired.', 403:'This token does not have permission. Set Contents to "Read and write" for nfc-profiles.', 404:'This token cannot see the nfc-profiles repo.'})[e?.status] || e?.message || 'Please try again.';
 async function watch(slug, html) {
   for (let i = 0; i < 40; i++) {
     await new Promise(r => setTimeout(r, window.DESK_POLL || 8000));
-    try { const r = await fetch(BASE + slug + '/?t=' + Date.now(), {cache:'no-store'}); if (r.ok && await r.text() === html) { waiting.delete(slug); drawList(); return say('लाइभ भयो: ' + BASE + slug + '/'); } } catch {}
+    try { const r = await fetch(BASE + slug + '/?t=' + Date.now(), {cache:'no-store'}); if (r.ok && await r.text() === html) { waiting.delete(slug); drawList(); return say('Live now: ' + BASE + slug + '/'); } } catch {}
   }
-  say('GitHub ले अलि बढी समय लगाउँदैछ। केही बेरपछि लिङ्क खोलेर हेर्नुहोस्।'); waiting.delete(slug); drawList();
+  say('GitHub is taking longer than usual. Open the link again in a few minutes.'); waiting.delete(slug); drawList();
 }
 async function refresh() {
   const s = await GH.load(); TAKEN = s.folders;
@@ -312,15 +312,15 @@ async function refresh() {
 }
 $('form').addEventListener('submit', async e => {
   e.preventDefault(); if (busy || !(GH || db)) return;
-  if (GH && !GH.on) { say('पहिले माथि GitHub जोड्नुहोस्।'); return $('token').focus(); }
+  if (GH && !GH.on) { say('Connect GitHub at the top first.'); return $('token').focus(); }
   const o = read();
-  if (!hasAny(o)) { say('कम्तीमा एउटा डिटेल वा फाइल हाल्नुहोस्।'); return $('name').focus(); }
-  if (GH && !orders) return say('अर्डर लिस्ट खुलेपछि फेरि थिच्नुहोस्।');
+  if (!hasAny(o)) { say('Add at least one detail or file.'); return $('name').focus(); }
+  if (GH && !orders) return say('Orders are still loading. Try again in a moment.');
   o.slug = editing || pickSlug(o);
   const bad = [...$('videos').querySelectorAll('.url')].find(i => i.value.trim() && !T.ytId(i.value)) || [...$('reels').querySelectorAll('.url')].find(i => i.value.trim() && !T.webUrl(i.value));
-  if (bad) { say('यो भिडियोको लिङ्क मिलेन। एपबाट Copy link गरेर फेरि हाल्नुहोस्।'); return bad.focus(); }
+  if (bad) { say('That video link does not work. Use Copy link in the app and paste it again.'); return bad.focus(); }
   if (GH) return deploy(o);
-  busy = true; $('save').disabled = true; say('सेभ हुँदैछ...');
+  busy = true; $('save').disabled = true; say('Saving...');
   try {
     const next = {photo:held.photo, logo:held.logo, files:[...held.files]};
     if (assets) {
@@ -333,11 +333,11 @@ $('form').addEventListener('submit', async e => {
     }
     if (next.photo) o.photo = next.photo; if (next.logo) o.logo = next.logo; if (next.files.length) o.files = next.files;
     const ref = db.doc('orders/' + o.slug), old = await ref.get();
-    if (!editing && old.exists) throw {message:'यो पेज लिङ्क पहिल्यै छ। अर्को राख्नुहोस्।'};
+    if (!editing && old.exists) throw {message:'That page link is already in use. Try another.'};
     const was = old.exists ? old.data() : {};
     await ref.set({...o, status:'ready', live:!!was.live, createdAt:was.createdAt || Date.now(), updatedAt:Date.now()});
-    fill(null); say('सेभ भयो। अब Claude लाई "' + o.slug + ' डिप्लोय गर" भन्नुहोस्।');
-  } catch (err) { say('सेभ भएन। ' + (err?.message || 'फेरि प्रयास गर्नुहोस्।')); }
+    fill(null); say('Saved. Now tell Claude "deploy ' + o.slug + '".');
+  } catch (err) { say('Not saved. ' + (err?.message || 'Please try again.')); }
   busy = false; $('save').disabled = !db;
 });
 
@@ -352,17 +352,17 @@ const el = (t, text) => { const n = document.createElement(t); if (text) n.textC
 const btn = (text, fn) => { const b = el('button', text); b.type = 'button'; b.onclick = () => fn(b); return b; };
 function drawList() {
   const box = $('list'); box.replaceChildren();
-  if (!orders.length) return box.append(el('p', 'अहिलेसम्म अर्डर छैन। माथि डिटेल भरेर सेभ गरेपछि यहाँ आउँछ, र डिप्लोय भएपछि लिङ्क र QR देखिन्छ।'));
+  if (!orders.length) return box.append(el('p', 'No orders yet. Fill in the form above to add one. Its link and QR code appear here once it is live.'));
   for (const o of orders) {
     const url = BASE + o.slug + '/', row = el('div'), info = el('div'), bar = el('div'); row.className = 'order'; bar.className = 'bar';
     if (o.live) { const c = qrCanvas(url, 480); c.setAttribute('role','img'); c.setAttribute('aria-label','QR: '+url); row.append(c); }
-    else { const w = el('div','डिप्लोयपछि QR आउँछ'); w.className = 'wait'; row.append(w); }
-    info.append(el('b', T.named(o).name), el('p', 'थिम: ' + (T.THEMES[o.theme]?.name || 'आफ्नै पेज') + '. ' + (o.status === 'live' ? 'लाइभ' : o.status === 'wait' ? 'लाइभ हुँदैछ' : o.live ? 'नयाँ परिवर्तन डिप्लोय हुन बाँकी' : 'डिप्लोय हुन बाँकी')));
+    else { const w = el('div','QR appears once live'); w.className = 'wait'; row.append(w); }
+    info.append(el('b', T.named(o).name), el('p', 'Theme: ' + (T.THEMES[o.theme]?.name || 'own page') + '. ' + (o.status === 'live' ? 'Live' : o.status === 'wait' ? 'Going live' : o.live ? 'Changes not deployed yet' : 'Not deployed yet')));
     if (o.live) { const p = el('p'), a = el('a', url); a.href = url; a.target = '_blank'; a.rel = 'noopener'; p.append(a); info.append(p);
-      bar.append(btn('लिङ्क कपी', async b => { try { await navigator.clipboard.writeText(url); b.textContent = 'कपी भयो'; } catch { b.textContent = 'कपी भएन'; } }));
-      if (saver) bar.append(btn('QR डाउनलोड', b => qrCanvas(url, 1000).toBlob(async d => { try { await saver.save({filename:o.slug+'-qr.png', data:d}); } catch (e) { if (e?.code !== 'declined') b.textContent = 'डाउनलोड भएन'; } })));
+      bar.append(btn('Copy link', async b => { try { await navigator.clipboard.writeText(url); b.textContent = 'Copied'; } catch { b.textContent = 'Could not copy'; } }));
+      if (saver) bar.append(btn('Download QR', b => qrCanvas(url, 1000).toBlob(async d => { try { await saver.save({filename:o.slug+'-qr.png', data:d}); } catch (e) { if (e?.code !== 'declined') b.textContent = 'Download failed'; } })));
     }
-    if (!o.own) bar.append(btn('सम्पादन', () => { fill(o); say(T.named(o).name + ' को अर्डर सम्पादन हुँदैछ।'); $('name').focus(); }));
+    if (!o.own) bar.append(btn('Edit', () => { fill(o); say('Editing ' + T.named(o).name + '.'); $('name').focus(); }));
     row.append(info, bar); box.append(row);
   }
 }
@@ -372,16 +372,16 @@ const start = s => { const o = s?.o; fill(o && (o.name || o.slug || Object.keys(
 const hot = window.claude?.hot; hot?.snapshot?.(draft);
 if (hot?.ready) { fill(null); hot.ready(start); } else start(hot?.data);
 const off = t => { $('list').replaceChildren(el('p', t)); };
-const timer = setTimeout(() => { if (!orders) off('अर्डर लिस्ट खुलेन। पेज फेरि खोल्नुहोस्।'); }, 10000);
+const timer = setTimeout(() => { if (!orders) off('Orders did not load. Reopen the page.'); }, 10000);
 (async () => {
   if (GH) {
-    clearTimeout(timer); assets = {}; $('save').textContent = 'डिप्लोय गर्नुहोस्'; $('connect').hidden = false;
+    clearTimeout(timer); assets = {}; $('save').textContent = 'Deploy page'; $('connect').hidden = false;
     saver = {save: async f => { const a = el('a'); a.href = URL.createObjectURL(f.data); a.download = f.filename; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1e4); }};
     const show = async () => {
       $('save').disabled = !GH.on; $('tokenrow').hidden = GH.on; $('connected').hidden = !GH.on;
-      if (!GH.on) return off('GitHub जोडेपछि अर्डर लिस्ट यहाँ देखिन्छ।');
+      if (!GH.on) return off('Connect GitHub to see your orders here.');
       try { await refresh(); $('ghmsg').textContent = ''; }
-      catch (e) { if ([401,403,404].includes(e.status)) { GH.forget(); show(); } else off('अर्डर लिस्ट खुलेन। इन्टरनेट हेरेर पेज फेरि खोल्नुहोस्।'); $('ghmsg').textContent = ghError(e); }
+      catch (e) { if ([401,403,404].includes(e.status)) { GH.forget(); show(); } else off('Orders did not load. Check your internet and reopen the page.'); $('ghmsg').textContent = ghError(e); }
     };
     $('connect').onsubmit = e => { e.preventDefault(); if (!$('token').value.trim()) return; GH.connect($('token').value); $('token').value = ''; show(); };
     $('forget').onclick = () => { GH.forget(); show(); };
@@ -389,10 +389,10 @@ const timer = setTimeout(() => { if (!orders) off('अर्डर लिस्�
   }
   if (!window.claude?.use) return;
   db = await claude.use('db');
-  if (!db) { clearTimeout(timer); return off('यहाँ अर्डर सेभ गर्न मिल्दैन। claude.ai मा साइन इन गरेर खोल्नुहोस्।'); }
+  if (!db) { clearTimeout(timer); return off('Orders cannot be saved here. Sign in to claude.ai and open the page again.'); }
   $('save').disabled = false;
   db.collection('orders').onSnapshot(s => { clearTimeout(timer); orders = s.docs.map(d => ({...d.data(), slug:d.id})).sort((a,b) => (b.createdAt||0)-(a.createdAt||0)); drawList(); },
-    () => { clearTimeout(timer); if (!orders) off('अर्डर लिस्ट खुलेन। पेज फेरि खोल्नुहोस्।'); });
+    () => { clearTimeout(timer); if (!orders) off('Orders did not load. Reopen the page.'); });
   assets = await claude.use('assets'); $('uploads').hidden = !assets; for (const f of document.querySelectorAll('.file')) f.hidden = !assets;
   saver = await claude.use('downloads'); if (orders) drawList();
 })();

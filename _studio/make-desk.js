@@ -8,7 +8,7 @@ swap('<script src="themes.js"></script>', '<script src="themes.js"></script>\n<s
 const cut = html.indexOf('</style>') + 8;
 fs.mkdirSync(out, { recursive: true });
 fs.writeFileSync(path.join(out, 'index.html'), `<!DOCTYPE html>
-<html lang="ne">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
