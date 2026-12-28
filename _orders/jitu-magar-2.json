@@ -1,0 +1,139 @@
+{
+  "theme": "neon",
+  "name": "jitu magar",
+  "slug": "jitu-magar-2",
+  "role": "admin",
+  "company": "jk47",
+  "tagline": "good food is mood",
+  "about": "nothong",
+  "phone": "9861184777",
+  "whatsapp": "9861184777",
+  "viber": "9861184777",
+  "email": "jitumagar777@gmail.com",
+  "website": "https://www.facebook.com/this1snepal",
+  "address": "Dhungedhara",
+  "dept": "tech",
+  "cred": "mca",
+  "badge": "yes",
+  "phone2": "9861184777",
+  "messenger": "https://www.facebook.com/this1snepal",
+  "email2": "jitumagar777@gmail.com",
+  "booking": "https://www.facebook.com/this1snepal",
+  "map": "https://maps.app.goo.gl/DG2BwCWCEMWdnx3p8",
+  "social": {
+    "facebook": "https://www.facebook.com/this1snepal",
+    "instagram": "https://www.instagram.com/trishultourstravels",
+    "tiktok": "xcxc",
+    "youtube": "cxcxc",
+    "linkedin": "xccxc"
+  },
+  "videos": [
+    {
+      "url": "https://www.youtube.com/watch?v=Z5sPYLdWbJc",
+      "title": "ram ggg"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=Z5sPYLdWbJc",
+      "title": ""
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=Z5sPYLdWbJc",
+      "title": ""
+    }
+  ],
+  "reels": [
+    {
+      "url": "https://www.facebook.com/reel/1447616590351083",
+      "title": "hacker",
+      "cover": "reel-my7f70nb-0.jpg"
+    },
+    {
+      "url": "https://www.facebook.com/reel/3799307523641196",
+      "title": "dfdf",
+      "cover": "reel-my7f70nb-1.jpg"
+    },
+    {
+      "url": "https://www.facebook.com/reel/3799307523641196",
+      "title": "sfsf",
+      "cover": "reel-my7f70nb-2.jpg"
+    }
+  ],
+  "sections": [
+    {
+      "id": "xmy7f0ptt16",
+      "kind": "products",
+      "title": "Products",
+      "view": "grid",
+      "order": true,
+      "items": [
+        {
+          "a": "card pack 1",
+          "b": "1299",
+          "c": "pvc card",
+          "photo": "item-my7f70nb-0.jpg"
+        },
+        {
+          "a": "card pack 2",
+          "b": "1999",
+          "c": "smart visiting cards",
+          "photo": "item-my7f70nb-1.jpg"
+        }
+      ]
+    },
+    {
+      "id": "xmy7f2mox30",
+      "kind": "packages",
+      "title": "Packages",
+      "view": "grid",
+      "order": true,
+      "items": [
+        {
+          "a": "pack 1",
+          "b": "1299",
+          "c": "basics all covered",
+          "photo": "item-my7f70nb-2.jpg"
+        }
+      ]
+    },
+    {
+      "id": "xmy7f3j9539",
+      "kind": "projects",
+      "title": "Projects",
+      "view": "grid",
+      "items": [
+        {
+          "a": "project a",
+          "b": "donefirsttime",
+          "c": "good",
+          "photo": "item-my7f70nb-3.jpg"
+        },
+        {
+          "a": "project b",
+          "b": "very good",
+          "c": "asss",
+          "photo": "item-my7f70nb-4.jpg"
+        }
+      ]
+    },
+    {
+      "id": "xmy7f4trk53",
+      "kind": "clients",
+      "title": "Clients",
+      "view": "grid",
+      "items": [
+        {
+          "a": "magar industries",
+          "b": "founder owneer",
+          "c": "production",
+          "photo": "item-my7f70nb-5.jpg"
+        },
+        {
+          "a": "Trishul Travels",
+          "b": "digital services",
+          "c": "done well",
+          "photo": "item-my7f70nb-6.jpg"
+        }
+      ]
+    }
+  ]
+}

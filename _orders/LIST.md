@@ -4,3 +4,4 @@
 |---|---|---|---|
 | Aarati Sharma | himal | https://g2theforce.github.io/nfc-profiles/demo-card/ | [PNG](../demo-card/qr.png), [SVG](../demo-card/qr.svg) |
 | jitu magar | himal | https://g2theforce.github.io/nfc-profiles/jitu-magar/ | [PNG](../jitu-magar/qr.png), [SVG](../jitu-magar/qr.svg) |
+| jitu magar | neon | https://g2theforce.github.io/nfc-profiles/jitu-magar-2/ | [PNG](../jitu-magar-2/qr.png), [SVG](../jitu-magar-2/qr.svg) |
