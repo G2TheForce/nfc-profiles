@@ -38,6 +38,27 @@
       ]
     },
     {
+      "id": "shop",
+      "kind": "products",
+      "title": "Products",
+      "view": "grid",
+      "order": true,
+      "items": [
+        {
+          "a": "Smart visiting card",
+          "b": "NPR 2,000",
+          "c": "Tap to open your page.",
+          "photo": "item-2-1.jpg"
+        },
+        {
+          "a": "Table stand",
+          "b": "NPR 1,200",
+          "c": "For counters and desks.",
+          "photo": "item-2-2.jpg"
+        }
+      ]
+    },
+    {
       "kind": "services",
       "title": "Services",
       "items": [
@@ -87,6 +108,9 @@
     {
       "k": "social",
       "title": "Follow me"
+    },
+    {
+      "k": "shop"
     }
   ],
   "others": [

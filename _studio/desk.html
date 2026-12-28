@@ -29,6 +29,7 @@ button.go{background:var(--red);color:var(--onred)}button:disabled{opacity:.5;cu
 .colors{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px}.colors label{display:flex;align-items:center;gap:7px;min-height:44px;cursor:pointer;font-size:15px}.colors input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}.colors i{width:28px;height:28px;border-radius:50%;border:2px solid var(--bg)}.colors :checked+i{outline:3px solid var(--red)}.colors :focus-visible+i{outline:3px solid var(--ink)}
 #have button{min-height:44px;font-size:15px}
 .lay{display:flex;gap:8px;align-items:center;margin-bottom:8px}.lay .n{flex:1}.lay input{margin:0}.lay.off input,.lay.off .n b{opacity:.7}.lay small{display:block;font-size:14px;color:var(--mute);font-weight:400}.lay .t{min-width:72px;padding-inline:10px}
+.pair{grid-column:1/3;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.block .item:has(.pair){border-top:1px solid var(--line);padding-top:12px;align-items:start}.item:has(.pair)>.x{grid-column:3;grid-row:1;margin-top:27px}.item:has(.pair)>button:not(.x){grid-column:1/3;justify-self:start;font-size:15px}.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:end;margin-bottom:12px}.check{display:flex;align-items:center;gap:10px;min-height:46px}.check input{width:22px;height:22px;min-height:0;margin:0;flex:none;accent-color:var(--red)}
 #screen{height:600px;overflow:auto;border-radius:24px;border:8px solid #0c0e11;background:#fff;margin-top:12px;contain:paint;--vh:584px}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .icons{display:flex;gap:8px;overflow-x:auto;padding:3px}.icons button{flex:none;width:50px;height:50px;padding:0;display:grid;place-items:center;border-radius:50%}.icons button.on{background:var(--ink);color:var(--bg)}.icons [aria-expanded=true]{outline:3px solid var(--red)}
@@ -42,7 +43,7 @@ button.x{padding:0;width:46px;font-size:22px}
 .order canvas{width:120px;height:120px;background:#fff;border-radius:6px}.order .wait{width:120px;height:120px;border:2px dashed var(--line);border-radius:6px;display:grid;place-items:center;text-align:center;font-size:14px;color:var(--mute)}
 .order b{font-size:20px}.order p{margin:0;overflow-wrap:anywhere}.order a{color:var(--red)}
 @media(max-width:860px){.desk{grid-template-columns:minmax(0,1fr)}.view{position:static}}
-@media(max-width:560px){.item{grid-template-columns:minmax(0,1fr) auto}.item label{grid-column:1}.item .file,.item .file2{grid-column:1}.item .x{grid-column:2;grid-row:1}fieldset{grid-template-columns:minmax(0,1fr)}.order{grid-template-columns:120px minmax(0,1fr)}.order .bar{grid-column:1/-1}}
+@media(max-width:560px){.item{grid-template-columns:minmax(0,1fr) auto}.item label{grid-column:1}.item .file,.item .file2{grid-column:1}.item .x,.item:has(.pair)>.x{grid-column:2;grid-row:1}.pair,.opts{grid-template-columns:minmax(0,1fr)}.pair,.item:has(.pair)>button:not(.x){grid-column:1}fieldset{grid-template-columns:minmax(0,1fr)}.order{grid-template-columns:120px minmax(0,1fr)}.order .bar{grid-column:1/-1}}
 </style>
 <div class="band">
 <h1>नयाँ कार्ड अर्डर</h1>
@@ -145,12 +146,17 @@ function addReel(v = {}) {
 const KINDS = {services:['Services','Service','Details or price'], products:['Products','Product','Price or details',1], packages:['Packages','Package','Price and what is included',1], projects:['Projects','Project','Details',1], experience:['Experience','Role and company','Years or details'], education:['Education','Course or degree','College and year'], skills:['Skills','Skill',''], languages:['Languages','Language',''], awards:['Awards','Award or certificate','Given by, and when'], clients:['Clients','Client','What you did',1], reviews:['Reviews','Review','Who said it'], team:['Team','Name','Role or phone',1], events:['Events','Event','Date and place',1], faq:['Questions','Question','Answer'], hours:['Opening hours','Days','Hours'], interests:['Interests','Interest',''], other:['More','Title','Details',1]};
 $('kinds').innerHTML = Object.entries(KINDS).sort((a, b) => (b[0] === 'other') - (a[0] === 'other')).map(([k,v]) => `<button type="button" data-k="${k}">+ ${k === 'other' ? 'Custom section' : v[0]}</button>`).join('');
 // Custom sections: type -> [label, first field, second field]
-const TYPES = {list:['List','Title','Details'], text:['Text'], buttons:['Buttons','Button text'], tags:['Tags','Tag'], photos:['Photos'], videos:['Videos','Title']};
+const TYPES = {cards:['Photo cards','Title','Price or details'], list:['List','Title','Details'], text:['Text'], buttons:['Buttons','Button text'], tags:['Tags','Tag'], photos:['Photos'], videos:['Videos','Title']};
 const node = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
-const readItems = box => [...box.querySelectorAll('.item')].map(r => ({a:val(r,'a'), b:val(r,'b'), ...(val(r,'url') ? {url:val(r,'url')} : {})}));
+const readItems = box => [...box.querySelectorAll('.item')].map(r => ({a:val(r,'a'), b:val(r,'b'), ...(val(r,'c') ? {c:val(r,'c')} : {}), ...(val(r,'url') ? {url:val(r,'url')} : {}), ...itemPhoto(r)}));
+let forPreview = false; // the preview shows picked photos; a saved order gets their stored names
+const itemPhoto = r => { const picked = r.querySelector('.ipic')?.files[0], p = forPreview ? r.shot || (r.photo ? fileUrl(r.photo) : '') : picked ? r.stored || 'pending' : r.photo; return p ? {photo:p} : {}; };
+const photoRows = () => [...$('sections').querySelectorAll('.item')].filter(r => r.querySelector('.ipic')?.files[0]);
 function addSection(s) {
   const kind = KINDS[s.kind] ? s.kind : 'other', K = KINDS[kind], own = kind === 'other', box = node('div','block'), bar = node('div','bar'), inner = node('div');
-  box.kind = kind; box.sid = s.id || 'x' + Date.now().toString(36) + (++uid); box.held = [...(s.photos || [])]; box.shots = []; box.type = own ? (TYPES[s.type] ? s.type : 'list') : '';
+  box.kind = kind; box.sid = s.id || 'x' + Date.now().toString(36) + (++uid); box.held = [...(s.photos || [])]; box.shots = []; box.type = own ? (TYPES[s.type] ? s.type : s.items ? 'list' : 'cards') : '';
+  let view = T.viewOf(s), order = s.order ?? (!s.items && ['products','packages'].includes(kind)); box.extra = () => cards() ? {view, ...(order ? {order:true} : {})} : {};
+  const cards = () => own ? box.type === 'cards' : T.CARDS.includes(kind);
   bar.append(field('Section name','stitle',s.title || (own ? '' : K[0]),60), small('×','Remove section',() => { box.shots.forEach(u => URL.revokeObjectURL(u)); box.remove(); preview(); }));
   box.append(bar);
   let text = s.text || '';
@@ -162,10 +168,19 @@ function addSection(s) {
       const show = () => have.replaceChildren(...box.held.map((p, n) => { const b = node('button','','Photo ' + (n+1) + ' ×'); b.type = 'button'; b.onclick = () => { box.held.splice(n, 1); show(); preview(); }; return b; }));
       i.onchange = () => pickMany(i, box); show(); return inner.append(l, have);
     }
-    const two = t === 'buttons' || t === 'videos', A = own ? TYPES[t][1] : K[1], B = own ? TYPES[t][2] : K[2], link = own ? t === 'list' : K[3], rows = node('div');
+    const two = t === 'buttons' || t === 'videos', A = own ? TYPES[t][1] : K[1], B = own ? TYPES[t][2] : K[2], photo = cards(), link = !photo && (own ? t === 'list' : K[3]), rows = node('div');
+    if (photo) inner.append(options());
     const add = (i = {}) => {
       const r = node('div', B || two ? 'item' : 'item one'); r.append(field(A,'a',i.a,120));
       if (B) r.append(field(B,'b',i.b,300)); if (two) r.append(field('Link','url',i.url,500));
+      if (photo) {
+        const c = field('Description','c',i.c,400), u = field('Link (optional)','url',i.url,500), p = field('Photo','ipic'), f = p.querySelector('input'), pair = node('div','pair'), drop = node('button','','Remove photo');
+        c.className = 'file2'; f.type = 'file'; f.accept = 'image/*'; r.photo = i.photo && i.photo !== 'pending' ? i.photo : null; r.shot = ''; drop.type = 'button';
+        const state = () => { drop.hidden = !r.photo && !r.shot; };
+        f.onchange = () => { r.stored = ''; picked(f, SIZE.item, u => { if (r.shot) URL.revokeObjectURL(r.shot); r.shot = u; state(); }); };
+        drop.onclick = () => { if (r.shot) URL.revokeObjectURL(r.shot); r.shot = ''; r.photo = null; f.value = ''; state(); preview(); };
+        p.hidden = !assets; pair.append(p, u); r.append(c, pair, drop); state();
+      }
       if (link) { const l = field('Link (optional)','url',i.url,500); l.className = 'file2'; r.append(l); }
       r.append(small('×','Remove',() => { r.remove(); preview(); })); rows.append(r); return r;
     };
@@ -173,6 +188,11 @@ function addSection(s) {
     const more = node('button','','Add another'); more.type = 'button'; more.onclick = () => add().querySelector('input').focus();
     inner.append(rows, more);
   };
+  function options() {
+    const o = node('div','opts'), l = node('label','','Show as'), c = node('select'), w = node('label','check'), k = node('input'); c.id = 'f' + (++uid); k.id = 'f' + (++uid); k.type = 'checkbox'; k.checked = !!order;
+    c.append(new Option('Grid','grid',false,view === 'grid'), new Option('List','list',false,view === 'list')); c.onchange = () => { view = c.value; preview(); }; k.onchange = () => { order = k.checked; preview(); };
+    l.append(c); w.append(k, 'Order button (opens WhatsApp)'); o.append(l, w); return o;
+  }
   if (own) {
     const l = node('label','','What goes in it'), c = node('select'); c.id = 'f' + (++uid); l.style.marginBottom = '12px';
     for (const [k, v] of Object.entries(TYPES)) c.append(new Option(v[0], k, false, k === box.type));
@@ -240,11 +260,11 @@ const readRows = () => {
   const reels = [...$('reels').children].filter(r => val(r,'url')).map(r => ({url:val(r,'url'), title:val(r,'title'), ...(r.cover ? {cover:r.cover} : {})}));
   const host = u => u.replace(/^https?:\/\/(www\.)?/,'').split('/')[0];
   const s = [...$('sections').children].map(b => {
-    const base = {id:b.sid, kind:b.kind, title:val(b,'stitle') || (b.type ? '' : KINDS[b.kind][0]), ...(b.type && b.type !== 'list' ? {type:b.type} : {})};
+    const base = {id:b.sid, kind:b.kind, title:val(b,'stitle') || (b.type ? '' : KINDS[b.kind][0]), ...(b.type && b.type !== 'list' ? {type:b.type} : {}), ...b.extra()};
     if (b.type === 'text') return {...base, text:val(b,'text')};
     if (b.type === 'photos') return {...base, photos:[...b.held]};
     const items = readItems(b);
-    return {...base, items:b.type === 'videos' ? items.filter(i => i.url) : items.map(i => i.a ? i : {...i, a:i.b || (i.url ? host(i.url) : ''), b:''}).filter(i => i.a)};
+    return {...base, items:b.type === 'videos' ? items.filter(i => i.url) : items.map(i => i.a || i.photo ? i : {...i, a:i.b || i.c || (i.url ? host(i.url) : ''), b:''}).filter(i => i.a || i.photo)};
   }).filter(x => x.text || x.items?.length || x.photos && (x.photos.length || blockOf(x.id).querySelector('.pics').files.length));
   const others = [...$('others').children].map(r => ({name:val(r,'title'), url:val(r,'url')})).filter(x => x.url); if (others.length) o.others = others;
   syncLayout(); const keep = layout.filter(l => LABEL[l.k] || s.some(x => x.id === l.k)).map(l => ({...l}));
@@ -278,7 +298,7 @@ function pickSlug(o) {
 const blob = f => f ? fileUrl(f.id) : '';
 function preview() {
   markSocial();
-  const o = read(); drawLayout(); const empty = !hasAny(o), d = empty ? {...SAMPLE, layout:o.layout} : o;
+  forPreview = true; const o = read(); forPreview = false; drawLayout(); const empty = !hasAny(o), d = empty ? {...SAMPLE, layout:o.layout} : o;
   d.photo = local.photo || blob(held.photo); d.logo = local.logo || blob(held.logo); d.cover = local.cover || blob(held.cover); d.bg = local.bg || blob(held.bg); d.gallery = [...held.gallery.map(blob), ...shots];
   d.files = [...held.files.map(f => ({label:f.label, src:'#'})), ...[...$('pdfs').files].map(f => ({label:f.name.replace(/\.pdf$/i,''), src:'#'}))];
   const shown = [...$('reels').children].filter(r => val(r,'url'));
@@ -364,7 +384,7 @@ async function make(file, max, type) {
   g.drawImage(img, 0, 0, c.width, c.height); img.close?.();
   return new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no({message:'"' + file.name + '" could not be prepared. Try another photo.'}), type, .88));
 }
-const SIZE = {photo:[1200,'image/jpeg'], logo:[500,'image/png'], reel:[1000,'image/jpeg'], cover:[1400,'image/jpeg'], gallery:[1400,'image/jpeg'], bg:[1600,'image/jpeg']};
+const SIZE = {photo:[1200,'image/jpeg'], logo:[500,'image/png'], reel:[1000,'image/jpeg'], cover:[1400,'image/jpeg'], gallery:[1400,'image/jpeg'], bg:[1600,'image/jpeg'], item:[900,'image/jpeg']};
 // Opens a picked picture at once, so a bad file is reported right away and by name.
 async function picked(input, size, done) {
   const f = input.files[0]; done(''); if (!f) return;
@@ -403,6 +423,8 @@ async function deploy(o) {
     for (const [i, r] of rows.entries()) { const f = r.querySelector('.cover').files[0]; if (f) put(o.reels[i].cover = `reel-${stamp}-${i}.jpg`, await shrink(f, ...SIZE.reel)); }
     if ($('cover').files[0]) put(o.cover = 'cover.jpg', await shrink($('cover').files[0], ...SIZE.cover));
     for (const [i, f] of [...$('gallery').files].entries()) { const n = `gallery-${stamp}-${i}.jpg`; put(n, await shrink(f, ...SIZE.gallery)); o.gallery.push(n); }
+    let ni = 0; for (const r of photoRows()) { r.stored = `item-${stamp}-${ni++}.jpg`; put(r.stored, await shrink(r.querySelector('.ipic').files[0], ...SIZE.item)); }
+    if (ni) o.sections = read().sections;
     if (!o.gallery.length) delete o.gallery;
     let np = 0; for (const [id, fs] of newPics()) for (const f of fs) { const n = `sec-${stamp}-${np++}.jpg`; put(n, await shrink(f, ...SIZE.gallery)); o.sections.find(s => s.id === id).photos.push(n); }
     const files = held.files.map(f => ({label:f.label, file:f.id}));
@@ -461,6 +483,8 @@ $('form').addEventListener('submit', async e => {
       if ($('logo').files[0]) next.logo = await up(await shrink($('logo').files[0], ...SIZE.logo), 'logo');
       if ($('bg').files[0]) next.bg = await up(await shrink($('bg').files[0], ...SIZE.bg), 'background');
       if ($('cover').files[0]) next.cover = await up(await shrink($('cover').files[0], ...SIZE.cover), 'cover');
+      const pr = photoRows(); for (const r of pr) r.stored = (await assets.upload(await shrink(r.querySelector('.ipic').files[0], ...SIZE.item))).id;
+      if (pr.length) o.sections = read().sections;
       for (const [id, fs] of newPics()) for (const f of fs) o.sections.find(s => s.id === id).photos.push((await assets.upload(await shrink(f, ...SIZE.gallery))).id);
       for (const f of $('gallery').files) next.gallery.push(await up(await shrink(f, ...SIZE.gallery), 'gallery'));
       const rows = [...$('reels').children].filter(r => val(r,'url'));

@@ -107,6 +107,9 @@
     bazaar: [['Blue', '#1747d1', '#ffffff'], ['Ink', '#141a33', '#ffffff'], ['Red', '#b81428', '#ffffff'], ['Purple', '#6a1b9a', '#ffffff']]
   };
   const color = (theme, name) => (COLORS[theme] || COLORS.himal).find(c => c[0] === name) || (COLORS[theme] || COLORS.himal)[0];
+  // Sections whose items can have a photo and description; GRID ones show as cards unless set to a list.
+  const CARDS = ['services', 'products', 'packages', 'projects', 'clients', 'team', 'events'], GRID = CARDS.slice(1);
+  const viewOf = s => s.view || (s.type === 'cards' || GRID.includes(s.kind) ? 'grid' : 'list');
   const CHIPS = ['skills', 'languages', 'interests'];
   const BASE = `.np,.np *{box-sizing:border-box}.np{min-height:100%;display:flex;flex-direction:column;font-size:17px;line-height:1.5;overflow-wrap:anywhere}
 .np .card{width:100%;max-width:460px;margin:0 auto;position:relative;flex:1;display:flex;flex-direction:column}.np .hero{position:relative;text-align:center;padding-inline:20px;isolation:isolate}
@@ -130,9 +133,12 @@
 .np .photos{display:grid;grid-template-columns:1fr 1fr;gap:10px}.np .photos img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}.np .photos a:first-child:nth-last-child(odd){grid-column:1/-1}.np .photos a:first-child:nth-last-child(odd) img{aspect-ratio:16/10}
 .np .sec{padding:26px 20px 0}.np h2{font-size:25px;line-height:1.2;margin:0 0 12px;font-weight:700}
 .np .shot{display:grid;place-items:center;position:relative;overflow:hidden;background:var(--a);border-radius:12px}.np .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.np .play{position:relative}
-.np .vid,.np .reel{display:block;color:inherit;text-decoration:none}.np .vid+.vid{margin-top:16px}.np .vid .shot{aspect-ratio:16/9}.np .vid b,.np .reel b{display:block;margin-top:6px;line-height:1.3}.np .vid iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px}
-.np .reels{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding-inline:20px;scroll-padding-inline:20px}.np .reel{flex:0 0 150px;scroll-snap-align:start}.np .reel .shot{aspect-ratio:9/16}
-.np ul{list-style:none;margin:0;padding:0}.np .items li{padding:11px 0;border-top:1px solid var(--line)}.np .items b,.np .items span{display:block}.np .items a{color:inherit;text-underline-offset:3px}.np .text{white-space:pre-line}.np .btns{display:grid;gap:10px}.np .btns a{min-height:52px;display:grid;place-items:center;text-align:center;padding:8px 16px;background:var(--a);color:var(--on);font-weight:600;text-decoration:none;border-radius:12px}.np .chips{display:flex;flex-wrap:wrap;gap:8px}.np .chips li{background:var(--soft);border-radius:99px;padding:6px 16px;font-weight:600}
+.np .vid,.np .reel{display:block;color:inherit;text-decoration:none}.np .vid .shot{aspect-ratio:16/9}.np .vid b,.np .reel b{display:block;margin-top:5px;font-size:14px;line-height:1.3}.np .vids{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px}.np .vid.on{grid-column:1/-1}.np .shot .play{width:34px;height:34px}.np .vid iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px}
+.np .reels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 8px}.np .reel .shot{aspect-ratio:4/5}
+.np ul{list-style:none;margin:0;padding:0}.np .items li{padding:11px 0;border-top:1px solid var(--line)}.np .items b,.np .items span{display:block}.np .items a{color:inherit;text-underline-offset:3px}.np .cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}.np article{display:flex;flex-direction:column;background:var(--soft);border-radius:14px;overflow:hidden;font-size:14px;line-height:1.4}.np .pic{display:block;aspect-ratio:1;color:inherit;text-decoration:none}.np .pic img,.np .nopic{display:grid;place-items:center;width:100%;height:100%;object-fit:cover}.np .nopic{background:var(--a);color:var(--on);font-size:44px;font-weight:700}
+.np .info{flex:1;display:flex;flex-direction:column;gap:3px;padding:11px 12px 12px}.np .nm{color:inherit;font-size:16px;font-weight:700;line-height:1.3;text-decoration:none}.np .pr{font-weight:600}.np .info p{white-space:pre-line;opacity:.86}.np .info>:nth-last-child(2):not(:only-child){margin-bottom:7px}.np .buy{margin-top:auto;min-height:42px;display:grid;place-items:center;background:var(--a);color:var(--on);border-radius:10px;font-weight:600;font-size:15px;text-decoration:none}
+.np .lines{grid-template-columns:1fr;gap:10px}.np .lines article{flex-direction:row}.np .lines .pic{flex:0 0 96px;aspect-ratio:auto;min-height:96px}
+.np .text{white-space:pre-line}.np .btns{display:grid;gap:10px}.np .btns a{min-height:52px;display:grid;place-items:center;text-align:center;padding:8px 16px;background:var(--a);color:var(--on);font-weight:600;text-decoration:none;border-radius:12px}.np .chips{display:flex;flex-wrap:wrap;gap:8px}.np .chips li{background:var(--soft);border-radius:99px;padding:6px 16px;font-weight:600}
 .np a:focus-visible,.np button:focus-visible{outline:3px solid currentColor;outline-offset:3px}`;
 
   // Nothing is compulsory. Without a name, the best other detail becomes the heading.
@@ -186,23 +192,34 @@
       const id = ytId(v.url);
       return webUrl(v.url) ? `<a class="vid" href="${esc(webUrl(v.url))}" ${out}${id ? ` data-yt="${id}"` : ''}><span class="shot">${id ? `<img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy">` : ''}${PLAY}</span><b>${esc(v.title || (id ? 'Watch video' : 'Watch on ' + site(v.url)))}</b></a>` : '';
     };
+    const grid = list => list.some(Boolean) ? `<div class="vids">${list.join('')}</div>` : '';
     const photos = list => list && list.length ? `<div class="photos">${list.map((g, i) => `<a href="${esc(g)}" ${out}><img src="${esc(g)}" alt="Photo ${i + 1}" loading="lazy"></a>`).join('')}</div>` : '';
     const reels = (d.reels || []).filter(r => webUrl(r.url)).map(r => `<a class="reel" href="${esc(webUrl(r.url))}" ${out}><span class="shot">${r.cover ? `<img src="${esc(r.cover)}" alt="" loading="lazy">` : ''}${PLAY}</span><b>${esc(r.title || site(r.url))}</b></a>`).join('');
     const content = s => {
       const items = (s.items || []).filter(i => i.a), list = f => items.length ? f() : '';
       if (s.type === 'text') return s.text ? `<p class="text">${esc(s.text)}</p>` : '';
       if (s.type === 'photos') return photos(s.photos);
-      if (s.type === 'videos') return (s.items || []).map(i => video({ url: i.url, title: i.a })).join('');
+      if (s.type === 'videos') return grid((s.items || []).map(i => video({ url: i.url, title: i.a })));
       if (s.type === 'buttons') return list(() => `<div class="btns">${items.filter(i => webUrl(i.url)).map(i => `<a href="${esc(webUrl(i.url))}" ${out}>${esc(i.a)}</a>`).join('')}</div>`);
       if (s.type === 'tags' || CHIPS.includes(s.kind)) return list(() => `<ul class="chips">${items.map(i => `<li>${esc(i.a)}</li>`).join('')}</ul>`);
+      if (s.type === 'cards' || CARDS.includes(s.kind)) {
+        const all = (s.items || []).filter(i => i.a || i.photo); if (!all.length) return '';
+        const some = all.some(i => i.photo), asGrid = viewOf(s) === 'grid';
+        return `<div class="${asGrid ? 'cards' : 'cards lines'}">${all.map(i => {
+          const link = webUrl(i.url), order = s.order && wa && i.a ? 'https://wa.me/' + wa + '?text=' + encodeURIComponent('Hello, I am interested in ' + i.a + (i.b ? ' (' + i.b + ')' : '') + '.') : '';
+          const pic = i.photo ? `<img src="${esc(i.photo)}" alt="${esc(i.a || '')}" loading="lazy">` : some && asGrid ? `<span class="nopic" aria-hidden="true">${esc([...i.a][0].toUpperCase())}</span>` : '';
+          const wrap = (h, c) => h && (link ? `<a class="${c}" href="${esc(link)}" ${out}>${h}</a>` : `<span class="${c}">${h}</span>`);
+          return `<article>${wrap(pic, 'pic')}<div class="info">${i.a ? wrap(esc(i.a), 'nm') : ''}${i.b ? `<span class="pr">${esc(i.b)}</span>` : ''}${i.c ? `<p>${esc(i.c)}</p>` : ''}${order ? `<a class="buy" href="${esc(order)}" ${out}>Order</a>` : link && asGrid ? `<a class="buy" href="${esc(link)}" ${out}>View</a>` : ''}</div></article>`;
+        }).join('')}</div>`;
+      }
       return list(() => `<ul class="items">${items.map(i => `<li><b>${webUrl(i.url) ? `<a href="${esc(webUrl(i.url))}" ${out}>${esc(i.a)}</a>` : esc(i.a)}</b>${i.b ? `<span>${esc(i.b)}</span>` : ''}</li>`).join('')}</ul>`);
     };
     const parts = {
       about: d.about ? `<p class="about">${esc(d.about)}</p>` : '',
       social: social || others ? `<div class="social">${social}${others}</div>` : '',
       contact: rows ? `<nav class="rows" aria-label="Contact">${rows}</nav>` : '',
-      videos: (d.videos || []).map(video).join(''),
-      reels: reels ? `<div class="reels" tabindex="0" aria-label="Reels">${reels}</div>` : '',
+      videos: grid((d.videos || []).map(video)),
+      reels: reels ? `<div class="reels">${reels}</div>` : '',
       photos: photos(d.gallery)
     }, titles = {};
     (d.sections || []).forEach((s, i) => { parts[secId(s, i)] = content(s); titles[secId(s, i)] = s.title; });
@@ -276,6 +293,7 @@ document.querySelector('[data-share]').onclick = async e => {
 document.querySelectorAll('[data-yt]').forEach(a => a.onclick = e => {
   if (e.ctrlKey || e.metaKey || a.querySelector('iframe')) return;
   e.preventDefault();
+  a.classList.add('on');
   const f = document.createElement('iframe');
   f.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.yt + '?autoplay=1&playsinline=1';
   f.title = a.textContent.trim(); f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
@@ -300,5 +318,5 @@ document.querySelectorAll('[data-yt]').forEach(a => a.onclick = e => {
     return '# Profiles\n\n| Name | Theme | Link | QR |\n|---|---|---|---|\n' + [...orders].sort((a, b) => a.slug < b.slug ? -1 : 1)
       .map(p => `| ${cell(named(p).name)} | ${p.theme || 'own page'} | ${base}${p.slug}/ | [PNG](../${p.slug}/qr.png), [SVG](../${p.slug}/qr.svg) |`).join('\n') + '\n';
   }
-  return { BUILTIN, layoutOf, COLORS, CHIPS, named, vcard, list, THEMES, SOCIAL, esc, body, css, page, fontUrl, phoneDigits, webUrl, socialUrl, ytId, icon };
+  return { CARDS, viewOf, BUILTIN, layoutOf, COLORS, CHIPS, named, vcard, list, THEMES, SOCIAL, esc, body, css, page, fontUrl, phoneDigits, webUrl, socialUrl, ytId, icon };
 });

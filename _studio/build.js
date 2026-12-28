@@ -33,12 +33,13 @@ const ROOT = path.resolve(opt('--out') || path.join(__dirname, '..'));
   const covers = (o.reels || []).map(r => r.cover && input(r.cover));
   const cover = o.cover && input(o.cover), bg = o.bg && input(o.bg), gallery = (o.gallery || []).map(input);
   const pics = (o.sections || []).map(s => (s.photos || []).map(input));
+  const itemPics = (o.sections || []).map(s => (s.items || []).map(i => i.photo && input(i.photo)));
   const taken = new Set(['index.html', 'contact.vcf', 'qr.png', 'qr.svg', 'photo.jpg', 'logo.png']);
-  for (const f of files) { if (taken.has(f.src) || /^(reel|gallery|sec)-|^(cover|bg)\.jpg$/.test(f.src)) fail('file name clashes: ' + f.src); taken.add(f.src); }
+  for (const f of files) { if (taken.has(f.src) || /^(reel|gallery|sec|item)-|^(cover|bg)\.jpg$/.test(f.src)) fail('file name clashes: ' + f.src); taken.add(f.src); }
 
   const url = BASE + o.slug + '/';
   fs.mkdirSync(dir, { recursive: true });
-  const d = { ...o, qr: 'qr.png', photo: photo && 'photo.jpg', logo: logo && 'logo.png', files, sections: (o.sections || []).map((s, i) => s.photos ? { ...s, photos: pics[i].map((p, j) => `sec-${i + 1}-${j + 1}.jpg`) } : s), bg: bg && 'bg.jpg', cover: cover && 'cover.jpg', gallery: gallery.map((g, i) => `gallery-${i + 1}.jpg`), reels: (o.reels || []).map((r, i) => ({ ...r, cover: covers[i] && `reel-${i + 1}.jpg` })) };
+  const d = { ...o, qr: 'qr.png', photo: photo && 'photo.jpg', logo: logo && 'logo.png', files, sections: (o.sections || []).map((s, i) => s.items ? { ...s, items: s.items.map((x, j) => x.photo ? { ...x, photo: `item-${i + 1}-${j + 1}.jpg` } : x) } : s.photos ? { ...s, photos: pics[i].map((p, j) => `sec-${i + 1}-${j + 1}.jpg`) } : s), bg: bg && 'bg.jpg', cover: cover && 'cover.jpg', gallery: gallery.map((g, i) => `gallery-${i + 1}.jpg`), reels: (o.reels || []).map((r, i) => ({ ...r, cover: covers[i] && `reel-${i + 1}.jpg` })) };
   // Re-encoding also drops location and camera data from the photo.
   if (photo) await sharp(photo).rotate().resize(1000, 1200, { fit: 'inside', withoutEnlargement: true }).flatten({ background: '#fff' }).jpeg({ quality: 82 }).toFile(path.join(dir, 'photo.jpg'));
   if (logo) await sharp(logo).rotate().resize(400, 200, { fit: 'inside', withoutEnlargement: true }).png().toFile(path.join(dir, 'logo.png'));
@@ -46,6 +47,7 @@ const ROOT = path.resolve(opt('--out') || path.join(__dirname, '..'));
   if (cover) await sharp(cover).rotate().resize(1400, 1000, { fit: 'inside', withoutEnlargement: true }).flatten({ background: '#fff' }).jpeg({ quality: 82 }).toFile(path.join(dir, 'cover.jpg'));
   for (const [i, g] of gallery.entries()) await sharp(g).rotate().resize(1400, 1400, { fit: 'inside', withoutEnlargement: true }).flatten({ background: '#fff' }).jpeg({ quality: 82 }).toFile(path.join(dir, `gallery-${i + 1}.jpg`));
   for (const [i, l] of pics.entries()) for (const [j, p] of l.entries()) await sharp(p).rotate().resize(1400, 1400, { fit: 'inside', withoutEnlargement: true }).flatten({ background: '#fff' }).jpeg({ quality: 82 }).toFile(path.join(dir, `sec-${i + 1}-${j + 1}.jpg`));
+  for (const [i, l] of itemPics.entries()) for (const [j, p] of l.entries()) if (p) await sharp(p).rotate().resize(900, 900, { fit: 'inside', withoutEnlargement: true }).flatten({ background: '#fff' }).jpeg({ quality: 82 }).toFile(path.join(dir, `item-${i + 1}-${j + 1}.jpg`));
   for (const [i, c] of covers.entries()) if (c) await sharp(c).rotate().resize(540, 960, { fit: 'cover' }).jpeg({ quality: 80 }).toFile(path.join(dir, `reel-${i + 1}.jpg`));
   for (const f of files) fs.copyFileSync(f.from, path.join(dir, f.src));
   if (html) fs.copyFileSync(html, path.join(dir, 'index.html')); // client's own page, kept as it is
