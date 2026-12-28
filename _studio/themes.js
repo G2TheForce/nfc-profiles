@@ -30,6 +30,9 @@
     if (/^https?:/i.test(v) || /^(www\.|m\.)?[\w-]+\.(com|me|be|tv|gle)\b/i.test(v)) return webUrl(v);
     return webUrl(SOCIAL[k][1] + encodeURIComponent(v.replace(/^@/, '')).replace(/%2F/g, '/'));
   };
+  const ytId = v => (webUrl(v).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|live\/|embed\/))([\w-]{11})/) || [])[1] || '';
+  const site = v => { const h = (webUrl(v).match(/^https?:\/\/([^/]+)/) || [])[1] || ''; return /facebook|fb\./.test(h) ? 'Facebook' : /instagram/.test(h) ? 'Instagram' : /tiktok/.test(h) ? 'TikTok' : /youtu/.test(h) ? 'YouTube' : 'Video'; };
+  const PLAY = '<svg class="play" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#000" opacity=".65"/><path fill="#fff" d="M19 14l16 10-16 10z"/></svg>';
   const I = {
     call: '<path d="M5 4h4l2 5-2.5 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
     chat: '<path d="M4 20l1.3-4A8 8 0 1 1 8.5 19z"/>',
@@ -99,6 +102,11 @@
 .np .row{display:flex;align-items:center;gap:14px;min-height:62px;padding-block:9px;color:inherit;text-decoration:none}.np .row i{flex:none;width:42px;height:42px;display:grid;place-items:center;font-style:normal}.np .row span{min-width:0}.np .row b,.np .row small{display:block;line-height:1.3}.np .row small{font-size:14px;opacity:.82}
 .np .social{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:14px 20px}.np .social a{width:50px;height:50px;display:grid;place-items:center;border-radius:50%;background:var(--a);color:var(--on)}
 .np .qr{margin:14px 20px 0;text-align:center}.np .qr summary{cursor:pointer;min-height:44px;display:grid;place-items:center;font-weight:600;list-style:none;text-decoration:underline;text-underline-offset:4px}.np .qr img{width:210px;border-radius:12px;background:#fff}
+.np .sec{padding:26px 20px 0}.np h2{font-size:25px;line-height:1.2;margin:0 0 12px;font-weight:700}
+.np .shot{display:grid;place-items:center;position:relative;overflow:hidden;background:var(--a);border-radius:12px}.np .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.np .play{position:relative}
+.np .vid,.np .reel{display:block;color:inherit;text-decoration:none}.np .vid+.vid{margin-top:16px}.np .vid .shot{aspect-ratio:16/9}.np .vid b,.np .reel b{display:block;margin-top:6px;line-height:1.3}.np .vid iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px}
+.np .reels{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding-inline:20px;scroll-padding-inline:20px}.np .reel{flex:0 0 150px;scroll-snap-align:start}.np .reel .shot{aspect-ratio:9/16}
+.np ul{list-style:none;margin:0;padding:0}.np .items li{padding:11px 0;border-top:1px solid var(--line)}.np .items b,.np .items span{display:block}.np .chips{display:flex;flex-wrap:wrap;gap:8px}.np .chips li{background:var(--soft);border-radius:99px;padding:6px 16px;font-weight:600}
 .np a:focus-visible,.np button:focus-visible,.np summary:focus-visible{outline:3px solid currentColor;outline-offset:3px}`;
 
   function body(d, theme) {
@@ -120,9 +128,19 @@
       const u = socialUrl(k, (d.social || {})[k]);
       return u ? `<a href="${esc(u)}" target="_blank" rel="noopener" aria-label="${SOCIAL[k][0]}">${icon(SOCIAL[k][2])}</a>` : '';
     }).join('');
+    const videos = (d.videos || []).filter(v => webUrl(v.url)).map(v => {
+      const id = ytId(v.url);
+      return `<a class="vid" href="${esc(webUrl(v.url))}" target="_blank" rel="noopener"${id ? ` data-yt="${id}"` : ''}><span class="shot">${id ? `<img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy">` : ''}${PLAY}</span><b>${esc(v.title || 'Watch video')}</b></a>`;
+    }).join('');
+    const reels = (d.reels || []).filter(r => webUrl(r.url)).map(r => `<a class="reel" href="${esc(webUrl(r.url))}" target="_blank" rel="noopener"><span class="shot">${r.cover ? `<img src="${esc(r.cover)}" alt="" loading="lazy">` : ''}${PLAY}</span><b>${esc(r.title || site(r.url))}</b></a>`).join('');
+    const sections = (d.sections || []).map(s => {
+      const items = (s.items || []).filter(i => i.a);
+      if (!items.length) return '';
+      return `<section class="sec"><h2>${esc(s.title)}</h2>${s.kind === 'skills' ? `<ul class="chips">${items.map(i => `<li>${esc(i.a)}</li>`).join('')}</ul>` : `<ul class="items">${items.map(i => `<li><b>${esc(i.a)}</b>${i.b ? `<span>${esc(i.b)}</span>` : ''}</li>`).join('')}</ul>`}</section>`;
+    }).join('');
     return `<div class="np"><main class="card"><header class="hero">${t.art}${d.logo ? `<img class="logo" src="${esc(d.logo)}" alt="${esc(d.company || 'Logo')}">` : ''}${d.photo ? `<img class="face" src="${esc(d.photo)}" alt="${esc(d.name)}">` : `<div class="face" aria-hidden="true">${esc(initials)}</div>`}<div class="who"><h1>${esc(d.name)}</h1>${d.role || d.company ? `<p class="role">${esc([d.role, d.company].filter(Boolean).join(', '))}</p>` : ''}${d.tagline ? `<p class="tag">${esc(d.tagline)}</p>` : ''}</div></header>
 <div class="acts"><a class="main" href="contact.vcf">Save contact</a><button class="side" type="button" data-share>Share</button></div>
-${d.about ? `<p class="about">${esc(d.about)}</p>` : ''}<nav class="rows" aria-label="Contact">${rows}</nav>${social ? `<div class="social">${social}</div>` : ''}${d.qr ? `<details class="qr"><summary>Show QR code</summary><img src="${esc(d.qr)}" alt="QR code for this page" loading="lazy"></details>` : ''}</main></div>`;
+${d.about ? `<p class="about">${esc(d.about)}</p>` : ''}<nav class="rows" aria-label="Contact">${rows}</nav>${social ? `<div class="social">${social}</div>` : ''}${videos ? `<section class="sec"><h2>Videos</h2>${videos}</section>` : ''}${reels ? `<section class="sec"><h2>Reels</h2><div class="reels" tabindex="0" aria-label="Reels">${reels}</div></section>` : ''}${sections}${d.qr ? `<details class="qr"><summary>Show QR code</summary><img src="${esc(d.qr)}" alt="QR code for this page" loading="lazy"></details>` : ''}</main></div>`;
   }
 
   const css = theme => BASE + (THEMES[theme] || THEMES.himal).css;
@@ -163,10 +181,19 @@ document.querySelector('[data-share]').onclick = async e => {
     b.textContent = 'Link copied';
   } catch (err) {}
 };
+document.querySelectorAll('[data-yt]').forEach(a => a.onclick = e => {
+  if (e.ctrlKey || e.metaKey || a.querySelector('iframe')) return;
+  e.preventDefault();
+  const f = document.createElement('iframe');
+  f.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.yt + '?autoplay=1&playsinline=1';
+  f.title = a.textContent.trim(); f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+  f.referrerPolicy = 'strict-origin-when-cross-origin';
+  a.querySelector('.shot').replaceWith(f);
+});
 </script>
 </body>
 </html>
 `;
   }
-  return { THEMES, SOCIAL, esc, body, css, page, fontUrl, phoneDigits, webUrl, socialUrl };
+  return { THEMES, SOCIAL, esc, body, css, page, fontUrl, phoneDigits, webUrl, socialUrl, ytId, icon };
 });

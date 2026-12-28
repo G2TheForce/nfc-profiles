@@ -1,5 +1,5 @@
 <title>NFC order desk</title>
-<meta name="claude:search" content="An order desk for NFC digital profile pages. Enter a customer's details, add a photo, logo or PDF, compare five page themes in a live phone preview, and save the order. Lists every order with its page link and a downloadable QR code. Also: digital business card builder, vCard page maker.">
+<meta name="claude:search" content="An order desk for NFC digital profile pages. Enter a customer's details, add a photo, logo, PDF, social icons, YouTube videos, reels and professional sections, compare five page themes in a live phone preview, and save the order. Lists every order with its page link and a downloadable QR code. Also: digital business card builder, vCard page maker.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Oxanium:wght@500;700&family=Newsreader:opsz,wght@6..72,500&family=Yatra+One&family=Baloo+2:wght@700;800&family=Mukta:wght@400;600;700&display=swap">
 <style>
@@ -28,12 +28,17 @@ button.go{background:var(--red);color:var(--onred)}button:disabled{opacity:.5;cu
 .themes :checked+i{border-color:var(--red)}.themes :focus-visible+i{outline:3px solid var(--ink)}
 #screen{height:600px;overflow:auto;border-radius:24px;border:8px solid #0c0e11;background:#fff;margin-top:12px;contain:paint}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.icons{display:flex;gap:8px;overflow-x:auto;padding:3px}.icons button{flex:none;width:50px;height:50px;padding:0;display:grid;place-items:center;border-radius:50%}.icons button.on{background:var(--ink);color:var(--bg)}.icons [aria-expanded=true]{outline:3px solid var(--red)}
+.group{margin:0 0 26px}.group h2{font-size:20px;margin-bottom:8px}
+.item{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:8px 10px;align-items:end;margin-bottom:12px}.item.one{grid-template-columns:minmax(0,1fr) auto}.item .file{grid-column:1/3}
+.block{background:var(--panel);border-radius:10px;padding:14px;margin-bottom:12px}.block>.bar{margin-bottom:12px;align-items:end;flex-wrap:nowrap}.block>.bar label{flex:1}.block button{background:var(--bg)}
+button.x{padding:0;width:46px;font-size:22px}
 #msg{font-weight:600;margin:12px 0 0;min-height:1.5em}
 .order{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:18px;align-items:center;border-top:1px solid var(--line);padding-block:16px}
 .order canvas{width:120px;height:120px;background:#fff;border-radius:6px}.order .wait{width:120px;height:120px;border:2px dashed var(--line);border-radius:6px;display:grid;place-items:center;text-align:center;font-size:14px;color:var(--mute)}
 .order b{font-size:20px}.order p{margin:0;overflow-wrap:anywhere}.order a{color:var(--red)}
 @media(max-width:860px){.desk{grid-template-columns:minmax(0,1fr)}.view{position:static}}
-@media(max-width:560px){fieldset{grid-template-columns:minmax(0,1fr)}.order{grid-template-columns:120px minmax(0,1fr)}.order .bar{grid-column:1/-1}}
+@media(max-width:560px){.item{grid-template-columns:minmax(0,1fr) auto}.item label{grid-column:1}.item .file{grid-column:1}.item .x{grid-column:2;grid-row:1}fieldset{grid-template-columns:minmax(0,1fr)}.order{grid-template-columns:120px minmax(0,1fr)}.order .bar{grid-column:1/-1}}
 </style>
 <div class="band">
 <h1>नयाँ कार्ड अर्डर</h1>
@@ -55,7 +60,10 @@ button.go{background:var(--red);color:var(--onred)}button:disabled{opacity:.5;cu
 <label>वेबसाइट<input id="website" maxlength="300" autocapitalize="none"></label>
 <label>ठेगाना<input id="address" maxlength="140"></label>
 </fieldset>
-<fieldset id="social"><legend>सोसल मिडिया (लिङ्क वा युजरनेम)</legend></fieldset>
+<div class="group" id="social"><h2>सोसल मिडिया</h2><div class="icons" id="icons"></div><p class="hint" id="socialhint">आइकन थिचेर लिङ्क वा युजरनेम हाल्नुहोस्।</p></div>
+<div class="group"><h2>YouTube भिडियो</h2><div id="videos"></div><button type="button" id="addvideo">भिडियो थप्नुहोस्</button></div>
+<div class="group"><h2>Reels (Facebook, Instagram, TikTok)</h2><div id="reels"></div><button type="button" id="addreel">Reel थप्नुहोस्</button></div>
+<div class="group"><h2>प्रोफेसनल सेक्सन</h2><div id="sections"></div><p class="hint" style="margin-bottom:8px">थप्न चाहेको सेक्सन छान्नुहोस्:</p><div class="bar" id="kinds"></div></div>
 <fieldset><legend>थप लिङ्क</legend>
 <label class="wide">हरेक लाइनमा एउटा: नाम | लिङ्क<textarea id="links" maxlength="2000" placeholder="Book a visit | example.com/book"></textarea></label>
 </fieldset>
@@ -84,7 +92,50 @@ let theme = 'himal', db = null, assets = null, saver = null, orders = null, edit
 let held = {photo:null, logo:null, files:[]}; // stored files of the order being edited
 let local = {}; // object URLs for files picked but not yet saved
 
-$('social').insertAdjacentHTML('beforeend', Object.entries(T.SOCIAL).map(([k,v]) => `<label>${v[0]}<input id="s-${k}" maxlength="300" autocapitalize="none" spellcheck="false"></label>`).join(''));
+$('icons').innerHTML = Object.entries(T.SOCIAL).map(([k,v]) => `<button type="button" data-k="${k}" aria-label="${v[0]}" title="${v[0]}" aria-expanded="false" aria-controls="w-${k}">${T.icon(v[2])}</button>`).join('');
+$('social').insertAdjacentHTML('beforeend', Object.entries(T.SOCIAL).map(([k,v]) => `<label id="w-${k}" hidden>${v[0]}<input id="s-${k}" maxlength="300" autocapitalize="none" spellcheck="false"></label>`).join(''));
+const openSocial = k => { for (const b of $('icons').children) { const on = b.dataset.k === k; b.setAttribute('aria-expanded', on); $('w-'+b.dataset.k).hidden = !on; } };
+const markSocial = () => { for (const b of $('icons').children) b.classList.toggle('on', !!$('s-'+b.dataset.k).value.trim()); };
+$('icons').onclick = e => { const b = e.target.closest('button'); if (!b) return; const shut = b.getAttribute('aria-expanded') === 'true'; openSocial(shut ? null : b.dataset.k); if (!shut) $('s-'+b.dataset.k).focus(); };
+
+// Repeating rows. Each row element carries its own values, so the form is the only state.
+let uid = 0;
+const field = (label, cls, value, max) => { const l = document.createElement('label'), i = document.createElement('input'); l.append(label, i); i.className = cls; i.id = 'f' + (++uid); i.maxLength = max || 300; i.value = value || ''; return l; };
+const small = (text, name, fn) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'x'; b.textContent = text; b.setAttribute('aria-label', name); b.title = name; b.onclick = fn; return b; };
+const val = (row, c) => row.querySelector('.'+c)?.value.trim() || '';
+function addVideo(v = {}) {
+  const r = document.createElement('div'); r.className = 'item';
+  r.append(field('YouTube लिङ्क','url',v.url), field('शीर्षक','title',v.title,120), small('×','हटाउनुहोस्', () => { r.remove(); preview(); })); $('videos').append(r); return r;
+}
+function addReel(v = {}) {
+  const r = document.createElement('div'); r.className = 'item'; r.cover = v.cover || null;
+  r.append(field('Reel लिङ्क','url',v.url), field('शीर्षक','title',v.title,120), small('×','हटाउनुहोस्', () => { r.remove(); preview(); }));
+  const f = field(r.cover ? 'कभर फोटो (राखिएको छ)' : 'कभर फोटो','cover'); f.className = 'file'; const i = f.querySelector('input'); i.type = 'file'; i.accept = 'image/*';
+  i.onchange = () => { if (r.url) URL.revokeObjectURL(r.url); r.url = i.files[0] ? URL.createObjectURL(i.files[0]) : ''; };
+  f.hidden = !assets; r.append(f); $('reels').append(r); return r;
+}
+const KINDS = {services:['Services','सेवा','विवरण वा मूल्य'], experience:['Experience','पद र कम्पनी','साल वा विवरण'], education:['Education','पढाइ','कलेज र साल'], skills:['Skills','सीप',''], awards:['Awards','अवार्ड वा सर्टिफिकेट','कसले, कहिले'], hours:['Opening hours','दिन','समय'], other:['More','शीर्षक','विवरण']};
+$('kinds').innerHTML = Object.entries(KINDS).map(([k,v]) => `<button type="button" data-k="${k}">+ ${k === 'other' ? 'आफ्नै सेक्सन' : v[0]}</button>`).join('');
+function addSection(s) {
+  const k = KINDS[s.kind] ? s.kind : 'other', K = KINDS[k], box = document.createElement('div'), bar = document.createElement('div'), list = document.createElement('div');
+  box.className = 'block'; box.kind = k; bar.className = 'bar';
+  const move = d => { const o = d < 0 ? box.previousElementSibling : box.nextElementSibling; if (o) { d < 0 ? o.before(box) : o.after(box); preview(); } };
+  bar.append(field('सेक्सनको नाम','stitle',s.title || K[0],60), small('↑','माथि सार्नुहोस्',() => move(-1)), small('↓','तल सार्नुहोस्',() => move(1)), small('×','सेक्सन हटाउनुहोस्',() => { box.remove(); preview(); }));
+  const add = (i = {}) => { const r = document.createElement('div'); r.className = K[2] ? 'item' : 'item one'; r.append(field(K[1],'a',i.a,120)); if (K[2]) r.append(field(K[2],'b',i.b,300)); r.append(small('×','हटाउनुहोस्',() => { r.remove(); preview(); })); list.append(r); return r; };
+  (s.items?.length ? s.items : [{}]).forEach(add);
+  const more = document.createElement('button'); more.type = 'button'; more.textContent = 'अर्को थप्नुहोस्'; more.onclick = () => add().querySelector('input').focus();
+  box.append(bar, list, more); $('sections').append(box); return box;
+}
+$('addvideo').onclick = () => addVideo().querySelector('input').focus();
+$('addreel').onclick = () => addReel().querySelector('input').focus();
+$('kinds').onclick = e => { const b = e.target.closest('button'); if (b) addSection({kind:b.dataset.k}).querySelector('.item input').focus(); };
+const readRows = () => {
+  const o = {}, v = [...$('videos').children].map(r => ({url:val(r,'url'), title:val(r,'title')})).filter(x => x.url);
+  const reels = [...$('reels').children].filter(r => val(r,'url')).map(r => ({url:val(r,'url'), title:val(r,'title'), ...(r.cover ? {cover:r.cover} : {})}));
+  const s = [...$('sections').children].map(b => ({kind:b.kind, title:val(b,'stitle') || KINDS[b.kind][0], items:[...b.querySelectorAll('.item')].map(r => ({a:val(r,'a'), b:val(r,'b')})).filter(i => i.a)})).filter(x => x.items.length);
+  if (v.length) o.videos = v; if (reels.length) o.reels = reels; if (s.length) o.sections = s;
+  return o;
+};
 const flat = {executive:'<svg viewBox="0 0 40 40" preserveAspectRatio="xMidYMid slice"><path fill="#e4e1e1" d="M0 0h40v24H0z"/><path fill="#7a1730" d="M6 29h18v4H6z"/></svg>'};
 $('themes').innerHTML = Object.entries(T.THEMES).map(([k,t]) => `<label><input type="radio" name="theme" id="t-${k}" value="${k}"${k===theme?' checked':''}><i>${(t.art||flat[k]).replace(/\bhs\b/g,'hs-mini')}</i>${t.name}</label>`).join('');
 const shadow = $('screen').attachShadow({mode:'open'});
@@ -97,16 +148,20 @@ const read = () => {
   const s = {}; for (const k in T.SOCIAL) { const v = $('s-'+k).value.trim(); if (v) s[k] = v; }
   if (Object.keys(s).length) o.social = s;
   const l = parseLinks(); if (l.length) o.links = l;
-  return o;
+  return Object.assign(o, readRows());
 };
 const blob = f => f ? '/_blob/' + f.id : '';
 function preview() {
+  markSocial();
   const o = read(), empty = !o.name, d = empty ? {...SAMPLE} : o;
   d.photo = local.photo || blob(held.photo); d.logo = local.logo || blob(held.logo);
   d.files = [...held.files.map(f => ({label:f.label, src:'#'})), ...[...$('pdfs').files].map(f => ({label:f.name.replace(/\.pdf$/i,''), src:'#'}))];
+  const shown = [...$('reels').children].filter(r => val(r,'url'));
+  if (d.reels) d.reels = d.reels.map((r, i) => ({...r, cover:shown[i].url || (r.cover ? '/_blob/' + r.cover : '')}));
   shadow.innerHTML = `<style>${T.css(theme)}</style>` + T.body(d, theme);
   $('note').textContent = T.THEMES[theme].note + (empty ? '. तल देखिएको डिटेल नमुना मात्र हो।' : '');
 }
+shadow.addEventListener('error', e => { if (e.target.tagName === 'IMG') e.target.style.display = 'none'; }, true); // YouTube thumbnails only load on the live page
 shadow.addEventListener('click', e => { if (e.target.closest('a')) e.preventDefault(); });
 const say = t => { $('msg').textContent = t; };
 
@@ -121,17 +176,21 @@ $('form').addEventListener('input', e => {
 });
 $('themes').addEventListener('change', e => { theme = e.target.value; preview(); });
 
-function fill(o) {
-  $('form').reset(); editing = o ? o.slug : null; slugTouched = !!o;
+function fill(o, ed = o?.slug || null) {
+  $('form').reset(); editing = ed; slugTouched = !!o?.slug;
+  for (const r of $('reels').children) if (r.url) URL.revokeObjectURL(r.url);
+  for (const k of ['videos','reels','sections']) $(k).replaceChildren();
+  openSocial(null);
   for (const k in local) if (local[k]) URL.revokeObjectURL(local[k]);
   local = {}; held = {photo:o?.photo||null, logo:o?.logo||null, files:[...(o?.files||[])]};
   if (o) {
     for (const k of TEXT) $(k).value = o[k] || '';
     for (const k in T.SOCIAL) $('s-'+k).value = o.social?.[k] || '';
     $('links').value = (o.links||[]).map(l => l.label+' | '+l.url).join('\n');
+    (o.videos||[]).forEach(addVideo); (o.reels||[]).forEach(addReel); (o.sections||[]).forEach(addSection);
     theme = T.THEMES[o.theme] ? o.theme : 'himal'; $('t-'+theme).checked = true;
   }
-  $('slug').readOnly = !!o; showHeld(); preview();
+  $('slug').readOnly = !!editing; showHeld(); preview();
 }
 function showHeld() {
   const n = [held.photo && 'फोटो', held.logo && 'लोगो', ...held.files.map(f => f.label)].filter(Boolean);
@@ -152,6 +211,8 @@ $('form').addEventListener('submit', async e => {
   if (!o.name) { say('नाम लेख्नुहोस्।'); return $('name').focus(); }
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(o.slug||'')) { say('पेज लिङ्कमा अंग्रेजी साना अक्षर, अंक र हाइफन मात्र राख्नुहोस्, जस्तै sita-rai।'); return $('slug').focus(); }
   if (!editing && (TAKEN.includes(o.slug) || orders?.some(x => x.slug === o.slug))) { say('यो पेज लिङ्क पहिल्यै छ। अर्को राख्नुहोस्।'); return $('slug').focus(); }
+  const bad = [...$('videos').querySelectorAll('.url')].find(i => i.value.trim() && !T.ytId(i.value)) || [...$('reels').querySelectorAll('.url')].find(i => i.value.trim() && !T.webUrl(i.value));
+  if (bad) { say('यो भिडियोको लिङ्क मिलेन। एपबाट Copy link गरेर फेरि हाल्नुहोस्।'); return bad.focus(); }
   busy = true; $('save').disabled = true; say('सेभ हुँदैछ...');
   try {
     const next = {photo:held.photo, logo:held.logo, files:[...held.files]};
@@ -159,6 +220,8 @@ $('form').addEventListener('submit', async e => {
       const up = async (b, label) => ({id:(await assets.upload(b)).id, label});
       if ($('photo').files[0]) next.photo = await up(await shrink($('photo').files[0], 1200, 'image/jpeg'), 'photo');
       if ($('logo').files[0]) next.logo = await up(await shrink($('logo').files[0], 500, 'image/png'), 'logo');
+      const rows = [...$('reels').children].filter(r => val(r,'url'));
+      for (const [i, r] of rows.entries()) { const f = r.querySelector('.cover').files[0]; if (f) o.reels[i].cover = (await assets.upload(await shrink(f, 1000, 'image/jpeg'))).id; }
       for (const f of $('pdfs').files) next.files.push(await up(f, f.name.replace(/\.pdf$/i,'')));
     }
     if (next.photo) o.photo = next.photo; if (next.logo) o.logo = next.logo; if (next.files.length) o.files = next.files;
@@ -196,7 +259,11 @@ function drawList() {
     row.append(info, bar); box.append(row);
   }
 }
-fill(null);
+// Keeps a half-filled form when the page is updated while open.
+const draft = () => ({ed:editing, o:{...read(), ...(held.photo && {photo:held.photo}), ...(held.logo && {logo:held.logo}), files:held.files}});
+const start = s => { const o = s?.o; fill(o && (o.name || o.slug || Object.keys(o).length > 2) ? o : null, s?.ed || null); };
+const hot = window.claude?.hot; hot?.snapshot?.(draft);
+if (hot?.ready) { fill(null); hot.ready(start); } else start(hot?.data);
 const off = t => { $('list').replaceChildren(el('p', t)); };
 const timer = setTimeout(() => { if (!orders) off('अर्डर लिस्ट खुलेन। पेज फेरि खोल्नुहोस्।'); }, 10000);
 (async () => {
@@ -206,7 +273,7 @@ const timer = setTimeout(() => { if (!orders) off('अर्डर लिस्�
   $('save').disabled = false;
   db.collection('orders').onSnapshot(s => { clearTimeout(timer); orders = s.docs.map(d => ({...d.data(), slug:d.id})).sort((a,b) => (b.createdAt||0)-(a.createdAt||0)); drawList(); },
     () => { clearTimeout(timer); if (!orders) off('अर्डर लिस्ट खुलेन। पेज फेरि खोल्नुहोस्।'); });
-  assets = await claude.use('assets'); $('uploads').hidden = !assets;
+  assets = await claude.use('assets'); $('uploads').hidden = !assets; for (const f of document.querySelectorAll('.file')) f.hidden = !assets;
   saver = await claude.use('downloads'); if (orders) drawList();
 })();
 }

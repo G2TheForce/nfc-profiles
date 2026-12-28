@@ -31,15 +31,17 @@ const ROOT = path.resolve(opt('--out') || path.join(__dirname, '..'));
   };
   const photo = o.photo && input(o.photo), logo = o.logo && input(o.logo), html = o.html && input(o.html);
   const files = (o.files || []).map(f => ({ label: f.label || path.basename(f.file), from: input(f.file), src: path.basename(f.file).toLowerCase().replace(/[^a-z0-9.]+/g, '-') }));
+  const covers = (o.reels || []).map(r => r.cover && input(r.cover));
   const taken = new Set(['index.html', 'contact.vcf', 'qr.png', 'qr.svg', 'photo.jpg', 'logo.png']);
-  for (const f of files) { if (taken.has(f.src)) fail('file name clashes: ' + f.src); taken.add(f.src); }
+  for (const f of files) { if (taken.has(f.src) || /^reel-\d+\.jpg$/.test(f.src)) fail('file name clashes: ' + f.src); taken.add(f.src); }
 
   const url = BASE + o.slug + '/';
   fs.mkdirSync(dir, { recursive: true });
-  const d = { ...o, qr: 'qr.png', photo: photo && 'photo.jpg', logo: logo && 'logo.png', files };
+  const d = { ...o, qr: 'qr.png', photo: photo && 'photo.jpg', logo: logo && 'logo.png', files, reels: (o.reels || []).map((r, i) => ({ ...r, cover: covers[i] && `reel-${i + 1}.jpg` })) };
   // Re-encoding also drops location and camera data from the photo.
   if (photo) await sharp(photo).rotate().resize(1000, 1200, { fit: 'inside', withoutEnlargement: true }).flatten({ background: '#fff' }).jpeg({ quality: 82 }).toFile(path.join(dir, 'photo.jpg'));
   if (logo) await sharp(logo).rotate().resize(400, 200, { fit: 'inside', withoutEnlargement: true }).png().toFile(path.join(dir, 'logo.png'));
+  for (const [i, c] of covers.entries()) if (c) await sharp(c).rotate().resize(540, 960, { fit: 'cover' }).jpeg({ quality: 80 }).toFile(path.join(dir, `reel-${i + 1}.jpg`));
   for (const f of files) fs.copyFileSync(f.from, path.join(dir, f.src));
   if (html) fs.copyFileSync(html, path.join(dir, 'index.html')); // client's own page, kept as it is
   else fs.writeFileSync(path.join(dir, 'index.html'), T.page(d, o.theme, url));
@@ -56,7 +58,7 @@ const ROOT = path.resolve(opt('--out') || path.join(__dirname, '..'));
   await QR.toFile(path.join(dir, 'qr.svg'), url, { ...q, type: 'svg' });
 
   fs.mkdirSync(path.dirname(record), { recursive: true });
-  const keep = ['slug', 'name', 'role', 'company', 'tagline', 'about', 'phone', 'whatsapp', 'viber', 'email', 'website', 'address', 'map', 'social', 'links', 'theme'];
+  const keep = ['slug', 'name', 'role', 'company', 'tagline', 'about', 'phone', 'whatsapp', 'viber', 'email', 'website', 'address', 'map', 'social', 'links', 'videos', 'reels', 'sections', 'theme'];
   fs.writeFileSync(record, JSON.stringify(Object.fromEntries(keep.filter(k => o[k]).map(k => [k, o[k]])), null, 2) + '\n');
   const all = fs.readdirSync(path.dirname(record)).filter(f => f.endsWith('.json')).sort().map(f => JSON.parse(fs.readFileSync(path.join(path.dirname(record), f), 'utf8')));
   const cell = s => String(s || '').replace(/[|\n]/g, ' ');
