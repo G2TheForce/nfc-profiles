@@ -1,0 +1,72 @@
+{
+  "theme": "neon",
+  "name": "Er.Abilash Shrestha",
+  "slug": "er-abilash-shrestha",
+  "role": "Founder & Owner",
+  "company": "Shrestha Constructions Pvt Ltd",
+  "phone": "9849669065",
+  "whatsapp": "9849669065",
+  "viber": "9849669065",
+  "website": "https://glittery-dango-1d6b12.netlify.app/",
+  "address": "kuleshor",
+  "badge": "Open For Contracts",
+  "phone2": "9849669065",
+  "messenger": "https://www.facebook.com/abilash.shrestha",
+  "booking": "https://glittery-dango-1d6b12.netlify.app/",
+  "bgtone": "strong",
+  "social": {
+    "facebook": "https://www.facebook.com/abilash.shrestha",
+    "instagram": "sdfsd",
+    "tiktok": "sdfsdf",
+    "youtube": "sdfsdf",
+    "linkedin": "sdfsdf",
+    "x": "sdfs"
+  },
+  "links": [
+    {
+      "label": "Shop",
+      "url": "https://glittery-dango-1d6b12.netlify.app/"
+    }
+  ],
+  "videos": [
+    {
+      "url": "https://www.facebook.com/photo.php?fbid=5444087245636901&set=pb.100001070394992.-2207520000&type=3",
+      "title": ""
+    }
+  ],
+  "reels": [
+    {
+      "url": "https://www.facebook.com/photo.php?fbid=5444087245636901&set=pb.100001070394992.-2207520000&type=3",
+      "title": "dfgfd",
+      "cover": "reel-my7i56d2-0.jpg"
+    }
+  ],
+  "sections": [
+    {
+      "id": "xmy7hzgh65",
+      "kind": "services",
+      "title": "Services",
+      "view": "list",
+      "items": [
+        {
+          "a": "Residential Building Construction",
+          "b": "estimate",
+          "photo": "item-my7i56d2-0.jpg"
+        }
+      ]
+    }
+  ],
+  "gallery": [
+    "gallery-my7i56d2-0.jpg",
+    "gallery-my7i56d2-1.jpg"
+  ],
+  "photo": "photo.jpg",
+  "logo": "logo.png",
+  "cover": "cover.jpg",
+  "files": [
+    {
+      "label": "PAAA",
+      "file": "paaa.pdf"
+    }
+  ]
+}
