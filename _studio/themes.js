@@ -60,7 +60,7 @@
       art: `<svg class="art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="hs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9785f"/><stop offset="1" stop-color="#fbd3a1"/></linearGradient></defs><path fill="url(#hs)" d="M0 0h400v300H0z"/><circle cx="292" cy="92" r="34" fill="#fff1d0"/><path fill="#d98d86" d="M0 205l58-46 40 26 62-78 48 58 36-32 60 62 44-34 52 40v99H0z"/><path fill="#fff4e6" d="M160 107l-31 39 17-6 12 9 13-10 20 7zM244 133l-21 19 13-2 9 7 10-6 9 2z"/><path fill="#8a5270" d="M0 238l70-50 66 48 70-62 72 60 56-38 66 46v58H0z"/><path fill="#3d2b4f" d="M0 268c60-34 110-18 170-6s130-34 230-8v46H0z"/></svg>`,
       css: `.np{background:#fff7ec;color:#33233f;--a:#3d2b4f;--on:#fff7ec;--line:#ecd6c2;--soft:#fbe6d0;font-family:Mukta,system-ui,sans-serif}
 .np h1{font-family:"Yeseva One",Georgia,serif;font-weight:400}.np .hero{padding-top:200px}.np .art{height:270px}
-.np .face{border:5px solid #fff7ec;border-radius:50%}.np .main{border-radius:99px}.np .row{border-bottom:1px solid var(--line)}.np .row i{background:var(--soft);border-radius:50%}`
+.np .face{border:5px solid #fff7ec;border-radius:50%}.np .main{border-radius:99px}`
     },
     neon: {
       name: 'Neon', bg: '#03110f', note: 'भविष्यको प्रविधि जस्तो, अँध्यारो', bar: '#03110f',
@@ -69,7 +69,7 @@
       css: `.np{background:#03110f;color:#e2fff8;--a:#2fe6c0;--on:#03110f;--line:#124239;--soft:#08241f;--f:#08241f;font-family:Mukta,system-ui,sans-serif}
 .np h1{font-family:Oxanium,system-ui,sans-serif;font-weight:700}.np .hero{padding-top:54px}.np .art{height:300px}
 .np .face{width:140px;height:140px;border-radius:50%;margin-bottom:56px}.np .main,.np .side{border-radius:0;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
-.np .rows{display:grid;gap:8px}.np .cover~.who{padding-top:22px}.np .foot{color:inherit;border-top:2px solid var(--a)}.np .row{background:var(--soft);border-left:3px solid var(--a);padding-inline:14px}.np .row i{color:var(--a)}`
+.np .cover~.who{padding-top:22px}.np .foot{color:inherit;border-top:2px solid var(--a)}.np .row{border-radius:0;border-left:3px solid var(--a)}.np .row i{border-radius:0;background:none;color:var(--a);width:28px;height:28px}`
     },
     executive: {
       name: 'Executive', bg: '#ffffff', note: 'ठूलो फोटो, सफा सेतो, अफिसका लागि', bar: '#ffffff',
@@ -78,7 +78,7 @@
       css: `.np{background:#fff;color:#14181c;--a:#7a1730;--on:#fff;--line:#dcdfe2;--soft:#f3f1f1;font-family:Mukta,system-ui,sans-serif}
 .np h1{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:44px}.np .hero{padding:0;text-align:left}
 .np .face{width:100%;height:auto;aspect-ratio:1/1.05;border-radius:0;margin:0;font-size:120px}.np .who{padding:24px 24px 0}
-.np .logo{left:24px;right:auto}.np .cover{position:static}.np .cover~.face{width:132px;height:150px;aspect-ratio:auto;margin:-75px 0 0 24px;font-size:46px;position:relative;border:4px solid #fff}.np .main{border-radius:4px}.np .side{border-radius:4px}.np .about{text-align:left}.np .row{border-top:1px solid var(--line)}.np .row i{color:var(--a)}`
+.np .logo{left:24px;right:auto}.np .cover{position:static}.np .cover~.face{width:132px;height:150px;aspect-ratio:auto;margin:-75px 0 0 24px;font-size:46px;position:relative;border:4px solid #fff}.np .main{border-radius:4px}.np .side{border-radius:4px}.np .about{text-align:left}.np .row{border-radius:6px}.np .row i{border-radius:6px}`
     },
     mandala: {
       name: 'Mandala', bg: '#fff3d6', note: 'सिन्दूर र सयपत्री, नेपाली परम्परा', bar: '#b3151f',
@@ -86,7 +86,7 @@
       art: `<svg class="art" viewBox="-200 -170 400 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="var(--a,#b3151f)" d="M-200-170h400v340h-400z"/><g fill="#000" fill-opacity=".2">${petals(16, 'M0-100C26-130 22-168 0-196C-22-168-26-130 0-100', 0)}</g><g fill="#f7a21b">${petals(20, 'M0-84C13-100 11-118 0-130C-11-118-13-100 0-84', 0)}</g><g fill="#ffd873">${petals(20, 'M0-80C6-88 6-96 0-104C-6-96-6-88 0-80', 0)}</g><circle r="80" fill="#fff3d6"/></svg>`,
       css: `.np{background:#fff3d6;color:#4a0d12;--a:#b3151f;--on:#fff3d6;--line:#efcf94;--soft:#ffe3a6;font-family:Mukta,system-ui,sans-serif}
 .np h1{font-family:"Yatra One",Mukta,serif;font-weight:400}.np .hero{padding-top:98px}.np .art{height:340px}
-.np .face{width:144px;height:144px;border-radius:50%;margin-bottom:116px}.np .main,.np .side{border-radius:14px}.np .row{border-bottom:2px dotted #e0ab4e}.np .row i{background:#f7a21b;border-radius:50% 50% 50% 0}`
+.np .face{width:144px;height:144px;border-radius:50%;margin-bottom:116px}.np .main,.np .side{border-radius:14px}.np .row i{background:#f7a21b;color:#4a0d12;border-radius:50% 50% 50% 0}`
     },
     bazaar: {
       name: 'Bazaar', bg: '#ffd21f', note: 'चम्किलो रङ, पसल र क्रिएटरका लागि', bar: '#ffd21f',
@@ -95,7 +95,7 @@
       css: `.np{background:#ffd21f;color:#141a33;--a:#1747d1;--on:#fff;--line:#141a33;--soft:#fff;font-family:Mukta,system-ui,sans-serif}
 .np h1{font-family:"Baloo 2",Mukta,sans-serif;font-weight:800}.np .hero{padding-top:60px}.np .art{height:250px}
 .np .face{width:190px;height:190px;border-radius:38px;border:6px solid #fff;transform:rotate(-3deg)}.np .main,.np .side{border-radius:18px}
-.np .rows{display:grid;grid-template-columns:1fr 1fr;gap:10px}.np .row{background:#fff;border-radius:20px;flex-direction:column;align-items:flex-start;gap:8px;padding:16px}.np .row:nth-child(4n+2){background:#ff9fbb}.np .row:nth-child(4n+3){background:#a9c4ff}.np .row i{width:auto;height:auto}.np .row:last-child:nth-child(odd){grid-column:1/-1}`
+.np .row{background:#fff;border-radius:20px}.np .row:nth-child(4n+2){background:#ff9fbb}.np .row:nth-child(4n+3){background:#a9c4ff}`
     }
   };
   // Button, icon and footer colours: [name, background, text]. The first is the theme's own.
@@ -119,8 +119,8 @@
 .np h1{font-size:38px;line-height:1.1;margin:0 0 6px;text-wrap:balance}.np p{margin:0}.np .role{font-weight:600}.np .tag{margin-top:10px}
 .np .acts{display:flex;gap:10px;padding:22px 20px 6px}.np .acts>*{flex:1;min-height:52px;display:grid;place-items:center;font:600 17px Mukta,system-ui,sans-serif;text-decoration:none;cursor:pointer;border:0;border-radius:99px}
 .np .main{background:var(--a);color:var(--on)}.np .side{background:var(--soft);color:inherit}
-.np .about{padding:14px 24px 4px;white-space:pre-line;text-align:center}.np .rows{padding:12px 20px}
-.np .row{display:flex;align-items:center;gap:14px;min-height:62px;padding-block:9px;color:inherit;text-decoration:none}.np .row i{flex:none;width:42px;height:42px;display:grid;place-items:center;font-style:normal}.np .row span{min-width:0}.np .row b,.np .row small{display:block;line-height:1.3}.np .row small{font-size:14px;opacity:.82}
+.np .about{padding:14px 24px 4px;white-space:pre-line;text-align:center}.np .rows{padding:14px 20px;display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:dense;gap:10px}
+.np .row{display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding:14px;background:var(--soft);border-radius:14px;color:inherit;text-decoration:none}.np .row.wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:12px}.np .row i{flex:none;width:38px;height:38px;border-radius:50%;background:var(--a);color:var(--on);display:grid;place-items:center;font-style:normal}.np .row span{min-width:0}.np .row b,.np .row small{display:block;line-height:1.3}.np .row small{font-size:14px;opacity:.82}
 .np .social{display:flex;gap:8px;overflow-x:auto;margin-inline:-20px;padding:3px 20px 10px}.np .social a{flex:0 0 72px;color:inherit;text-decoration:none;text-align:center;font-size:14px;font-weight:600}.np .social i{font-style:normal;font-weight:700;font-size:21px;width:54px;height:54px;margin:0 auto 5px;display:grid;place-items:center;border-radius:50%;background:var(--a);color:var(--on)}
 .np .bg{position:sticky;top:0;flex:none;height:var(--vh,100vh);margin-bottom:calc(-1*var(--vh,100vh));overflow:hidden}.np .bg img,.np .bg span{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.np .hero.plain{padding-top:64px}.np .plain .face{margin-bottom:16px}.np.hasbg .foot{background:color-mix(in srgb,var(--f,var(--a)) 90%,transparent)}
 .np .foot{background:var(--f,var(--a));color:var(--on);padding:26px 20px calc(18px + env(safe-area-inset-bottom,0px));font-size:15px;line-height:1.45}
@@ -181,7 +181,10 @@
       (d.address || webUrl(d.map)) && row(webUrl(d.map) || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(d.address), I.pin, 'Location', d.address || 'Open map'),
       ...(d.links || []).map(l => row(webUrl(l.url), I.link, l.label)),
       ...(d.files || []).map(f => f.src && `<a class="row" href="${esc(f.src)}" target="_blank" rel="noopener"><i>${icon(I.file)}</i><span><b>${esc(f.label)}</b><small>Open file</small></span></a>`)
-    ].filter(Boolean).join('');
+    ].filter(Boolean);
+    const wide = rows.map(r => ((r.match(/<small>(.*?)<\/small>/) || [])[1] || '').length > 18), narrow = rows.map((r, i) => i).filter(i => !wide[i]);
+    if (narrow.length % 2) wide[narrow[narrow.length - 1]] = true;
+    const contact = rows.map((r, i) => wide[i] ? r.replace('class="row"', 'class="row wide"') : r).join('');
     const social = Object.keys(SOCIAL).map(k => {
       const u = socialUrl(k, (d.social || {})[k]);
       return u ? `<a href="${esc(u)}" target="_blank" rel="noopener" ><i>${icon(SOCIAL[k][2])}</i>${SOCIAL[k][0]}</a>` : '';
@@ -217,7 +220,7 @@
     const parts = {
       about: d.about ? `<p class="about">${esc(d.about)}</p>` : '',
       social: social || others ? `<div class="social">${social}${others}</div>` : '',
-      contact: rows ? `<nav class="rows" aria-label="Contact">${rows}</nav>` : '',
+      contact: contact ? `<nav class="rows" aria-label="Contact">${contact}</nav>` : '',
       videos: grid((d.videos || []).map(video)),
       reels: reels ? `<div class="reels">${reels}</div>` : '',
       photos: photos(d.gallery)
