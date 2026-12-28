@@ -11,10 +11,33 @@
   "email": "hello@example.com",
   "website": "example.com",
   "address": "Lalitpur, Nepal",
+  "social": {
+    "facebook": "https://www.facebook.com/",
+    "instagram": "https://www.instagram.com/",
+    "tiktok": "https://www.tiktok.com/",
+    "youtube": "https://www.youtube.com/",
+    "linkedin": "https://www.linkedin.com/"
+  },
   "links": [
     {
       "label": "Book a visit",
       "url": "https://example.com"
+    }
+  ],
+  "sections": [
+    {
+      "kind": "services",
+      "title": "Services",
+      "items": [
+        {
+          "a": "Home interiors",
+          "b": "Design and build"
+        },
+        {
+          "a": "Cafe fit-out",
+          "b": ""
+        }
+      ]
     }
   ],
   "theme": "himal"

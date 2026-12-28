@@ -70,7 +70,7 @@
       css: `.np{background:#fff;color:#14181c;--a:#7a1730;--on:#fff;--line:#dcdfe2;--soft:#f3f1f1;font-family:Mukta,system-ui,sans-serif}
 .np h1{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:44px}.np .hero{padding:0;text-align:left}
 .np .face{width:100%;height:auto;aspect-ratio:1/1.05;border-radius:0;margin:0;font-size:120px}.np .who{padding:24px 24px 0}
-.np .logo{left:24px;right:auto}.np .main{border-radius:4px}.np .side{border-radius:4px}.np .about{text-align:left}.np .social{justify-content:flex-start}.np .row{border-top:1px solid var(--line)}.np .row i{color:var(--a)}`
+.np .logo{left:24px;right:auto}.np .main{border-radius:4px}.np .side{border-radius:4px}.np .about{text-align:left}.np .row{border-top:1px solid var(--line)}.np .row i{color:var(--a)}`
     },
     mandala: {
       name: 'Mandala', note: 'सिन्दूर र सयपत्री, नेपाली परम्परा', bar: '#b3151f',
@@ -90,8 +90,8 @@
 .np .rows{display:grid;grid-template-columns:1fr 1fr;gap:10px}.np .row{background:#fff;border-radius:20px;flex-direction:column;align-items:flex-start;gap:8px;padding:16px}.np .row:nth-child(4n+2){background:#ff9fbb}.np .row:nth-child(4n+3){background:#a9c4ff}.np .row i{width:auto;height:auto}.np .row:last-child:nth-child(odd){grid-column:1/-1}`
     }
   };
-  const BASE = `.np,.np *{box-sizing:border-box}.np{min-height:100%;font-size:17px;line-height:1.5;overflow-wrap:anywhere}
-.np .card{max-width:460px;margin:auto;position:relative;padding-bottom:40px}.np .hero{position:relative;text-align:center;padding-inline:20px;isolation:isolate}
+  const BASE = `.np,.np *{box-sizing:border-box}.np{min-height:100%;display:flex;flex-direction:column;font-size:17px;line-height:1.5;overflow-wrap:anywhere}
+.np .card{width:100%;max-width:460px;margin:0 auto;position:relative;flex:1;display:flex;flex-direction:column}.np .hero{position:relative;text-align:center;padding-inline:20px;isolation:isolate}
 .np .art{position:absolute;inset:0 0 auto;width:100%;z-index:-1;display:block}
 .np .face{width:132px;height:132px;object-fit:cover;display:grid;place-items:center;margin:0 auto 16px;background:var(--soft);color:var(--a);font-size:46px;font-weight:700}
 .np .logo{position:absolute;top:18px;right:18px;height:48px;max-width:120px;object-fit:contain;background:#fff;border-radius:10px;padding:6px}
@@ -100,14 +100,16 @@
 .np .main{background:var(--a);color:var(--on)}.np .side{background:var(--soft);color:inherit}
 .np .about{padding:14px 24px 4px;white-space:pre-line;text-align:center}.np .rows{padding:12px 20px}
 .np .row{display:flex;align-items:center;gap:14px;min-height:62px;padding-block:9px;color:inherit;text-decoration:none}.np .row i{flex:none;width:42px;height:42px;display:grid;place-items:center;font-style:normal}.np .row span{min-width:0}.np .row b,.np .row small{display:block;line-height:1.3}.np .row small{font-size:14px;opacity:.82}
-.np .social{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:14px 20px}.np .social a{width:50px;height:50px;display:grid;place-items:center;border-radius:50%;background:var(--a);color:var(--on)}
-.np .qr{margin:14px 20px 0;text-align:center}.np .qr summary{cursor:pointer;min-height:44px;display:grid;place-items:center;font-weight:600;list-style:none;text-decoration:underline;text-underline-offset:4px}.np .qr img{width:210px;border-radius:12px;background:#fff}
+.np .social{display:flex;gap:8px;overflow-x:auto;margin-inline:-20px;padding:3px 20px 10px}.np .social a{flex:0 0 72px;color:inherit;text-decoration:none;text-align:center;font-size:14px;font-weight:600}.np .social i{width:54px;height:54px;margin:0 auto 5px;display:grid;place-items:center;border-radius:50%;background:var(--a);color:var(--on)}
+.np .foot{margin-top:auto;background:var(--a);color:var(--on);padding:30px 20px calc(30px + env(safe-area-inset-bottom,0px))}.np .fname{display:block;font-size:25px;line-height:1.2}.np .foot dl{margin:16px 0 0}.np .foot dl div{display:flex;gap:12px;padding:5px 0}.np .foot dt{flex:0 0 96px;font-weight:600}.np .foot dd{margin:0;min-width:0}.np .foot a{color:inherit;text-underline-offset:3px}
+.np .qr{margin-top:24px;text-align:center}.np .qr img{display:block;margin:0 auto 8px;width:190px;height:190px;border-radius:12px;background:#fff}
+.np .gap{flex:1 0 34px}
 .np .sec{padding:26px 20px 0}.np h2{font-size:25px;line-height:1.2;margin:0 0 12px;font-weight:700}
 .np .shot{display:grid;place-items:center;position:relative;overflow:hidden;background:var(--a);border-radius:12px}.np .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.np .play{position:relative}
 .np .vid,.np .reel{display:block;color:inherit;text-decoration:none}.np .vid+.vid{margin-top:16px}.np .vid .shot{aspect-ratio:16/9}.np .vid b,.np .reel b{display:block;margin-top:6px;line-height:1.3}.np .vid iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px}
 .np .reels{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding-inline:20px;scroll-padding-inline:20px}.np .reel{flex:0 0 150px;scroll-snap-align:start}.np .reel .shot{aspect-ratio:9/16}
 .np ul{list-style:none;margin:0;padding:0}.np .items li{padding:11px 0;border-top:1px solid var(--line)}.np .items b,.np .items span{display:block}.np .chips{display:flex;flex-wrap:wrap;gap:8px}.np .chips li{background:var(--soft);border-radius:99px;padding:6px 16px;font-weight:600}
-.np a:focus-visible,.np button:focus-visible,.np summary:focus-visible{outline:3px solid currentColor;outline-offset:3px}`;
+.np a:focus-visible,.np button:focus-visible{outline:3px solid currentColor;outline-offset:3px}`;
 
   // Nothing is compulsory. Without a name, the best other detail becomes the heading.
   function named(d) {
@@ -135,7 +137,7 @@
     ].filter(Boolean).join('');
     const social = Object.keys(SOCIAL).map(k => {
       const u = socialUrl(k, (d.social || {})[k]);
-      return u ? `<a href="${esc(u)}" target="_blank" rel="noopener" aria-label="${SOCIAL[k][0]}">${icon(SOCIAL[k][2])}</a>` : '';
+      return u ? `<a href="${esc(u)}" target="_blank" rel="noopener" ><i>${icon(SOCIAL[k][2])}</i>${SOCIAL[k][0]}</a>` : '';
     }).join('');
     const videos = (d.videos || []).filter(v => webUrl(v.url)).map(v => {
       const id = ytId(v.url);
@@ -147,9 +149,20 @@
       if (!items.length) return '';
       return `<section class="sec"><h2>${esc(s.title)}</h2>${s.kind === 'skills' ? `<ul class="chips">${items.map(i => `<li>${esc(i.a)}</li>`).join('')}</ul>` : `<ul class="items">${items.map(i => `<li><b>${esc(i.a)}</b>${i.b ? `<span>${esc(i.b)}</span>` : ''}</li>`).join('')}</ul>`}</section>`;
     }).join('');
+    // Footer: every contact detail as text; one line when the same number is used for several apps.
+    const lines = [], same = {};
+    for (const [label, v, href] of [['Phone', d.phone, 'tel:+' + tel], ['WhatsApp', d.whatsapp, 'https://wa.me/' + wa], ['Viber', d.viber, 'viber://chat?number=%2B' + vb]]) {
+      const n = phoneDigits(v); if (!n) continue;
+      if (same[n]) same[n].label += ', ' + label; else lines.push(same[n] = { label, v, href });
+    }
+    if (d.email) lines.push({ label: 'Email', v: d.email, href: 'mailto:' + d.email });
+    if (webUrl(d.website)) lines.push({ label: 'Website', v: String(d.website).replace(/^https?:\/\//, '').replace(/\/$/, ''), href: webUrl(d.website) });
+    if (d.address) lines.push({ label: 'Address', v: d.address, href: webUrl(d.map) || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(d.address) });
+    const sub = [d.role, d.company].filter(Boolean).join(', ');
+    const footer = `<footer class="foot"><b class="fname">${esc(d.name)}</b>${sub ? `<p>${esc(sub)}</p>` : ''}${lines.length ? `<dl>${lines.map(l => `<div><dt>${l.label}</dt><dd><a href="${esc(l.href)}"${/^https?:/.test(l.href) ? ' target="_blank" rel="noopener"' : ''}>${esc(l.v)}</a></dd></div>`).join('')}</dl>` : ''}${d.qr ? `<div class="qr"><img src="${esc(d.qr)}" alt="QR code for this profile" width="190" height="190"><p>Scan to open this profile</p></div>` : ''}</footer>`;
     return `<div class="np"><main class="card"><header class="hero">${t.art}${d.logo ? `<img class="logo" src="${esc(d.logo)}" alt="${esc(d.company || 'Logo')}">` : ''}${d.photo ? `<img class="face" src="${esc(d.photo)}" alt="${esc(d.name)}">` : `<div class="face" aria-hidden="true">${esc(initials)}</div>`}<div class="who"><h1>${esc(d.name)}</h1>${d.role || d.company ? `<p class="role">${esc([d.role, d.company].filter(Boolean).join(', '))}</p>` : ''}${d.tagline ? `<p class="tag">${esc(d.tagline)}</p>` : ''}</div></header>
 <div class="acts"><a class="main" href="contact.vcf">Save contact</a><button class="side" type="button" data-share>Share</button></div>
-${d.about ? `<p class="about">${esc(d.about)}</p>` : ''}<nav class="rows" aria-label="Contact">${rows}</nav>${social ? `<div class="social">${social}</div>` : ''}${videos ? `<section class="sec"><h2>Videos</h2>${videos}</section>` : ''}${reels ? `<section class="sec"><h2>Reels</h2><div class="reels" tabindex="0" aria-label="Reels">${reels}</div></section>` : ''}${sections}${d.qr ? `<details class="qr"><summary>Show QR code</summary><img src="${esc(d.qr)}" alt="QR code for this page" loading="lazy"></details>` : ''}</main></div>`;
+${d.about ? `<p class="about">${esc(d.about)}</p>` : ''}${social ? `<section class="sec"><h2>Social media</h2><div class="social">${social}</div></section>` : ''}<nav class="rows" aria-label="Contact">${rows}</nav>${videos ? `<section class="sec"><h2>Videos</h2>${videos}</section>` : ''}${reels ? `<section class="sec"><h2>Reels</h2><div class="reels" tabindex="0" aria-label="Reels">${reels}</div></section>` : ''}${sections}<div class="gap"></div>${footer}</main></div>`;
   }
 
   const css = theme => BASE + (THEMES[theme] || THEMES.himal).css;

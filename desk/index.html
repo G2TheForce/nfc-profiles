@@ -191,6 +191,7 @@ function preview() {
   d.files = [...held.files.map(f => ({label:f.label, src:'#'})), ...[...$('pdfs').files].map(f => ({label:f.name.replace(/\.pdf$/i,''), src:'#'}))];
   const shown = [...$('reels').children].filter(r => val(r,'url'));
   if (d.reels) d.reels = d.reels.map((r, i) => ({...r, cover:shown[i].url || (r.cover ? fileUrl(r.cover) : '')}));
+  try { d.qr = qrCanvas(BASE + (editing || slugify($('slug').value) || 'preview') + '/', 400).toDataURL(); } catch {}
   shadow.innerHTML = `<style>${T.css(theme)}</style>` + T.body(d, theme);
   $('note').textContent = T.THEMES[theme].note + (empty ? '। तलको डिटेल नमुना मात्र हो।' : '');
 }
