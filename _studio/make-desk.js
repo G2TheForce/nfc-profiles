@@ -22,3 +22,5 @@ ${html.slice(0, cut)}
 `);
 for (const f of ['themes.js', 'gh.js']) fs.copyFileSync(at(f), path.join(out, f));
 fs.copyFileSync(require.resolve('qrcode-generator'), path.join(out, 'qrcode.js'));
+// HEIC decoder (libheif, LGPL-3.0). The page loads it only when a HEIC photo is picked.
+fs.copyFileSync(path.join(path.dirname(require.resolve('libheif-js/package.json')), 'libheif-wasm', 'libheif-bundle.js'), path.join(out, 'heif.js'));

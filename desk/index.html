@@ -131,7 +131,7 @@ function addReel(v = {}) {
   const r = document.createElement('div'); r.className = 'item'; r.cover = v.cover || null;
   r.append(field('Reel लिङ्क','url',v.url), field('शीर्षक','title',v.title,120), small('×','हटाउनुहोस्', () => { r.remove(); preview(); }));
   const f = field(r.cover ? 'कभर फोटो (राखिएको छ)' : 'कभर फोटो','cover'); f.className = 'file'; const i = f.querySelector('input'); i.type = 'file'; i.accept = 'image/*';
-  i.onchange = () => { if (r.url) URL.revokeObjectURL(r.url); r.url = i.files[0] ? URL.createObjectURL(i.files[0]) : ''; };
+  i.onchange = () => picked(i, SIZE.cover, u => { if (r.url) URL.revokeObjectURL(r.url); r.url = u; });
   f.hidden = !assets; r.append(f); $('reels').append(r); return r;
 }
 const KINDS = {services:['Services','सेवा','विवरण वा मूल्य'], experience:['Experience','पद र कम्पनी','साल वा विवरण'], education:['Education','पढाइ','कलेज र साल'], skills:['Skills','सीप',''], awards:['Awards','अवार्ड वा सर्टिफिकेट','कसले, कहिले'], hours:['Opening hours','दिन','समय'], other:['More','शीर्षक','विवरण']};
@@ -190,9 +190,9 @@ $('form').addEventListener('input', e => {
   if (e.target.id === 'slug') slugTouched = true;
   if (e.target.id === 'name' && !slugTouched) $('slug').value = slugify($('name').value);
   if (e.target.id === 'photo' || e.target.id === 'logo') {
-    const k = e.target.id; if (local[k]) URL.revokeObjectURL(local[k]);
-    local[k] = e.target.files[0] ? URL.createObjectURL(e.target.files[0]) : '';
+    const k = e.target.id; picked(e.target, SIZE[k], u => { if (local[k]) URL.revokeObjectURL(local[k]); local[k] = u; });
   }
+  if (e.target.id === 'pdfs') for (const f of e.target.files) raw(f).catch(x => say(x.message));
   preview();
 });
 $('themes').addEventListener('change', e => { theme = e.target.value; preview(); });
@@ -219,12 +219,44 @@ function showHeld() {
 }
 $('clear').onclick = () => { fill(null); say(''); };
 
+// Files are read when picked: on Android the link to a picked file can stop working later.
+const bytes = new WeakMap(), ready = new WeakMap();
+const raw = f => { if (!bytes.has(f)) { const p = f.arrayBuffer(); p.catch(() => {}); bytes.set(f, p); } return bytes.get(f).catch(() => { throw {message:'"' + f.name + '" फाइल फोनबाट पढ्न सकिएन। पेज Chrome मा खोलेर फेरि छान्नुहोस्।'}; }); };
+const viaImg = b => new Promise((ok, no) => { const i = new Image(), u = URL.createObjectURL(b); i.onload = () => { ok(i); setTimeout(() => URL.revokeObjectURL(u), 1e4); }; i.onerror = () => { URL.revokeObjectURL(u); no(new Error('decode')); }; i.src = u; });
+// Phones often save HEIC photos, sometimes under a .jpg name. Browsers can't open those, so a decoder is loaded when needed.
+const isHeic = buf => { const s = String.fromCharCode(...new Uint8Array(buf, 0, Math.min(32, buf.byteLength))); return s.slice(4, 8) === 'ftyp' && /hei[cxms]|hev[cxms]|mif1|msf1/.test(s.slice(8)); };
+let heifLib;
+async function viaHeif(buf) {
+  if (!GH) throw new Error('heic');
+  heifLib ||= new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'heif.js'; s.onload = () => ok(window.libheif()); s.onerror = () => { heifLib = null; no(new Error('load')); }; document.head.append(s); });
+  const lib = await heifLib, img = new lib.HeifDecoder().decode(new Uint8Array(buf))[0], w = img.get_width(), ht = img.get_height();
+  const c = document.createElement('canvas'); c.width = w; c.height = ht; const g = c.getContext('2d'), d = g.createImageData(w, ht);
+  await new Promise((ok, no) => img.display(d, x => x ? ok() : no(new Error('heic')))); g.putImageData(d, 0, 0); return c;
+}
+async function open(file) {
+  const buf = await raw(file); if (!buf.byteLength) throw {message:'"' + file.name + '" फाइल खाली आयो। पेज Chrome मा खोलेर फेरि छान्नुहोस्।'};
+  const b = new Blob([buf], {type:file.type});
+  for (const go of [() => createImageBitmap(b), () => viaImg(b), () => { if (isHeic(buf)) return viaHeif(buf); throw new Error('format'); }]) { try { return await go(); } catch {} }
+  throw {message:'"' + file.name + '" फोटो खुलेन' + (isHeic(buf) ? ' (HEIC फोटो)' : '') + '। त्यसको स्क्रिनसट वा अर्को JPG/PNG फोटो हाल्नुहोस्।'};
+}
 // Shrinks the image, which also removes location data stored in phone photos.
-async function shrink(file, max, type) {
-  const img = await createImageBitmap(file), r = Math.min(1, max / Math.max(img.width, img.height));
-  const c = document.createElement('canvas'); c.width = Math.round(img.width*r); c.height = Math.round(img.height*r);
-  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-  return new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no(new Error('image')), type, .88));
+function shrink(file, max, type) {
+  if (!ready.has(file)) { const p = make(file, max, type); p.catch(() => {}); ready.set(file, p); }
+  return ready.get(file);
+}
+async function make(file, max, type) {
+  const img = await open(file), w = img.naturalWidth || img.width, ht = img.naturalHeight || img.height, r = Math.min(1, max / Math.max(w, ht));
+  const c = document.createElement('canvas'); c.width = Math.round(w*r); c.height = Math.round(ht*r);
+  const g = c.getContext('2d'); if (type === 'image/jpeg') { g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); }
+  g.drawImage(img, 0, 0, c.width, c.height); img.close?.();
+  return new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no({message:'"' + file.name + '" फोटो तयार भएन।'}), type, .88));
+}
+const SIZE = {photo:[1200,'image/jpeg'], logo:[500,'image/png'], cover:[1000,'image/jpeg']};
+// Opens a picked picture at once, so a bad file is reported right away and by name.
+async function picked(input, size, done) {
+  const f = input.files[0]; done(''); if (!f) return;
+  try { const b = await shrink(f, ...size); if (input.files[0] === f) { done(URL.createObjectURL(b)); say(''); preview(); } }
+  catch (e) { if (input.files[0] === f) { input.value = ''; say(e.message); preview(); } }
 }
 // GitHub version: builds every file here and commits them together.
 const png = c => new Promise(ok => c.toBlob(ok, 'image/png'));
@@ -238,16 +270,16 @@ async function deploy(o) {
   const slug = o.slug, isNew = !editing, url = BASE + slug + '/', out = {}, put = (n, c) => { out[slug + '/' + n] = c; };
   try {
     if (held.photo) o.photo = held.photo.id; if (held.logo) o.logo = held.logo.id;
-    if ($('photo').files[0]) put(o.photo = 'photo.jpg', await shrink($('photo').files[0], 1200, 'image/jpeg'));
-    if ($('logo').files[0]) put(o.logo = 'logo.png', await shrink($('logo').files[0], 400, 'image/png'));
+    if ($('photo').files[0]) put(o.photo = 'photo.jpg', await shrink($('photo').files[0], ...SIZE.photo));
+    if ($('logo').files[0]) put(o.logo = 'logo.png', await shrink($('logo').files[0], ...SIZE.logo));
     const rows = [...$('reels').children].filter(r => val(r,'url')), stamp = Date.now().toString(36);
-    for (const [i, r] of rows.entries()) { const f = r.querySelector('.cover').files[0]; if (f) put(o.reels[i].cover = `reel-${stamp}-${i}.jpg`, await shrink(f, 1000, 'image/jpeg')); }
+    for (const [i, r] of rows.entries()) { const f = r.querySelector('.cover').files[0]; if (f) put(o.reels[i].cover = `reel-${stamp}-${i}.jpg`, await shrink(f, ...SIZE.cover)); }
     const files = held.files.map(f => ({label:f.label, file:f.id}));
     for (const f of $('pdfs').files) {
       if (f.size > 20e6) throw {message:f.name + ' २० MB भन्दा ठूलो छ।'};
       const stem = slugify(f.name.replace(/\.pdf$/i,'')) || 'file'; let name = stem + '.pdf', n = 2;
       while (files.some(x => x.file === name)) name = stem + '-' + n++ + '.pdf';
-      files.push({label:f.name.replace(/\.pdf$/i,''), file:name}); put(name, f);
+      files.push({label:f.name.replace(/\.pdf$/i,''), file:name}); put(name, new Blob([await raw(f)]));
     }
     if (files.length) o.files = files;
     const html = T.page({...o, qr:'qr.png', files:files.map(f => ({label:f.label, src:f.file}))}, o.theme, url);
@@ -292,10 +324,10 @@ $('form').addEventListener('submit', async e => {
     const next = {photo:held.photo, logo:held.logo, files:[...held.files]};
     if (assets) {
       const up = async (b, label) => ({id:(await assets.upload(b)).id, label});
-      if ($('photo').files[0]) next.photo = await up(await shrink($('photo').files[0], 1200, 'image/jpeg'), 'photo');
-      if ($('logo').files[0]) next.logo = await up(await shrink($('logo').files[0], 500, 'image/png'), 'logo');
+      if ($('photo').files[0]) next.photo = await up(await shrink($('photo').files[0], ...SIZE.photo), 'photo');
+      if ($('logo').files[0]) next.logo = await up(await shrink($('logo').files[0], ...SIZE.logo), 'logo');
       const rows = [...$('reels').children].filter(r => val(r,'url'));
-      for (const [i, r] of rows.entries()) { const f = r.querySelector('.cover').files[0]; if (f) o.reels[i].cover = (await assets.upload(await shrink(f, 1000, 'image/jpeg'))).id; }
+      for (const [i, r] of rows.entries()) { const f = r.querySelector('.cover').files[0]; if (f) o.reels[i].cover = (await assets.upload(await shrink(f, ...SIZE.cover))).id; }
       for (const f of $('pdfs').files) next.files.push(await up(f, f.name.replace(/\.pdf$/i,'')));
     }
     if (next.photo) o.photo = next.photo; if (next.logo) o.logo = next.logo; if (next.files.length) o.files = next.files;
