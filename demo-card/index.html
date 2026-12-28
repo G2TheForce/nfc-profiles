@@ -37,7 +37,7 @@ html,body{margin:0;height:100%}
 .np .photos{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.np .photos img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
 .np .sec{padding:16px 16px 0}.np h2{font-size:18px;line-height:1.25;margin:0 0 8px;font-weight:700}
 .np .shot{display:grid;place-items:center;position:relative;overflow:hidden;background:var(--a);border-radius:10px}.np .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.np .play{position:relative}
-.np .vid,.np .reel{display:block;color:inherit;text-decoration:none}.np .vid .shot{aspect-ratio:16/9}.np .vid b,.np .reel b{display:block;margin-top:4px;font-size:13px;line-height:1.3}.np .vids{display:grid;grid-template-columns:1fr 1fr;gap:9px 7px}.np .vid.on{grid-column:1/-1}.np .shot .play{width:28px;height:28px}.np .vid iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px}
+.np .vid,.np .reel{display:block;color:inherit;text-decoration:none}.np .vid .shot{aspect-ratio:16/9}.np .vid b,.np .reel b{display:block;margin-top:4px;font-size:13px;line-height:1.3}.np .vids{display:grid;grid-template-columns:1fr 1fr;gap:9px 7px}.np .shot .play{width:28px;height:28px}
 .np .reels{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 7px}.np .reel .shot{aspect-ratio:4/5}
 .np ul{list-style:none;margin:0;padding:0}.np .items li{padding:7px 0;border-top:1px solid var(--line)}.np .items b,.np .items span{display:block}.np .items a{color:inherit;text-underline-offset:3px}.np .cards{display:grid;grid-template-columns:1fr 1fr;gap:8px}.np article{display:flex;flex-direction:column;background:var(--soft);border-radius:12px;overflow:hidden;font-size:13px;line-height:1.35}.np .pic{display:block;aspect-ratio:4/3;color:inherit;text-decoration:none}.np .pic img,.np .nopic{display:grid;place-items:center;width:100%;height:100%;object-fit:cover}.np .nopic{background:var(--a);color:var(--on);font-size:32px;font-weight:700}
 .np .info{flex:1;display:flex;flex-direction:column;gap:1px;padding:8px 10px 9px}.np .nm{color:inherit;font-size:14px;font-weight:700;line-height:1.3;text-decoration:none}.np .pr{font-weight:600}.np .info p{white-space:pre-line;opacity:.86}.np .info>:nth-last-child(2):not(:only-child){margin-bottom:6px}.np .buy{margin-top:auto;min-height:36px;display:grid;place-items:center;background:var(--a);color:var(--on);border-radius:9px;font-weight:600;font-size:14px;text-decoration:none}
@@ -61,16 +61,6 @@ document.querySelector('[data-share]').onclick = async e => {
     b.textContent = 'Link copied';
   } catch (err) {}
 };
-document.querySelectorAll('[data-yt]').forEach(a => a.onclick = e => {
-  if (e.ctrlKey || e.metaKey || a.querySelector('iframe')) return;
-  e.preventDefault();
-  a.classList.add('on');
-  const f = document.createElement('iframe');
-  f.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.yt + '?autoplay=1&playsinline=1';
-  f.title = a.textContent.trim(); f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
-  f.referrerPolicy = 'strict-origin-when-cross-origin';
-  a.querySelector('.shot').replaceWith(f);
-});
 </script>
 </body>
 </html>
