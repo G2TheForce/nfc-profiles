@@ -38,7 +38,35 @@
           "b": ""
         }
       ]
+    },
+    {
+      "kind": "languages",
+      "title": "Languages",
+      "items": [
+        {
+          "a": "Nepali"
+        },
+        {
+          "a": "English"
+        },
+        {
+          "a": "Hindi"
+        }
+      ]
+    },
+    {
+      "kind": "hours",
+      "title": "Opening hours",
+      "items": [
+        {
+          "a": "Sunday to Friday",
+          "b": "10 am to 5 pm"
+        }
+      ]
     }
   ],
-  "theme": "himal"
+  "theme": "himal",
+  "badge": "Open for bookings",
+  "phone2": "01-5550100",
+  "booking": "https://example.com"
 }

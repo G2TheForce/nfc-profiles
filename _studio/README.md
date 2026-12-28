@@ -9,8 +9,8 @@ Turns an order (customer details, files, theme) into a profile page, contact fil
 
 ## Deploy an order from the claude.ai desk
 
-1. Read `orders/<slug>` from the order desk database. Download its `photo`, `logo` and `files` by asset id into a folder outside this repo.
-2. Write `order.json` in that folder: the same fields, with `photo` and `logo` as file names and `files` as `[{"label", "file"}]`. Each `reels[].cover` is an asset id in the database and a file name in `order.json`.
+1. Read `orders/<slug>` from the order desk database. Download its `photo`, `logo`, `cover`, `gallery` and `files` by asset id into a folder outside this repo.
+2. Write `order.json` in that folder: the same fields, with `photo`, `logo` and `cover` as file names, `gallery` as a list of file names, and `files` as `[{"label", "file"}]`. Each `reels[].cover` is an asset id in the database and a file name in `order.json`.
 3. `npm install`, then `node build.js <folder>/order.json`. Add `--replace` to rebuild a profile made earlier.
 4. Check the page, then commit `<slug>/` and `_orders/` and push to `main`.
 5. When the live URL answers, set the order's `status` to `"live"` and `live` to `true`. The desk then shows its link and QR.

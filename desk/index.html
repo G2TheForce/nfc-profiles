@@ -34,11 +34,13 @@ button.go{background:var(--red);color:var(--onred)}button:disabled{opacity:.5;cu
 .themes label{font-size:14px;text-align:center;cursor:pointer}.themes input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
 .themes i{display:block;height:46px;border-radius:6px;overflow:hidden;border:3px solid transparent;background:#fff}.themes i svg{width:100%;height:100%;display:block}
 .themes :checked+i{border-color:var(--red)}.themes :focus-visible+i{outline:3px solid var(--ink)}
+.colors{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px}.colors label{display:flex;align-items:center;gap:7px;min-height:44px;cursor:pointer;font-size:15px}.colors input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}.colors i{width:28px;height:28px;border-radius:50%;border:2px solid var(--bg)}.colors :checked+i{outline:3px solid var(--red)}.colors :focus-visible+i{outline:3px solid var(--ink)}
+#have button{min-height:44px;font-size:15px}
 #screen{height:600px;overflow:auto;border-radius:24px;border:8px solid #0c0e11;background:#fff;margin-top:12px;contain:paint}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .icons{display:flex;gap:8px;overflow-x:auto;padding:3px}.icons button{flex:none;width:50px;height:50px;padding:0;display:grid;place-items:center;border-radius:50%}.icons button.on{background:var(--ink);color:var(--bg)}.icons [aria-expanded=true]{outline:3px solid var(--red)}
 .group{margin:0 0 26px}.group h2{font-size:20px;margin-bottom:8px}
-.item{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:8px 10px;align-items:end;margin-bottom:12px}.item.one{grid-template-columns:minmax(0,1fr) auto}.item .file{grid-column:1/3}
+.item{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:8px 10px;align-items:end;margin-bottom:12px}.item.one{grid-template-columns:minmax(0,1fr) auto}.item .file,.item .file2{grid-column:1/3}
 .block{background:var(--panel);border-radius:10px;padding:14px;margin-bottom:12px}.block>.bar{margin-bottom:12px;align-items:end;flex-wrap:nowrap}.block>.bar label{flex:1}.block button{background:var(--bg)}
 button.x{padding:0;width:46px;font-size:22px}
 #connect{margin-top:18px;max-width:1180px}#tokenrow{background:var(--panel);border-radius:10px;padding:16px;max-width:620px}#tokenrow a{color:inherit}#tokenrow button{margin-top:10px}#ghmsg{font-weight:600;margin:8px 0 0}#ghmsg:empty{display:none}
@@ -47,7 +49,7 @@ button.x{padding:0;width:46px;font-size:22px}
 .order canvas{width:120px;height:120px;background:#fff;border-radius:6px}.order .wait{width:120px;height:120px;border:2px dashed var(--line);border-radius:6px;display:grid;place-items:center;text-align:center;font-size:14px;color:var(--mute)}
 .order b{font-size:20px}.order p{margin:0;overflow-wrap:anywhere}.order a{color:var(--red)}
 @media(max-width:860px){.desk{grid-template-columns:minmax(0,1fr)}.view{position:static}}
-@media(max-width:560px){.item{grid-template-columns:minmax(0,1fr) auto}.item label{grid-column:1}.item .file{grid-column:1}.item .x{grid-column:2;grid-row:1}fieldset{grid-template-columns:minmax(0,1fr)}.order{grid-template-columns:120px minmax(0,1fr)}.order .bar{grid-column:1/-1}}
+@media(max-width:560px){.item{grid-template-columns:minmax(0,1fr) auto}.item label{grid-column:1}.item .file,.item .file2{grid-column:1}.item .x{grid-column:2;grid-row:1}fieldset{grid-template-columns:minmax(0,1fr)}.order{grid-template-columns:120px minmax(0,1fr)}.order .bar{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -68,35 +70,44 @@ button.x{padding:0;width:46px;font-size:22px}
 <label>Page link<input id="slug" maxlength="60" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Made for you if left empty"></label>
 <label>Role<input id="role" maxlength="80"></label>
 <label>Company<input id="company" maxlength="80"></label>
+<label>Department<input id="dept" maxlength="80"></label>
+<label>Qualification<input id="cred" maxlength="40" placeholder="MBA, CA, RN"></label>
+<label class="wide">Status badge<input id="badge" maxlength="50" placeholder="Open for bookings"></label>
 <label class="wide">One-line introduction<input id="tagline" maxlength="140"></label>
 <label class="wide">About<textarea id="about" maxlength="800"></textarea></label>
 </fieldset>
 <fieldset><legend>Contact</legend>
 <label>Phone<input id="phone" type="tel" maxlength="24"></label>
+<label>Office phone<input id="phone2" type="tel" maxlength="24"></label>
 <label>WhatsApp<input id="whatsapp" type="tel" maxlength="24"></label>
 <label>Viber<input id="viber" type="tel" maxlength="24"></label>
+<label>Telegram<input id="telegram" maxlength="120" autocapitalize="none" placeholder="Username or link"></label>
+<label>Messenger<input id="messenger" maxlength="120" autocapitalize="none" placeholder="Page username or link"></label>
 <label>Email<input id="email" type="email" maxlength="120"></label>
+<label>Second email<input id="email2" type="email" maxlength="120"></label>
 <label>Website<input id="website" maxlength="300" autocapitalize="none"></label>
+<label>Booking link<input id="booking" maxlength="300" autocapitalize="none"></label>
 <label>Address<input id="address" maxlength="140"></label>
+<label>Google Maps link<input id="map" maxlength="500" autocapitalize="none"></label>
 </fieldset>
 <div class="group" id="social"><h2>Social media</h2><div class="icons" id="icons"></div><p class="hint" id="socialhint">आइकन थिचेर लिङ्क वा username हाल्नुहोस्।</p></div>
-<div class="group"><h2>YouTube videos</h2><div id="videos"></div><button type="button" id="addvideo">Add video</button></div>
-<div class="group"><h2>Reels (Facebook, Instagram, TikTok)</h2><div id="reels"></div><button type="button" id="addreel">Add reel</button></div>
+<div class="group"><h2>Videos (YouTube, Facebook, Vimeo)</h2><div id="videos"></div><button type="button" id="addvideo">Add video</button></div>
+<div class="group"><h2>Reels (Facebook, Instagram, TikTok, YouTube Shorts)</h2><div id="reels"></div><button type="button" id="addreel">Add reel</button></div>
 <div class="group"><h2>Professional sections</h2><div id="sections"></div><p class="hint" style="margin-bottom:8px">थप्न चाहेको section छान्नुहोस्:</p><div class="bar" id="kinds"></div></div>
-<fieldset><legend>More links</legend>
-<label class="wide">One per line: name | link<textarea id="links" maxlength="2000" placeholder="Book a visit | example.com/book"></textarea></label>
-</fieldset>
+<div class="group"><h2>More links</h2><div id="links"></div><div class="bar" id="linkkinds"></div></div>
 <fieldset id="uploads"><legend>Files</legend>
 <label>Photo<input id="photo" type="file" accept="image/*"></label>
 <label>Logo<input id="logo" type="file" accept="image/*"></label>
+<label>Cover photo<input id="cover" type="file" accept="image/*"></label>
+<label>Gallery photos<input id="gallery" type="file" accept="image/*" multiple></label>
 <label class="wide">PDF (menu, portfolio, brochure)<input id="pdfs" type="file" accept="application/pdf" multiple></label>
-<p class="hint wide" id="have"></p>
+<div class="bar wide" id="have"></div>
 <p class="hint wide">पहिल्यै बनेको HTML वा ZIP छ भने Claude को च्याटमा हाल्नुहोस्। त्यसैमाथि काम हुन्छ।</p>
 </fieldset>
 <div class="bar"><button class="go" id="save" disabled>Save order</button><button type="button" id="clear">Clear form</button></div>
 <p id="msg" role="status"></p>
 </form>
-<div class="view"><h2>Theme</h2><div class="themes" id="themes" role="radiogroup" aria-label="Theme"></div><p class="hint" id="note"></p><div id="screen" tabindex="0" aria-label="Page preview"></div></div>
+<div class="view"><h2>Theme</h2><div class="themes" id="themes" role="radiogroup" aria-label="Theme"></div><p class="hint" id="note"></p><div class="colors" id="colors" role="radiogroup" aria-label="Colour"></div><div id="screen" tabindex="0" aria-label="Page preview"></div></div>
 </div></div>
 <div class="band"><section><h2>Orders</h2><div id="list"><p>Loading orders...</p></div></section></div>
 <script src="qrcode.js"></script>
@@ -105,12 +116,13 @@ button.x{padding:0;width:46px;font-size:22px}
 <script>
 {
 const T = window.ProfileThemes, $ = id => document.getElementById(id), BASE = 'https://g2theforce.github.io/nfc-profiles/';
-const TEXT = ['name','slug','role','company','tagline','about','phone','whatsapp','viber','email','website','address'];
+const TEXT = ['name','slug','role','company','tagline','about','phone','whatsapp','viber','email','website','address','dept','cred','badge','phone2','telegram','messenger','email2','booking','map'];
 const GH = window.DeskGitHub || null; // set only in the version hosted on GitHub Pages
 let TAKEN = ['bipin-gurung','ishori-thapa-kc','desk'];
 const SAMPLE = {name:'Aarati Sharma',role:'Interior designer',company:'Ghar Studio',tagline:'Homes that feel like you.',phone:'98XXXXXXXX',whatsapp:'9800005550',email:'hello@example.com',address:'Jhamsikhel, Lalitpur',social:{facebook:'example',instagram:'example',tiktok:'example'}};
-let theme = 'himal', db = null, assets = null, saver = null, orders = null, editing = null, slugTouched = false, busy = false;
-let held = {photo:null, logo:null, files:[]}; // stored files of the order being edited
+let color = '', theme = 'himal', db = null, assets = null, saver = null, orders = null, editing = null, slugTouched = false, busy = false;
+let held = {photo:null, logo:null, cover:null, gallery:[], files:[]}; // stored files of the order being edited
+let shots = []; // object URLs of newly picked gallery photos
 let local = {}; // object URLs for files picked but not yet saved
 
 $('icons').innerHTML = Object.entries(T.SOCIAL).map(([k,v]) => `<button type="button" data-k="${k}" aria-label="${v[0]}" title="${v[0]}" aria-expanded="false" aria-controls="w-${k}">${T.icon(v[2])}</button>`).join('');
@@ -126,34 +138,42 @@ const small = (text, name, fn) => { const b = document.createElement('button'); 
 const val = (row, c) => row.querySelector('.'+c)?.value.trim() || '';
 function addVideo(v = {}) {
   const r = document.createElement('div'); r.className = 'item';
-  r.append(field('YouTube link','url',v.url), field('Title','title',v.title,120), small('×','Remove', () => { r.remove(); preview(); })); $('videos').append(r); return r;
+  r.append(field('Video link','url',v.url), field('Title','title',v.title,120), small('×','Remove', () => { r.remove(); preview(); })); $('videos').append(r); return r;
 }
 function addReel(v = {}) {
   const r = document.createElement('div'); r.className = 'item'; r.cover = v.cover || null;
   r.append(field('Reel link','url',v.url), field('Title','title',v.title,120), small('×','Remove', () => { r.remove(); preview(); }));
   const f = field(r.cover ? 'Cover photo (already added)' : 'Cover photo','cover'); f.className = 'file'; const i = f.querySelector('input'); i.type = 'file'; i.accept = 'image/*';
-  i.onchange = () => picked(i, SIZE.cover, u => { if (r.url) URL.revokeObjectURL(r.url); r.url = u; });
+  i.onchange = () => picked(i, SIZE.reel, u => { if (r.url) URL.revokeObjectURL(r.url); r.url = u; });
   f.hidden = !assets; r.append(f); $('reels').append(r); return r;
 }
-const KINDS = {services:['Services','Service','Details or price'], experience:['Experience','Role and company','Years or details'], education:['Education','Course or degree','College and year'], skills:['Skills','Skill',''], awards:['Awards','Award or certificate','Given by, and when'], hours:['Opening hours','Days','Hours'], other:['More','Title','Details']};
+// kind: [title, first field, second field, has a link]
+const KINDS = {services:['Services','Service','Details or price'], products:['Products','Product','Price or details',1], packages:['Packages','Package','Price and what is included',1], projects:['Projects','Project','Details',1], experience:['Experience','Role and company','Years or details'], education:['Education','Course or degree','College and year'], skills:['Skills','Skill',''], languages:['Languages','Language',''], awards:['Awards','Award or certificate','Given by, and when'], clients:['Clients','Client','What you did',1], reviews:['Reviews','Review','Who said it'], team:['Team','Name','Role or phone',1], events:['Events','Event','Date and place',1], faq:['Questions','Question','Answer'], hours:['Opening hours','Days','Hours'], interests:['Interests','Interest',''], other:['More','Title','Details',1]};
 $('kinds').innerHTML = Object.entries(KINDS).map(([k,v]) => `<button type="button" data-k="${k}">+ ${k === 'other' ? 'Custom section' : v[0]}</button>`).join('');
 function addSection(s) {
   const k = KINDS[s.kind] ? s.kind : 'other', K = KINDS[k], box = document.createElement('div'), bar = document.createElement('div'), list = document.createElement('div');
   box.className = 'block'; box.kind = k; bar.className = 'bar';
   const move = d => { const o = d < 0 ? box.previousElementSibling : box.nextElementSibling; if (o) { d < 0 ? o.before(box) : o.after(box); preview(); } };
   bar.append(field('Section name','stitle',s.title || K[0],60), small('↑','Move up',() => move(-1)), small('↓','Move down',() => move(1)), small('×','Remove section',() => { box.remove(); preview(); }));
-  const add = (i = {}) => { const r = document.createElement('div'); r.className = K[2] ? 'item' : 'item one'; r.append(field(K[1],'a',i.a,120)); if (K[2]) r.append(field(K[2],'b',i.b,300)); r.append(small('×','Remove',() => { r.remove(); preview(); })); list.append(r); return r; };
+  const add = (i = {}) => { const r = document.createElement('div'); r.className = K[2] ? 'item' : 'item one'; r.append(field(K[1],'a',i.a,120)); if (K[2]) r.append(field(K[2],'b',i.b,300)); if (K[3]) { const l = field('Link (optional)','url',i.url,500); l.className = 'file2'; r.append(l); } r.append(small('×','Remove',() => { r.remove(); preview(); })); list.append(r); return r; };
   (s.items?.length ? s.items : [{}]).forEach(add);
   const more = document.createElement('button'); more.type = 'button'; more.textContent = 'Add another'; more.onclick = () => add().querySelector('input').focus();
   box.append(bar, list, more); $('sections').append(box); return box;
 }
+const LINKS = ['Menu','Shop','Portfolio','Google review','Price list','Blog','Custom link'];
+$('linkkinds').innerHTML = LINKS.map(l => `<button type="button" data-l="${l}">+ ${l}</button>`).join('');
+function addLink(l = {}) {
+  const r = document.createElement('div'); r.className = 'item';
+  r.append(field('Name','title',l.label,80), field('Link','url',l.url,500), small('×','Remove', () => { r.remove(); preview(); })); $('links').append(r); return r;
+}
+$('linkkinds').onclick = e => { const b = e.target.closest('button'); if (!b) return; const own = b.dataset.l === 'Custom link'; addLink({label:own ? '' : b.dataset.l}).querySelector(own ? '.title' : '.url').focus(); };
 $('addvideo').onclick = () => addVideo().querySelector('input').focus();
 $('addreel').onclick = () => addReel().querySelector('input').focus();
 $('kinds').onclick = e => { const b = e.target.closest('button'); if (b) addSection({kind:b.dataset.k}).querySelector('.item input').focus(); };
 const readRows = () => {
   const o = {}, v = [...$('videos').children].map(r => ({url:val(r,'url'), title:val(r,'title')})).filter(x => x.url);
   const reels = [...$('reels').children].filter(r => val(r,'url')).map(r => ({url:val(r,'url'), title:val(r,'title'), ...(r.cover ? {cover:r.cover} : {})}));
-  const s = [...$('sections').children].map(b => ({kind:b.kind, title:val(b,'stitle') || KINDS[b.kind][0], items:[...b.querySelectorAll('.item')].map(r => ({a:val(r,'a'), b:val(r,'b')})).map(i => i.a ? i : {a:i.b, b:''}).filter(i => i.a)})).filter(x => x.items.length);
+  const s = [...$('sections').children].map(b => ({kind:b.kind, title:val(b,'stitle') || KINDS[b.kind][0], items:[...b.querySelectorAll('.item')].map(r => ({a:val(r,'a'), b:val(r,'b'), ...(val(r,'url') ? {url:val(r,'url')} : {})})).map(i => i.a ? i : {...i, a:i.b, b:''}).filter(i => i.a)})).filter(x => x.items.length);
   if (v.length) o.videos = v; if (reels.length) o.reels = reels; if (s.length) o.sections = s;
   return o;
 };
@@ -162,12 +182,9 @@ $('themes').innerHTML = Object.entries(T.THEMES).map(([k,t]) => `<label><input t
 const shadow = $('screen').attachShadow({mode:'open'});
 
 const slugify = s => s.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
-const parseLinks = () => $('links').value.split('\n').map(l => l.trim()).filter(Boolean).map(l => {
-  const i = l.indexOf('|'), url = (i < 0 ? l : l.slice(i+1)).trim(), label = i < 0 ? '' : l.slice(0, i).trim();
-  return {label:label || url.replace(/^https?:\/\/(www\.)?/,'').split('/')[0], url};
-}).filter(l => /\.\w|^https?:/.test(l.url));
+const parseLinks = () => [...$('links').children].map(r => ({label:val(r,'title'), url:val(r,'url')})).filter(l => l.url).map(l => ({label:l.label || l.url.replace(/^https?:\/\/(www\.)?/,'').split('/')[0], url:l.url}));
 const read = () => {
-  const o = {theme};
+  const o = {theme}; if (color && color !== T.COLORS[theme][0][0]) o.color = color;
   for (const k of TEXT) { const v = $(k).value.trim(); if (v) o[k] = v; }
   const s = {}; for (const k in T.SOCIAL) { const v = $('s-'+k).value.trim(); if (v) s[k] = v; }
   if (Object.keys(s).length) o.social = s;
@@ -176,7 +193,7 @@ const read = () => {
 };
 const fileUrl = id => GH ? BASE + editing + '/' + id : '/_blob/' + id;
 // True once anything at all is filled in; the theme and the page link alone don't count.
-const hasAny = o => Object.keys(o).some(k => k !== 'theme' && k !== 'slug') || !!(held.photo || held.logo || held.files.length || $('photo').files[0] || $('logo').files[0] || $('pdfs').files.length);
+const hasAny = o => Object.keys(o).some(k => !['theme','slug','color'].includes(k)) || !!(held.photo || held.logo || held.cover || held.gallery.length || $('cover').files[0] || $('gallery').files.length || held.files.length || $('photo').files[0] || $('logo').files[0] || $('pdfs').files.length);
 // Uses the typed page link, or makes one from whatever is known, and adds a number if it is taken.
 function pickSlug(o) {
   const base = slugify(o.slug || '') || slugify(o.name || '') || slugify(o.company || '') || slugify((o.email || '').split('@')[0]) || 'card-' + Math.random().toString(36).slice(2, 7);
@@ -187,7 +204,7 @@ const blob = f => f ? fileUrl(f.id) : '';
 function preview() {
   markSocial();
   const o = read(), empty = !hasAny(o), d = empty ? {...SAMPLE} : o;
-  d.photo = local.photo || blob(held.photo); d.logo = local.logo || blob(held.logo);
+  d.photo = local.photo || blob(held.photo); d.logo = local.logo || blob(held.logo); d.cover = local.cover || blob(held.cover); d.gallery = [...held.gallery.map(blob), ...shots];
   d.files = [...held.files.map(f => ({label:f.label, src:'#'})), ...[...$('pdfs').files].map(f => ({label:f.name.replace(/\.pdf$/i,''), src:'#'}))];
   const shown = [...$('reels').children].filter(r => val(r,'url'));
   if (d.reels) d.reels = d.reels.map((r, i) => ({...r, cover:shown[i].url || (r.cover ? fileUrl(r.cover) : '')}));
@@ -202,33 +219,39 @@ const say = t => { $('msg').textContent = t; };
 $('form').addEventListener('input', e => {
   if (e.target.id === 'slug') slugTouched = true;
   if (e.target.id === 'name' && !slugTouched) $('slug').value = slugify($('name').value);
-  if (e.target.id === 'photo' || e.target.id === 'logo') {
+  if (e.target.id === 'gallery') pickGallery(e.target);
+  if (['photo','logo','cover'].includes(e.target.id)) {
     const k = e.target.id; picked(e.target, SIZE[k], u => { if (local[k]) URL.revokeObjectURL(local[k]); local[k] = u; });
   }
   if (e.target.id === 'pdfs') for (const f of e.target.files) raw(f).catch(x => say(x.message));
   preview();
 });
-$('themes').addEventListener('change', e => { theme = e.target.value; preview(); });
+$('themes').addEventListener('change', e => { theme = e.target.value; color = ''; drawColors(); preview(); });
+function drawColors() { $('colors').innerHTML = T.COLORS[theme].map((c, i) => `<label><input type="radio" name="color" id="c-${i}" value="${c[0]}"${c[0] === (color || T.COLORS[theme][0][0]) ? ' checked' : ''}><i style="background:${c[1]}"></i>${c[0]}</label>`).join(''); }
+$('colors').addEventListener('change', e => { color = e.target.value; preview(); });
 
 function fill(o, ed = o?.slug || null) {
   $('form').reset(); editing = ed; slugTouched = !!o?.slug;
   for (const r of $('reels').children) if (r.url) URL.revokeObjectURL(r.url);
-  for (const k of ['videos','reels','sections']) $(k).replaceChildren();
+  for (const k of ['videos','reels','sections','links']) $(k).replaceChildren();
   openSocial(null);
   for (const k in local) if (local[k]) URL.revokeObjectURL(local[k]);
-  local = {}; held = {photo:o?.photo||null, logo:o?.logo||null, files:[...(o?.files||[])]};
+  shots.forEach(u => URL.revokeObjectURL(u)); shots = []; local = {}; held = {photo:o?.photo||null, logo:o?.logo||null, cover:o?.cover||null, gallery:[...(o?.gallery||[])], files:[...(o?.files||[])]};
   if (o) {
     for (const k of TEXT) $(k).value = o[k] || '';
     for (const k in T.SOCIAL) $('s-'+k).value = o.social?.[k] || '';
-    $('links').value = (o.links||[]).map(l => l.label+' | '+l.url).join('\n');
+    (o.links||[]).forEach(addLink);
     (o.videos||[]).forEach(addVideo); (o.reels||[]).forEach(addReel); (o.sections||[]).forEach(addSection);
-    theme = T.THEMES[o.theme] ? o.theme : 'himal'; $('t-'+theme).checked = true;
+    theme = T.THEMES[o.theme] ? o.theme : 'himal'; $('t-'+theme).checked = true; color = o.color || '';
   }
-  $('slug').readOnly = !!editing; showHeld(); preview();
+  if (!o) color = ''; $('t-'+theme).checked = true; drawColors(); $('slug').readOnly = !!editing; showHeld(); preview();
 }
 function showHeld() {
-  const n = [held.photo && 'photo', held.logo && 'logo', ...held.files.map(f => f.label)].filter(Boolean);
-  $('have').textContent = n.length ? 'Already added: ' + n.join(', ') : '';
+  const box = $('have'); box.replaceChildren();
+  const add = (text, drop) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = text + ' ×'; b.setAttribute('aria-label', 'Remove ' + text); b.onclick = () => { drop(); showHeld(); preview(); }; box.append(b); };
+  for (const [k, n] of [['photo','Photo'],['logo','Logo'],['cover','Cover photo']]) if (held[k]) add(n, () => { held[k] = null; });
+  held.gallery.forEach((g, i) => add('Gallery ' + (i+1), () => held.gallery.splice(i, 1)));
+  held.files.forEach((f, i) => add(f.label, () => held.files.splice(i, 1)));
 }
 $('clear').onclick = () => { fill(null); say(''); };
 
@@ -264,12 +287,22 @@ async function make(file, max, type) {
   g.drawImage(img, 0, 0, c.width, c.height); img.close?.();
   return new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no({message:'"' + file.name + '" could not be prepared. Try another photo.'}), type, .88));
 }
-const SIZE = {photo:[1200,'image/jpeg'], logo:[500,'image/png'], cover:[1000,'image/jpeg']};
+const SIZE = {photo:[1200,'image/jpeg'], logo:[500,'image/png'], reel:[1000,'image/jpeg'], cover:[1400,'image/jpeg'], gallery:[1400,'image/jpeg']};
 // Opens a picked picture at once, so a bad file is reported right away and by name.
 async function picked(input, size, done) {
   const f = input.files[0]; done(''); if (!f) return;
   try { const b = await shrink(f, ...size); if (input.files[0] === f) { done(URL.createObjectURL(b)); say(''); preview(); } }
   catch (e) { if (input.files[0] === f) { input.value = ''; say(e.message); preview(); } }
+}
+async function pickGallery(input) {
+  const list = [...input.files]; shots.forEach(u => URL.revokeObjectURL(u)); shots = [];
+  if (list.length > 20) { input.value = ''; say('Choose up to 20 gallery photos at a time.'); return preview(); }
+  list.forEach(f => raw(f).catch(() => {}));
+  const got = []; let bad = '';
+  for (const f of list) { try { got.push(URL.createObjectURL(await shrink(f, ...SIZE.gallery))); } catch (e) { bad ||= e.message; } }
+  if (input.files.length !== list.length || input.files[0] !== list[0]) return got.forEach(u => URL.revokeObjectURL(u));
+  if (bad) { got.forEach(u => URL.revokeObjectURL(u)); input.value = ''; say(bad); return preview(); }
+  shots = got; preview();
 }
 // GitHub version: builds every file here and commits them together.
 const png = c => new Promise(ok => c.toBlob(ok, 'image/png'));
@@ -282,11 +315,15 @@ async function deploy(o) {
   busy = true; $('save').disabled = true; say('Building the page...');
   const slug = o.slug, isNew = !editing, url = BASE + slug + '/', out = {}, put = (n, c) => { out[slug + '/' + n] = c; };
   try {
+    if (held.cover) o.cover = held.cover.id; o.gallery = held.gallery.map(g => g.id);
     if (held.photo) o.photo = held.photo.id; if (held.logo) o.logo = held.logo.id;
     if ($('photo').files[0]) put(o.photo = 'photo.jpg', await shrink($('photo').files[0], ...SIZE.photo));
     if ($('logo').files[0]) put(o.logo = 'logo.png', await shrink($('logo').files[0], ...SIZE.logo));
     const rows = [...$('reels').children].filter(r => val(r,'url')), stamp = Date.now().toString(36);
-    for (const [i, r] of rows.entries()) { const f = r.querySelector('.cover').files[0]; if (f) put(o.reels[i].cover = `reel-${stamp}-${i}.jpg`, await shrink(f, ...SIZE.cover)); }
+    for (const [i, r] of rows.entries()) { const f = r.querySelector('.cover').files[0]; if (f) put(o.reels[i].cover = `reel-${stamp}-${i}.jpg`, await shrink(f, ...SIZE.reel)); }
+    if ($('cover').files[0]) put(o.cover = 'cover.jpg', await shrink($('cover').files[0], ...SIZE.cover));
+    for (const [i, f] of [...$('gallery').files].entries()) { const n = `gallery-${stamp}-${i}.jpg`; put(n, await shrink(f, ...SIZE.gallery)); o.gallery.push(n); }
+    if (!o.gallery.length) delete o.gallery;
     const files = held.files.map(f => ({label:f.label, file:f.id}));
     for (const f of $('pdfs').files) {
       if (f.size > 20e6) throw {message:f.name + ' is larger than 20 MB.'};
@@ -319,7 +356,7 @@ async function watch(slug, html) {
 async function refresh() {
   const s = await GH.load(); TAKEN = s.folders;
   orders = s.orders.map(o => ({...o, live:true, status:waiting.has(o.slug) ? 'wait' : 'live',
-    photo:o.photo && {id:o.photo, label:'photo'}, logo:o.logo && {id:o.logo, label:'logo'}, files:(o.files||[]).map(f => ({id:f.file, label:f.label}))})).sort((a,b) => T.named(a).name.localeCompare(T.named(b).name));
+    photo:o.photo && {id:o.photo, label:'photo'}, logo:o.logo && {id:o.logo, label:'logo'}, cover:o.cover && {id:o.cover, label:'cover'}, gallery:(o.gallery||[]).map(g => ({id:g, label:'gallery'})), files:(o.files||[]).map(f => ({id:f.file, label:f.label}))})).sort((a,b) => T.named(a).name.localeCompare(T.named(b).name));
   drawList();
 }
 $('form').addEventListener('submit', async e => {
@@ -329,20 +366,23 @@ $('form').addEventListener('submit', async e => {
   if (!hasAny(o)) { say('Add at least one detail or file.'); return $('name').focus(); }
   if (GH && !orders) return say('Orders are still loading. Try again in a moment.');
   o.slug = editing || pickSlug(o);
-  const bad = [...$('videos').querySelectorAll('.url')].find(i => i.value.trim() && !T.ytId(i.value)) || [...$('reels').querySelectorAll('.url')].find(i => i.value.trim() && !T.webUrl(i.value));
+  const bad = [...$('videos').querySelectorAll('.url')].find(i => i.value.trim() && !T.webUrl(i.value)) || [...$('reels').querySelectorAll('.url')].find(i => i.value.trim() && !T.webUrl(i.value));
   if (bad) { say('That video link does not work. Use Copy link in the app and paste it again.'); return bad.focus(); }
   if (GH) return deploy(o);
   busy = true; $('save').disabled = true; say('Saving...');
   try {
-    const next = {photo:held.photo, logo:held.logo, files:[...held.files]};
+    const next = {cover:held.cover, gallery:[...held.gallery], photo:held.photo, logo:held.logo, files:[...held.files]};
     if (assets) {
       const up = async (b, label) => ({id:(await assets.upload(b)).id, label});
       if ($('photo').files[0]) next.photo = await up(await shrink($('photo').files[0], ...SIZE.photo), 'photo');
       if ($('logo').files[0]) next.logo = await up(await shrink($('logo').files[0], ...SIZE.logo), 'logo');
+      if ($('cover').files[0]) next.cover = await up(await shrink($('cover').files[0], ...SIZE.cover), 'cover');
+      for (const f of $('gallery').files) next.gallery.push(await up(await shrink(f, ...SIZE.gallery), 'gallery'));
       const rows = [...$('reels').children].filter(r => val(r,'url'));
-      for (const [i, r] of rows.entries()) { const f = r.querySelector('.cover').files[0]; if (f) o.reels[i].cover = (await assets.upload(await shrink(f, ...SIZE.cover))).id; }
+      for (const [i, r] of rows.entries()) { const f = r.querySelector('.cover').files[0]; if (f) o.reels[i].cover = (await assets.upload(await shrink(f, ...SIZE.reel))).id; }
       for (const f of $('pdfs').files) next.files.push(await up(f, f.name.replace(/\.pdf$/i,'')));
     }
+    if (next.cover) o.cover = next.cover; if (next.gallery.length) o.gallery = next.gallery;
     if (next.photo) o.photo = next.photo; if (next.logo) o.logo = next.logo; if (next.files.length) o.files = next.files;
     const ref = db.doc('orders/' + o.slug), old = await ref.get();
     if (!editing && old.exists) throw {message:'That page link is already in use. Try another.'};
@@ -379,8 +419,8 @@ function drawList() {
   }
 }
 // Keeps a half-filled form when the page is updated while open.
-const draft = () => ({ed:editing, o:{...read(), ...(held.photo && {photo:held.photo}), ...(held.logo && {logo:held.logo}), files:held.files}});
-const start = s => { const o = s?.o; fill(o && (o.name || o.slug || Object.keys(o).length > 2) ? o : null, s?.ed || null); };
+const draft = () => ({ed:editing, o:{...read(), ...(held.photo && {photo:held.photo}), ...(held.logo && {logo:held.logo}), ...(held.cover && {cover:held.cover}), gallery:held.gallery, files:held.files}});
+const start = s => { const o = s?.o; fill(o && (o.name || o.slug || Object.keys(o).length > 3) ? o : null, s?.ed || null); };
 const hot = window.claude?.hot; hot?.snapshot?.(draft);
 if (hot?.ready) { fill(null); hot.ready(start); } else start(hot?.data);
 const off = t => { $('list').replaceChildren(el('p', t)); };

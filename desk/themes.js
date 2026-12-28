@@ -8,6 +8,7 @@
   const phoneDigits = v => {
     let n = String(v || '').replace(/\D/g, '').replace(/^00/, '');
     if (/^9[678]\d{8}$/.test(n)) n = '977' + n; // Nepali mobile without country code
+    else if (/^0\d{7,9}$/.test(n)) n = '977' + n.slice(1); // Nepali landline, such as 01-5551234
     return n;
   };
   const webUrl = v => {
@@ -22,16 +23,22 @@
     tiktok: ['TikTok', 'https://tiktok.com/@', '<path d="M14 3v12.500a4 4 0 1 1-4-4M14 3c.3 3 2.3 5 5.5 5.2"/>'],
     youtube: ['YouTube', 'https://youtube.com/@', '<rect x="2.5" y="5" width="19" height="14" rx="4"/><path fill="currentColor" d="M10 9l5 3-5 3z"/>'],
     linkedin: ['LinkedIn', 'https://linkedin.com/in/', '<path d="M5 10v9M10 19v-9M10 14c0-5 8-5.5 8 0v5"/><circle cx="5" cy="5.5" r="1" fill="currentColor"/>'],
-    x: ['X', 'https://x.com/', '<path d="M4 4l16 16M20 4L4 20"/>']
+    x: ['X', 'https://x.com/', '<path d="M4 4l16 16M20 4L4 20"/>'],
+    threads: ['Threads', 'https://www.threads.com/@', '<text x="12" y="17" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="currentColor" stroke="none">@</text>'],
+    snapchat: ['Snapchat', 'https://www.snapchat.com/add/', '<path d="M12 3c-3 0-4.5 2-4.500 5v2.500L5.500 11l2 1.500c-.5 2-2 3-3.500 3.500 1 1 2.500 1 3.500 1.200C8.500 19 10 18.500 12 20c2-1.500 3.500-1 4.500-2.800 1-.2 2.500-.2 3.500-1.200-1.500-.5-3-1.500-3.500-3.500l2-1.500-2-.5V8c0-3-1.500-5-4.500-5z"/>'],
+    pinterest: ['Pinterest', 'https://www.pinterest.com/', '<text x="12" y="17" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="currentColor" stroke="none">P</text>'],
+    github: ['GitHub', 'https://github.com/', '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>'],
+    behance: ['Behance', 'https://www.behance.net/', '<text x="12" y="17" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="currentColor" stroke="none">Be</text>']
   };
-  const socialUrl = (k, v) => {
+  const handleUrl = (base, v) => {
     v = String(v || '').trim();
     if (!v) return '';
-    if (/^https?:/i.test(v) || /^(www\.|m\.)?[\w-]+\.(com|me|be|tv|gle)\b/i.test(v)) return webUrl(v);
-    return webUrl(SOCIAL[k][1] + encodeURIComponent(v.replace(/^@/, '')).replace(/%2F/g, '/'));
+    if (/^https?:/i.test(v) || /^(www\.|m\.)?[\w-]+\.(com|net|me|be|tv|gle)\b/i.test(v)) return webUrl(v);
+    return webUrl(base + encodeURIComponent(v.replace(/^@/, '')).replace(/%2F/g, '/'));
   };
+  const socialUrl = (k, v) => handleUrl(SOCIAL[k][1], v);
   const ytId = v => (webUrl(v).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|live\/|embed\/))([\w-]{11})/) || [])[1] || '';
-  const site = v => { const h = (webUrl(v).match(/^https?:\/\/([^/]+)/) || [])[1] || ''; return /facebook|fb\./.test(h) ? 'Facebook' : /instagram/.test(h) ? 'Instagram' : /tiktok/.test(h) ? 'TikTok' : /youtu/.test(h) ? 'YouTube' : 'Video'; };
+  const site = v => { const h = (webUrl(v).match(/^https?:\/\/([^/]+)/) || [])[1] || ''; return /facebook|fb\./.test(h) ? 'Facebook' : /instagram/.test(h) ? 'Instagram' : /tiktok/.test(h) ? 'TikTok' : /youtu/.test(h) ? 'YouTube' : /vimeo/.test(h) ? 'Vimeo' : h.replace(/^www\./, ''); };
   const PLAY = '<svg class="play" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#000" opacity=".65"/><path fill="#fff" d="M19 14l16 10-16 10z"/></svg>';
   const I = {
     call: '<path d="M5 4h4l2 5-2.5 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
@@ -40,6 +47,7 @@
     web: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/>',
     pin: '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
     file: '<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h6"/>',
+    day: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',
     link: '<path d="M7 17L17 7M9 7h8v8"/>'
   };
   const icon = p => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
@@ -57,7 +65,7 @@
     neon: {
       name: 'Neon', note: 'भविष्यको प्रविधि जस्तो, अँध्यारो', bar: '#03110f',
       fonts: 'family=Oxanium:wght@500;700&family=Mukta:wght@400;600',
-      art: `<svg class="art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#03110f" d="M0 0h400v300H0z"/><g fill="none" stroke="#0a2c27"><path d="M0 230h400M0 246h400M0 268h400M0 298h400M200 218L-120 300M200 218L0 300M200 218L110 300M200 218V300M200 218L290 300M200 218L400 300M200 218L520 300"/></g><g fill="none" stroke="#2fe6c0"><circle cx="200" cy="124" r="88" stroke-width="2" stroke-dasharray="120 24 8 24"/><circle cx="200" cy="124" r="104" stroke="#167a69" stroke-dasharray="2 10" stroke-width="6"/><path d="M20 60h46l14 14M380 60h-46l-14 14M20 188h40l12-12M380 188h-40l-12-12"/></g></svg>`,
+      art: `<svg class="art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#03110f" d="M0 0h400v300H0z"/><g fill="none" stroke="#0a2c27"><path d="M0 230h400M0 246h400M0 268h400M0 298h400M200 218L-120 300M200 218L0 300M200 218L110 300M200 218V300M200 218L290 300M200 218L400 300M200 218L520 300"/></g><g fill="none" stroke="var(--a,#2fe6c0)"><circle cx="200" cy="124" r="88" stroke-width="2" stroke-dasharray="120 24 8 24"/><circle cx="200" cy="124" r="104" stroke="#167a69" stroke-dasharray="2 10" stroke-width="6"/><path d="M20 60h46l14 14M380 60h-46l-14 14M20 188h40l12-12M380 188h-40l-12-12"/></g></svg>`,
       css: `.np{background:#03110f;color:#e2fff8;--a:#2fe6c0;--on:#03110f;--line:#124239;--soft:#08241f;font-family:Mukta,system-ui,sans-serif}
 .np h1{font-family:Oxanium,system-ui,sans-serif;font-weight:700}.np .hero{padding-top:54px}.np .art{height:300px}
 .np .face{width:140px;height:140px;border-radius:50%;margin-bottom:56px}.np .main,.np .side{border-radius:0;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
@@ -70,12 +78,12 @@
       css: `.np{background:#fff;color:#14181c;--a:#7a1730;--on:#fff;--line:#dcdfe2;--soft:#f3f1f1;font-family:Mukta,system-ui,sans-serif}
 .np h1{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:44px}.np .hero{padding:0;text-align:left}
 .np .face{width:100%;height:auto;aspect-ratio:1/1.05;border-radius:0;margin:0;font-size:120px}.np .who{padding:24px 24px 0}
-.np .logo{left:24px;right:auto}.np .main{border-radius:4px}.np .side{border-radius:4px}.np .about{text-align:left}.np .row{border-top:1px solid var(--line)}.np .row i{color:var(--a)}`
+.np .logo{left:24px;right:auto}.np .cover{position:static}.np .cover~.face{width:132px;height:150px;aspect-ratio:auto;margin:-75px 0 0 24px;font-size:46px;position:relative;border:4px solid #fff}.np .main{border-radius:4px}.np .side{border-radius:4px}.np .about{text-align:left}.np .row{border-top:1px solid var(--line)}.np .row i{color:var(--a)}`
     },
     mandala: {
       name: 'Mandala', note: 'सिन्दूर र सयपत्री, नेपाली परम्परा', bar: '#b3151f',
       fonts: 'family=Yatra+One&family=Mukta:wght@400;600;700',
-      art: `<svg class="art" viewBox="-200 -170 400 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#b3151f" d="M-200-170h400v340h-400z"/><g fill="#8f0e19">${petals(16, 'M0-100C26-130 22-168 0-196C-22-168-26-130 0-100', 0)}</g><g fill="#f7a21b">${petals(20, 'M0-84C13-100 11-118 0-130C-11-118-13-100 0-84', 0)}</g><g fill="#ffd873">${petals(20, 'M0-80C6-88 6-96 0-104C-6-96-6-88 0-80', 0)}</g><circle r="80" fill="#fff3d6"/></svg>`,
+      art: `<svg class="art" viewBox="-200 -170 400 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="var(--a,#b3151f)" d="M-200-170h400v340h-400z"/><g fill="#000" fill-opacity=".2">${petals(16, 'M0-100C26-130 22-168 0-196C-22-168-26-130 0-100', 0)}</g><g fill="#f7a21b">${petals(20, 'M0-84C13-100 11-118 0-130C-11-118-13-100 0-84', 0)}</g><g fill="#ffd873">${petals(20, 'M0-80C6-88 6-96 0-104C-6-96-6-88 0-80', 0)}</g><circle r="80" fill="#fff3d6"/></svg>`,
       css: `.np{background:#fff3d6;color:#4a0d12;--a:#b3151f;--on:#fff3d6;--line:#efcf94;--soft:#ffe3a6;font-family:Mukta,system-ui,sans-serif}
 .np h1{font-family:"Yatra One",Mukta,serif;font-weight:400}.np .hero{padding-top:98px}.np .art{height:340px}
 .np .face{width:144px;height:144px;border-radius:50%;margin-bottom:116px}.np .main,.np .side{border-radius:14px}.np .row{border-bottom:2px dotted #e0ab4e}.np .row i{background:#f7a21b;border-radius:50% 50% 50% 0}`
@@ -90,6 +98,16 @@
 .np .rows{display:grid;grid-template-columns:1fr 1fr;gap:10px}.np .row{background:#fff;border-radius:20px;flex-direction:column;align-items:flex-start;gap:8px;padding:16px}.np .row:nth-child(4n+2){background:#ff9fbb}.np .row:nth-child(4n+3){background:#a9c4ff}.np .row i{width:auto;height:auto}.np .row:last-child:nth-child(odd){grid-column:1/-1}`
     }
   };
+  // Button, icon and footer colours: [name, background, text]. The first is the theme's own.
+  const COLORS = {
+    himal: [['Plum', '#3d2b4f', '#fff7ec'], ['Forest', '#1f5245', '#fff7ec'], ['Rust', '#a03a20', '#fff7ec'], ['Navy', '#1d3a66', '#fff7ec']],
+    neon: [['Teal', '#2fe6c0', '#03110f'], ['Sky', '#62c6ff', '#03110f'], ['Pink', '#ff7ab8', '#03110f'], ['Amber', '#ffc247', '#03110f']],
+    executive: [['Wine', '#7a1730', '#ffffff'], ['Navy', '#173a6b', '#ffffff'], ['Green', '#1c5a3c', '#ffffff'], ['Black', '#14181c', '#ffffff']],
+    mandala: [['Vermilion', '#b3151f', '#fff3d6'], ['Maroon', '#6b1230', '#fff3d6'], ['Green', '#0f5a3c', '#fff3d6'], ['Blue', '#1c3f7a', '#fff3d6']],
+    bazaar: [['Blue', '#1747d1', '#ffffff'], ['Ink', '#141a33', '#ffffff'], ['Red', '#b81428', '#ffffff'], ['Purple', '#6a1b9a', '#ffffff']]
+  };
+  const color = (theme, name) => (COLORS[theme] || COLORS.himal).find(c => c[0] === name) || (COLORS[theme] || COLORS.himal)[0];
+  const CHIPS = ['skills', 'languages', 'interests'];
   const BASE = `.np,.np *{box-sizing:border-box}.np{min-height:100%;display:flex;flex-direction:column;font-size:17px;line-height:1.5;overflow-wrap:anywhere}
 .np .card{width:100%;max-width:460px;margin:0 auto;position:relative;flex:1;display:flex;flex-direction:column}.np .hero{position:relative;text-align:center;padding-inline:20px;isolation:isolate}
 .np .art{position:absolute;inset:0 0 auto;width:100%;z-index:-1;display:block}
@@ -100,22 +118,24 @@
 .np .main{background:var(--a);color:var(--on)}.np .side{background:var(--soft);color:inherit}
 .np .about{padding:14px 24px 4px;white-space:pre-line;text-align:center}.np .rows{padding:12px 20px}
 .np .row{display:flex;align-items:center;gap:14px;min-height:62px;padding-block:9px;color:inherit;text-decoration:none}.np .row i{flex:none;width:42px;height:42px;display:grid;place-items:center;font-style:normal}.np .row span{min-width:0}.np .row b,.np .row small{display:block;line-height:1.3}.np .row small{font-size:14px;opacity:.82}
-.np .social{display:flex;gap:8px;overflow-x:auto;margin-inline:-20px;padding:3px 20px 10px}.np .social a{flex:0 0 72px;color:inherit;text-decoration:none;text-align:center;font-size:14px;font-weight:600}.np .social i{width:54px;height:54px;margin:0 auto 5px;display:grid;place-items:center;border-radius:50%;background:var(--a);color:var(--on)}
+.np .social{display:flex;gap:8px;overflow-x:auto;margin-inline:-20px;padding:3px 20px 10px}.np .social a{flex:0 0 72px;color:inherit;text-decoration:none;text-align:center;font-size:14px;font-weight:600}.np .social i{font-style:normal;width:54px;height:54px;margin:0 auto 5px;display:grid;place-items:center;border-radius:50%;background:var(--a);color:var(--on)}
 .np .foot{margin-top:auto;background:var(--a);color:var(--on);padding:30px 20px calc(30px + env(safe-area-inset-bottom,0px))}.np .fname{display:block;font-size:25px;line-height:1.2}.np .foot dl{margin:16px 0 0}.np .foot dl div{display:flex;gap:12px;padding:5px 0}.np .foot dt{flex:0 0 96px;font-weight:600}.np .foot dd{margin:0;min-width:0}.np .foot a{color:inherit;text-underline-offset:3px}
 .np .qr{margin-top:24px;text-align:center}.np .qr img{display:block;margin:0 auto 8px;width:190px;height:190px;border-radius:12px;background:#fff}
 .np .gap{flex:1 0 34px}
+.np img.cover{height:210px;object-fit:cover}.np .cover~.face{margin-bottom:16px}.np .cover~.who{padding-top:22px}.np h1 small{font-size:.55em}.np .badge{display:inline-block;margin-top:12px;background:var(--a);color:var(--on);border-radius:99px;padding:4px 16px;font-weight:600;font-size:15px}
+.np .photos{display:grid;grid-template-columns:1fr 1fr;gap:10px}.np .photos img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}.np .photos a:first-child:nth-last-child(odd){grid-column:1/-1}.np .photos a:first-child:nth-last-child(odd) img{aspect-ratio:16/10}
 .np .sec{padding:26px 20px 0}.np h2{font-size:25px;line-height:1.2;margin:0 0 12px;font-weight:700}
 .np .shot{display:grid;place-items:center;position:relative;overflow:hidden;background:var(--a);border-radius:12px}.np .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.np .play{position:relative}
 .np .vid,.np .reel{display:block;color:inherit;text-decoration:none}.np .vid+.vid{margin-top:16px}.np .vid .shot{aspect-ratio:16/9}.np .vid b,.np .reel b{display:block;margin-top:6px;line-height:1.3}.np .vid iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px}
 .np .reels{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding-inline:20px;scroll-padding-inline:20px}.np .reel{flex:0 0 150px;scroll-snap-align:start}.np .reel .shot{aspect-ratio:9/16}
-.np ul{list-style:none;margin:0;padding:0}.np .items li{padding:11px 0;border-top:1px solid var(--line)}.np .items b,.np .items span{display:block}.np .chips{display:flex;flex-wrap:wrap;gap:8px}.np .chips li{background:var(--soft);border-radius:99px;padding:6px 16px;font-weight:600}
+.np ul{list-style:none;margin:0;padding:0}.np .items li{padding:11px 0;border-top:1px solid var(--line)}.np .items b,.np .items span{display:block}.np .items a{color:inherit;text-underline-offset:3px}.np .chips{display:flex;flex-wrap:wrap;gap:8px}.np .chips li{background:var(--soft);border-radius:99px;padding:6px 16px;font-weight:600}
 .np a:focus-visible,.np button:focus-visible{outline:3px solid currentColor;outline-offset:3px}`;
 
   // Nothing is compulsory. Without a name, the best other detail becomes the heading.
   function named(d) {
     if (String(d.name || '').trim()) return d;
     const s = Object.values(d.social || {}).find(v => v && !/[/:]/.test(v));
-    const name = d.company || d.role || (s && s.replace(/^@/, '')) || d.email || d.phone || d.whatsapp || d.viber || 'Digital profile';
+    const name = d.company || d.role || (s && s.replace(/^@/, '')) || d.email || d.phone || d.phone2 || d.whatsapp || d.viber || 'Digital profile';
     return { ...d, name, company: name === d.company ? '' : d.company, role: name === d.role ? '' : d.role };
   }
 
@@ -124,14 +144,20 @@
     const t = THEMES[theme] || THEMES.himal;
     const initials = String(d.name || '?').trim().split(/\s+/).map(w => [...w][0]).slice(0, 2).join('').toUpperCase();
     const row = (href, ic, label, small) => href ? `<a class="row" href="${esc(href)}"${/^https?:/.test(href) ? ' target="_blank" rel="noopener"' : ''}><i>${icon(ic)}</i><span><b>${esc(label)}</b>${small ? `<small>${esc(small)}</small>` : ''}</span></a>` : '';
-    const tel = phoneDigits(d.phone), wa = phoneDigits(d.whatsapp), vb = phoneDigits(d.viber);
+    const tel = phoneDigits(d.phone), wa = phoneDigits(d.whatsapp), vb = phoneDigits(d.viber), tel2 = phoneDigits(d.phone2);
+    const tg = d.telegram && handleUrl('https://t.me/', d.telegram), ms = d.messenger && handleUrl('https://m.me/', d.messenger), book = webUrl(d.booking);
     const rows = [
       tel && row('tel:+' + tel, I.call, 'Call', d.phone),
+      tel2 && row('tel:+' + tel2, I.call, 'Office phone', d.phone2),
       wa && row('https://wa.me/' + wa, I.chat, 'WhatsApp', d.whatsapp),
       vb && row('viber://chat?number=%2B' + vb, I.chat, 'Viber', d.viber),
+      tg && row(tg, I.chat, 'Telegram', /[/:]/.test(d.telegram) ? '' : d.telegram),
+      ms && row(ms, I.chat, 'Messenger', /[/:]/.test(d.messenger) ? '' : d.messenger),
       d.email && row('mailto:' + d.email, I.mail, 'Email', d.email),
+      d.email2 && row('mailto:' + d.email2, I.mail, 'Second email', d.email2),
+      row(book, I.day, 'Book an appointment'),
       row(webUrl(d.website), I.web, 'Website', String(d.website || '').replace(/^https?:\/\//, '').replace(/\/$/, '')),
-      d.address && row(webUrl(d.map) || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(d.address), I.pin, 'Location', d.address),
+      (d.address || webUrl(d.map)) && row(webUrl(d.map) || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(d.address), I.pin, 'Location', d.address || 'Open map'),
       ...(d.links || []).map(l => row(webUrl(l.url), I.link, l.label)),
       ...(d.files || []).map(f => f.src && `<a class="row" href="${esc(f.src)}" target="_blank" rel="noopener"><i>${icon(I.file)}</i><span><b>${esc(f.label)}</b><small>Open file</small></span></a>`)
     ].filter(Boolean).join('');
@@ -141,28 +167,30 @@
     }).join('');
     const videos = (d.videos || []).filter(v => webUrl(v.url)).map(v => {
       const id = ytId(v.url);
-      return `<a class="vid" href="${esc(webUrl(v.url))}" target="_blank" rel="noopener"${id ? ` data-yt="${id}"` : ''}><span class="shot">${id ? `<img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy">` : ''}${PLAY}</span><b>${esc(v.title || 'Watch video')}</b></a>`;
+      return `<a class="vid" href="${esc(webUrl(v.url))}" target="_blank" rel="noopener"${id ? ` data-yt="${id}"` : ''}><span class="shot">${id ? `<img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy">` : ''}${PLAY}</span><b>${esc(v.title || (id ? 'Watch video' : 'Watch on ' + site(v.url)))}</b></a>`;
     }).join('');
     const reels = (d.reels || []).filter(r => webUrl(r.url)).map(r => `<a class="reel" href="${esc(webUrl(r.url))}" target="_blank" rel="noopener"><span class="shot">${r.cover ? `<img src="${esc(r.cover)}" alt="" loading="lazy">` : ''}${PLAY}</span><b>${esc(r.title || site(r.url))}</b></a>`).join('');
     const sections = (d.sections || []).map(s => {
       const items = (s.items || []).filter(i => i.a);
       if (!items.length) return '';
-      return `<section class="sec"><h2>${esc(s.title)}</h2>${s.kind === 'skills' ? `<ul class="chips">${items.map(i => `<li>${esc(i.a)}</li>`).join('')}</ul>` : `<ul class="items">${items.map(i => `<li><b>${esc(i.a)}</b>${i.b ? `<span>${esc(i.b)}</span>` : ''}</li>`).join('')}</ul>`}</section>`;
+      return `<section class="sec"><h2>${esc(s.title)}</h2>${CHIPS.includes(s.kind) ? `<ul class="chips">${items.map(i => `<li>${esc(i.a)}</li>`).join('')}</ul>` : `<ul class="items">${items.map(i => `<li><b>${webUrl(i.url) ? `<a href="${esc(webUrl(i.url))}" target="_blank" rel="noopener">${esc(i.a)}</a>` : esc(i.a)}</b>${i.b ? `<span>${esc(i.b)}</span>` : ''}</li>`).join('')}</ul>`}</section>`;
     }).join('');
     // Footer: every contact detail as text; one line when the same number is used for several apps.
     const lines = [], same = {};
-    for (const [label, v, href] of [['Phone', d.phone, 'tel:+' + tel], ['WhatsApp', d.whatsapp, 'https://wa.me/' + wa], ['Viber', d.viber, 'viber://chat?number=%2B' + vb]]) {
+    for (const [label, v, href] of [['Phone', d.phone, 'tel:+' + tel], ['Office', d.phone2, 'tel:+' + tel2], ['WhatsApp', d.whatsapp, 'https://wa.me/' + wa], ['Viber', d.viber, 'viber://chat?number=%2B' + vb]]) {
       const n = phoneDigits(v); if (!n) continue;
       if (same[n]) same[n].label += ', ' + label; else lines.push(same[n] = { label, v, href });
     }
     if (d.email) lines.push({ label: 'Email', v: d.email, href: 'mailto:' + d.email });
+    if (d.email2) lines.push({ label: 'Email 2', v: d.email2, href: 'mailto:' + d.email2 });
     if (webUrl(d.website)) lines.push({ label: 'Website', v: String(d.website).replace(/^https?:\/\//, '').replace(/\/$/, ''), href: webUrl(d.website) });
     if (d.address) lines.push({ label: 'Address', v: d.address, href: webUrl(d.map) || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(d.address) });
-    const sub = [d.role, d.company].filter(Boolean).join(', ');
+    const sub = [d.role, d.dept, d.company].filter(Boolean).join(', ');
     const footer = `<footer class="foot"><b class="fname">${esc(d.name)}</b>${sub ? `<p>${esc(sub)}</p>` : ''}${lines.length ? `<dl>${lines.map(l => `<div><dt>${l.label}</dt><dd><a href="${esc(l.href)}"${/^https?:/.test(l.href) ? ' target="_blank" rel="noopener"' : ''}>${esc(l.v)}</a></dd></div>`).join('')}</dl>` : ''}${d.qr ? `<div class="qr"><img src="${esc(d.qr)}" alt="QR code for this profile" width="190" height="190"><p>Scan to open this profile</p></div>` : ''}</footer>`;
-    return `<div class="np"><main class="card"><header class="hero">${t.art}${d.logo ? `<img class="logo" src="${esc(d.logo)}" alt="${esc(d.company || 'Logo')}">` : ''}${d.photo ? `<img class="face" src="${esc(d.photo)}" alt="${esc(d.name)}">` : `<div class="face" aria-hidden="true">${esc(initials)}</div>`}<div class="who"><h1>${esc(d.name)}</h1>${d.role || d.company ? `<p class="role">${esc([d.role, d.company].filter(Boolean).join(', '))}</p>` : ''}${d.tagline ? `<p class="tag">${esc(d.tagline)}</p>` : ''}</div></header>
+    const c = color(theme, d.color);
+    return `<div class="np" style="--a:${c[1]};--on:${c[2]}"><main class="card"><header class="hero">${d.cover ? `<img class="art cover" src="${esc(d.cover)}" alt="">` : t.art}${d.logo ? `<img class="logo" src="${esc(d.logo)}" alt="${esc(d.company || 'Logo')}">` : ''}${d.photo ? `<img class="face" src="${esc(d.photo)}" alt="${esc(d.name)}">` : `<div class="face" aria-hidden="true">${esc(initials)}</div>`}<div class="who"><h1>${esc(d.name)}${d.cred ? `<small>, ${esc(d.cred)}</small>` : ''}</h1>${sub ? `<p class="role">${esc(sub)}</p>` : ''}${d.tagline ? `<p class="tag">${esc(d.tagline)}</p>` : ''}${d.badge ? `<span class="badge">${esc(d.badge)}</span>` : ''}</div></header>
 <div class="acts"><a class="main" href="contact.vcf">Save contact</a><button class="side" type="button" data-share>Share</button></div>
-${d.about ? `<p class="about">${esc(d.about)}</p>` : ''}${social ? `<section class="sec"><h2>Social media</h2><div class="social">${social}</div></section>` : ''}<nav class="rows" aria-label="Contact">${rows}</nav>${videos ? `<section class="sec"><h2>Videos</h2>${videos}</section>` : ''}${reels ? `<section class="sec"><h2>Reels</h2><div class="reels" tabindex="0" aria-label="Reels">${reels}</div></section>` : ''}${sections}<div class="gap"></div>${footer}</main></div>`;
+${d.about ? `<p class="about">${esc(d.about)}</p>` : ''}${social ? `<section class="sec"><h2>Social media</h2><div class="social">${social}</div></section>` : ''}<nav class="rows" aria-label="Contact">${rows}</nav>${videos ? `<section class="sec"><h2>Videos</h2>${videos}</section>` : ''}${reels ? `<section class="sec"><h2>Reels</h2><div class="reels" tabindex="0" aria-label="Reels">${reels}</div></section>` : ''}${(d.gallery || []).length ? `<section class="sec"><h2>Photos</h2><div class="photos">${d.gallery.map((g, i) => `<a href="${esc(g)}" target="_blank" rel="noopener"><img src="${esc(g)}" alt="Photo ${i + 1}" loading="lazy"></a>`).join('')}</div></section>` : ''}${sections}<div class="gap"></div>${footer}</main></div>`;
   }
 
   const css = theme => BASE + (THEMES[theme] || THEMES.himal).css;
@@ -180,7 +208,7 @@ ${d.about ? `<p class="about">${esc(d.about)}</p>` : ''}${social ? `<section cla
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-<meta name="theme-color" content="${t.bar}">
+<meta name="theme-color" content="${theme === 'mandala' ? color(theme, d.color)[1] : t.bar}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:type" content="profile">
@@ -221,9 +249,9 @@ document.querySelectorAll('[data-yt]').forEach(a => a.onclick = e => {
   function vcard(o, url) {
     const v = s => String(s || '').replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/([,;])/g, '\\$1');
     const name = named(o).name, words = name.trim().split(/\s+/), last = words.length > 1 ? words.pop() : '';
-    const tel = phoneDigits(o.phone), web = webUrl(o.website);
+    const tel = phoneDigits(o.phone), tel2 = phoneDigits(o.phone2), web = webUrl(o.website);
     return ['BEGIN:VCARD', 'VERSION:3.0', `N:${v(last)};${v(words.join(' '))};;;`, `FN:${v(name)}`,
-      o.company && `ORG:${v(o.company)}`, o.role && `TITLE:${v(o.role)}`, tel && `TEL;TYPE=CELL:+${tel}`, o.email && `EMAIL:${v(o.email)}`,
+      (o.company || o.dept) && `ORG:${v(o.company)}${o.dept ? ';' + v(o.dept) : ''}`, o.role && `TITLE:${v(o.role)}`, tel && `TEL;TYPE=CELL:+${tel}`, tel2 && `TEL;TYPE=WORK:+${tel2}`, o.email && `EMAIL:${v(o.email)}`, o.email2 && `EMAIL;TYPE=WORK:${v(o.email2)}`,
       o.address && `ADR;TYPE=WORK:;;${v(o.address)};;;;`, web && `URL:${web}`, `URL:${url}`, 'END:VCARD'].filter(Boolean).join('\r\n') + '\r\n';
   }
   function list(orders, base) {
@@ -231,5 +259,5 @@ document.querySelectorAll('[data-yt]').forEach(a => a.onclick = e => {
     return '# Profiles\n\n| Name | Theme | Link | QR |\n|---|---|---|---|\n' + [...orders].sort((a, b) => a.slug < b.slug ? -1 : 1)
       .map(p => `| ${cell(named(p).name)} | ${p.theme || 'own page'} | ${base}${p.slug}/ | [PNG](../${p.slug}/qr.png), [SVG](../${p.slug}/qr.svg) |`).join('\n') + '\n';
   }
-  return { named, vcard, list, THEMES, SOCIAL, esc, body, css, page, fontUrl, phoneDigits, webUrl, socialUrl, ytId, icon };
+  return { COLORS, CHIPS, named, vcard, list, THEMES, SOCIAL, esc, body, css, page, fontUrl, phoneDigits, webUrl, socialUrl, ytId, icon };
 });
