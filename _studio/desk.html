@@ -37,7 +37,17 @@ button.go{background:var(--red);color:var(--onred)}button:disabled{opacity:.5;cu
 .item{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:8px 10px;align-items:end;margin-bottom:12px}.item.one{grid-template-columns:minmax(0,1fr) auto}.item .file,.item .file2{grid-column:1/3}
 .block{background:var(--panel);border-radius:10px;padding:14px;margin-bottom:12px}.block>.bar{margin-bottom:12px;align-items:end;flex-wrap:nowrap}.block>.bar label{flex:1}.block button{background:var(--bg)}
 button.x{padding:0;width:42px;font-size:20px}
-#connect{margin-top:18px;max-width:1180px}#tokenrow{background:var(--panel);border-radius:10px;padding:16px;max-width:620px}#tokenrow a{color:inherit}#tokenrow button{margin-top:10px}#ghmsg{font-weight:600;margin:8px 0 0}#ghmsg:empty{display:none}
+.top{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.locked>.band{display:none}
+#signin{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+#signin .art{background:#c91d11;display:grid;place-items:center;overflow:hidden}#signin .art svg{width:min(88%,520px);height:auto}
+#signin .side{display:grid;align-content:center;justify-items:center;padding:28px max(5vw,16px,env(safe-area-inset-right,0px)) 28px max(5vw,16px,env(safe-area-inset-left,0px))}
+#signin form{width:100%;max-width:360px;display:grid;gap:14px}#signin h1{font-size:32px}#signin p{margin:0}#signin .go{min-height:48px;font-size:17px;width:100%}
+#signin ol{margin:0;padding-left:20px;font-size:15px;color:var(--mute)}#signin a{color:var(--ink)}
+.pw{position:relative}.pw input{padding-right:70px;min-height:48px}.pw button{position:absolute;right:4px;bottom:4px;min-height:40px;padding:0 12px;background:none;font-size:14px}
+.link{background:none;padding:0;justify-self:start;text-decoration:underline;text-underline-offset:3px;font-size:15px}
+#ghmsg{font-weight:600;color:var(--red)}#ghmsg:empty{display:none}
+@media(max-width:760px){#signin{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}#signin .art{height:32vh;min-height:190px}#signin .art svg{width:auto;height:88%;max-width:92%}#signin .side{align-content:start}}
 #msg{font-weight:600;margin:12px 0 0;min-height:1.5em}
 .order{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:18px;align-items:center;border-top:1px solid var(--line);padding-block:16px}
 .order canvas{width:120px;height:120px;background:#fff;border-radius:6px}.order .wait{width:120px;height:120px;border:2px dashed var(--line);border-radius:6px;display:grid;place-items:center;text-align:center;font-size:14px;color:var(--mute)}
@@ -45,15 +55,20 @@ button.x{padding:0;width:42px;font-size:20px}
 @media(max-width:860px){.desk{grid-template-columns:minmax(0,1fr)}.view{position:static}}
 @media(max-width:560px){.item{grid-template-columns:minmax(0,1fr) auto}.item label{grid-column:1}.item .file,.item .file2{grid-column:1}.item .x,.item:has(.pair)>.x{grid-column:2;grid-row:1}.pair,.opts{grid-template-columns:minmax(0,1fr)}.pair,.item:has(.pair)>button:not(.x){grid-column:1}fieldset{grid-template-columns:minmax(0,1fr)}.order{grid-template-columns:120px minmax(0,1fr)}.order .bar{grid-column:1/-1}}
 </style>
-<div class="band">
-<h1>नयाँ कार्ड अर्डर</h1>
-<form id="connect" hidden>
-<div id="tokenrow"><label>GitHub token<input id="token" type="password" autocomplete="current-password" spellcheck="false"></label>
-<p class="hint"><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Create a token on GitHub</a>: choose "Only select repositories", pick nfc-profiles, then set Contents to "Read and write". The token is kept only until you close this tab.</p>
-<button class="go">Connect GitHub</button></div>
-<div id="connected" class="bar" hidden><span>GitHub is connected.</span><button type="button" id="forget">Disconnect</button></div>
+<section id="signin" hidden aria-labelledby="sititle">
+<div class="art" aria-hidden="true"><svg viewBox="0 0 520 420"><g transform="rotate(-10 260 210)"><rect x="82" y="98" width="370" height="234" rx="24" fill="#8f130a"/><rect x="66" y="78" width="370" height="234" rx="24" fill="#15181d"/><path d="M66 250h370v38a24 24 0 0 1-24 24H90a24 24 0 0 1-24-24z" fill="#23272d"/><g fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"><path d="M108 128q16 20 0 40M130 114q28 34 0 68M152 100q40 48 0 96"/></g><rect x="100" y="222" width="150" height="14" rx="7" fill="#fff"/><rect x="100" y="270" width="96" height="10" rx="5" fill="#d5dbe0"/><g transform="translate(330 104)"><rect width="78" height="78" rx="9" fill="#fff"/><path fill="#15181d" d="M9 9h22v22H9zM47 9h22v22H47zM9 47h22v22H9zM15 15v10h10V15zM53 15v10h10V15zM15 53v10h10V53zM40 40h8v8h-8zM56 44h13v8H56zM42 56h10v13H42zM60 60h9v9h-9z" fill-rule="evenodd"/></g></g></svg></div>
+<div class="side"><form id="siform">
+<h1 id="sititle">Sign in</h1><p class="hint" id="sihint"></p>
+<input type="text" name="username" autocomplete="username" value="nfc-order-desk" hidden>
+<div id="tokenbox" hidden><label>GitHub token<input id="token" type="password" autocomplete="off" spellcheck="false" autocapitalize="none"></label></div>
+<div class="pw"><label id="pwlabel">Password<input id="password" type="password" autocomplete="current-password" maxlength="200"></label><button type="button" id="showpw" aria-controls="password">Show</button></div>
 <p id="ghmsg" role="alert"></p>
-</form>
+<button class="go" id="sibtn">Sign in</button>
+<button type="button" class="link" id="siswap"></button>
+<ol id="tokenhelp" hidden><li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Create a token on GitHub</a></li><li>Choose "Only select repositories" and pick nfc-profiles</li><li>Set Contents to "Read and write"</li></ol>
+</form></div></section>
+<div class="band">
+<div class="top"><h1>नयाँ कार्ड अर्डर</h1><button type="button" id="signout" hidden>Sign out</button></div>
 <div class="desk">
 <form id="form" novalidate>
 <p class="hint" style="margin-bottom:16px">कुनै पनि कुरा अनिवार्य छैन। जति डिटेल छ, त्यतिले नै पेज बन्छ।</p>
@@ -467,7 +482,7 @@ async function refresh() {
 }
 $('form').addEventListener('submit', async e => {
   e.preventDefault(); if (busy || !(GH || db)) return;
-  if (GH && !GH.on) { say('Connect GitHub at the top first.'); return $('token').focus(); }
+  if (GH && !GH.on) return location.reload();
   const o = read();
   if (!hasAny(o)) { say('Add at least one detail or file.'); return $('name').focus(); }
   if (GH && !orders) return say('Orders are still loading. Try again in a moment.');
@@ -539,16 +554,39 @@ const off = t => { $('list').replaceChildren(el('p', t)); };
 const timer = setTimeout(() => { if (!orders) off('Orders did not load. Reopen the page.'); }, 10000);
 (async () => {
   if (GH) {
-    clearTimeout(timer); assets = {}; $('save').textContent = 'Deploy page'; $('connect').hidden = false;
+    clearTimeout(timer); assets = {}; $('save').textContent = 'Deploy page';
     saver = {save: async f => { const a = el('a'); a.href = URL.createObjectURL(f.data); a.download = f.filename; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1e4); }};
-    const show = async () => {
-      $('save').disabled = !GH.on; $('tokenrow').hidden = GH.on; $('connected').hidden = !GH.on;
-      if (!GH.on) return off('Connect GitHub to see your orders here.');
-      try { await refresh(); $('ghmsg').textContent = ''; }
-      catch (e) { if ([401,403,404].includes(e.status)) { GH.forget(); show(); } else off('Orders did not load. Check your internet and reopen the page.'); $('ghmsg').textContent = ghError(e); }
+    let first = !GH.known;
+    const screen = () => {
+      $('sititle').textContent = first ? 'Set up this device' : 'Sign in';
+      $('sihint').textContent = first ? 'यो device मा एकपटक मात्र गर्नुपर्छ। त्यसपछि password ले मात्र sign in हुन्छ।' : 'NFC order desk चलाउन password हाल्नुहोस्।';
+      $('tokenbox').hidden = $('tokenhelp').hidden = !first; $('sibtn').textContent = first ? 'Save and sign in' : 'Sign in';
+      $('pwlabel').firstChild.data = first ? 'Create a password (10 or more characters)' : 'Password'; $('password').autocomplete = first ? 'new-password' : 'current-password';
+      $('siswap').hidden = first && !GH.known; $('siswap').textContent = first ? 'Back to sign in' : 'Forgot password or new token';
     };
-    $('connect').onsubmit = e => { e.preventDefault(); if (!$('token').value.trim()) return; GH.connect($('token').value); $('token').value = ''; show(); };
-    $('forget').onclick = () => { GH.forget(); show(); };
+    const lock = message => { $('signin').hidden = false; document.body.classList.add('locked'); $('ghmsg').textContent = message || ''; $('password').value = $('token').value = ''; screen(); (first ? $('token') : $('password')).focus(); };
+    const show = async () => {
+      if (!GH.on) return lock();
+      $('signin').hidden = true; document.body.classList.remove('locked'); $('signout').hidden = $('save').disabled = false; preview();
+      try { await refresh(); }
+      catch (e) { if ([401,403,404].includes(e.status)) { GH.forget(); first = true; lock(ghError(e) + ' Add a new token.'); } else off('Orders did not load. Check your internet and reopen the page.'); }
+    };
+    $('siform').onsubmit = async e => {
+      e.preventDefault(); const pw = $('password').value, t = $('token').value.trim(), fail = (m, f) => { $('ghmsg').textContent = m; $(f).focus(); };
+      if (first && !t) return fail('Paste your GitHub token.', 'token');
+      if (!pw) return fail(first ? 'Create a password.' : 'Enter your password.', 'password');
+      if (first && pw.length < 10) return fail('Use at least 10 characters.', 'password');
+      $('sibtn').disabled = true; $('ghmsg').textContent = ''; $('sibtn').textContent = first ? 'Checking...' : 'Signing in...';
+      try {
+        if (first) { const kept = await GH.setup(t, pw); first = !kept; }
+        else if (!await GH.signIn(pw)) throw {message:'Wrong password. Try again.'};
+        $('password').value = $('token').value = ''; await show();
+      } catch (err) { $('password').select(); fail(ghError(err), first ? 'token' : 'password'); }
+      $('sibtn').disabled = false; screen();
+    };
+    $('siswap').onclick = () => { first = !first; $('password').value = ''; $('ghmsg').textContent = ''; screen(); (first ? $('token') : $('password')).focus(); };
+    $('showpw').onclick = () => { const p = $('password'), on = p.type === 'password'; p.type = on ? 'text' : 'password'; $('showpw').textContent = on ? 'Hide' : 'Show'; };
+    $('signout').onclick = () => { GH.forget(); location.reload(); };
     return show();
   }
   if (!window.claude?.use) return;

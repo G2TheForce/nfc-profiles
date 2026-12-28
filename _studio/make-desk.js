@@ -17,7 +17,7 @@ fs.writeFileSync(path.join(out, 'index.html'), `<!DOCTYPE html>
 <style>[hidden]{display:none!important}</style>
 ${html.slice(0, cut)}
 </head>
-<body>${html.slice(cut)}</body>
+<body class="locked">${html.slice(cut)}</body>
 </html>
 `);
 for (const f of ['themes.js', 'gh.js']) fs.copyFileSync(at(f), path.join(out, f));

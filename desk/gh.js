@@ -1,5 +1,6 @@
 /* GitHub side of the order desk: reads orders from the repo and commits finished profiles to it.
-   The token is kept in sessionStorage only: customer pages share this origin and could read localStorage. */
+   Customer pages share this origin and could read localStorage, so the token is stored there only
+   encrypted with the desk password (PBKDF2 + AES-GCM). The open token lives in sessionStorage, per tab. */
 window.DeskGitHub = (() => {
   const REPO = 'G2TheForce/nfc-profiles', API = window.DESK_API || 'https://api.github.com', KEY = 'nfc-desk-token';
   let token = '';
@@ -39,7 +40,25 @@ window.DeskGitHub = (() => {
       catch (e) { if (turn || ![409, 422].includes(e.status)) throw e; } // someone pushed meanwhile: rebuild on top once
     }
   }
-  return { load, commit, get on() { return !!token; },
-    connect(t) { token = t.trim(); try { sessionStorage.setItem(KEY, token); } catch {} },
-    forget() { token = ''; try { sessionStorage.removeItem(KEY); } catch {} } };
+  const VAULT = 'nfc-desk-vault', ROUNDS = 600000;
+  const enc = u => btoa(String.fromCharCode(...new Uint8Array(u))), dec = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  const keyFrom = async (password, salt, rounds) => crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: rounds },
+    await crypto.subtle.importKey('raw', new TextEncoder().encode(password.normalize('NFKC')), 'PBKDF2', false, ['deriveKey']), { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+  const vault = () => { try { return JSON.parse(localStorage.getItem(VAULT)); } catch { return null; } };
+  const open = t => { token = t.trim(); try { sessionStorage.setItem(KEY, token); } catch {} };
+  const forget = () => { token = ''; try { sessionStorage.removeItem(KEY); } catch {} };
+  // First use on a device: checks that the token can read and write, then locks it with the password.
+  async function setup(t, password) {
+    open(t);
+    try { await head(); await api('git/blobs', { method: 'POST', body: { content: 'access check', encoding: 'utf-8' } }); } catch (e) { forget(); throw e; }
+    const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+    const data = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await keyFrom(password, salt, ROUNDS), new TextEncoder().encode(token));
+    try { localStorage.setItem(VAULT, JSON.stringify({ salt: enc(salt), iv: enc(iv), data: enc(data), rounds: ROUNDS })); return true; } catch { return false; }
+  }
+  // Resolves false for a wrong password.
+  async function signIn(password) {
+    const v = vault(); if (!v) return false;
+    try { open(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: dec(v.iv) }, await keyFrom(password, dec(v.salt), v.rounds), dec(v.data)))); return true; } catch { return false; }
+  }
+  return { setup, signIn, forget, get known() { return !!vault(); }, load, commit, get on() { return !!token; } };
 })();
