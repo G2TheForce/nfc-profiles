@@ -62,11 +62,5 @@
   ],
   "photo": "photo.jpg",
   "logo": "logo.png",
-  "cover": "cover.jpg",
-  "files": [
-    {
-      "label": "PAAA",
-      "file": "paaa.pdf"
-    }
-  ]
+  "cover": "cover.jpg"
 }
