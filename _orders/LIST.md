@@ -7,3 +7,4 @@
 | Er.Suraj Shrestha | himal | https://g2theforce.github.io/nfc-profiles/er-suraj-shrestha/ | [PNG](../er-suraj-shrestha/qr.png), [SVG](../er-suraj-shrestha/qr.svg) |
 | jitu magar | himal | https://g2theforce.github.io/nfc-profiles/jitu-magar/ | [PNG](../jitu-magar/qr.png), [SVG](../jitu-magar/qr.svg) |
 | jitu magar | neon | https://g2theforce.github.io/nfc-profiles/jitu-magar-2/ | [PNG](../jitu-magar-2/qr.png), [SVG](../jitu-magar-2/qr.svg) |
+| Suraj Shrestha | himal | https://g2theforce.github.io/nfc-profiles/suraj-shrestha/ | [PNG](../suraj-shrestha/qr.png), [SVG](../suraj-shrestha/qr.svg) |
