@@ -2,6 +2,7 @@
 
 | Name | Theme | Link | QR |
 |---|---|---|---|
+| Bidur Thapa Khapangi | neon | https://g2theforce.github.io/nfc-profiles/bidur-thapa-khapangi/ | [PNG](../bidur-thapa-khapangi/qr.png), [SVG](../bidur-thapa-khapangi/qr.svg) |
 | Bipin Kumar Shah | himal | https://g2theforce.github.io/nfc-profiles/bipin-kumar-shah/ | [PNG](../bipin-kumar-shah/qr.png), [SVG](../bipin-kumar-shah/qr.svg) |
 | Aarati Sharma | himal | https://g2theforce.github.io/nfc-profiles/demo-card/ | [PNG](../demo-card/qr.png), [SVG](../demo-card/qr.svg) |
 | Er.Abilash Shrestha | neon | https://g2theforce.github.io/nfc-profiles/er-abilash-shrestha/ | [PNG](../er-abilash-shrestha/qr.png), [SVG](../er-abilash-shrestha/qr.svg) |

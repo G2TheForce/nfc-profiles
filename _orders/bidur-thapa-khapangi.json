@@ -1,0 +1,123 @@
+{
+  "slug": "bidur-thapa-khapangi",
+  "name": "Bidur Thapa Khapangi",
+  "role": "Content Creator & Guitarist",
+  "tagline": "Create • Share • Inspire",
+  "about": "I play guitar and make music videos from Kathmandu. Trained at Nepal Music Center, and I post new work on YouTube, Facebook and Instagram.",
+  "phone": "+977 9808435713",
+  "whatsapp": "+977 9808435713",
+  "viber": "+977 9808435713",
+  "address": "Kathmandu, Nepal",
+  "social": {
+    "youtube": "https://www.youtube.com/@Bidur1994",
+    "facebook": "https://www.facebook.com/bidur.thapa.khapangi",
+    "instagram": "https://www.instagram.com/bidurmagar1994/"
+  },
+  "videos": [
+    {
+      "url": "https://www.youtube.com/watch?v=1Qj7bP1oD1A",
+      "title": "Tirkha Lagyo Nirmaya (Tihar special dance)"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=AJD349MYtkg",
+      "title": "Hymn For The Weekend (cover)"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=OG2vhLeYg9k",
+      "title": "Kalo Kesma (cover)"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=arMi2o5ZyKg",
+      "title": "Still Loving You (cover)"
+    }
+  ],
+  "reels": [
+    {
+      "url": "https://www.instagram.com/reel/DZNVmkwMfbY/",
+      "title": "",
+      "cover": "reel-1.jpg"
+    },
+    {
+      "url": "https://www.instagram.com/reel/DdohO4nM6yk/",
+      "title": "",
+      "cover": "reel-2.jpg"
+    },
+    {
+      "url": "https://www.instagram.com/reel/DZVMCGbseRs/",
+      "title": "",
+      "cover": "reel-3.jpg"
+    },
+    {
+      "url": "https://www.instagram.com/reel/DcdlZRXMh1H/",
+      "title": "",
+      "cover": "reel-4.jpg"
+    },
+    {
+      "url": "https://www.facebook.com/reel/1354623103149249",
+      "title": "",
+      "cover": "reel-5.jpg"
+    },
+    {
+      "url": "https://www.facebook.com/reel/1843261413651956",
+      "title": "",
+      "cover": "reel-6.jpg"
+    },
+    {
+      "url": "https://www.facebook.com/reel/1111550595015765",
+      "title": "",
+      "cover": "reel-7.jpg"
+    },
+    {
+      "url": "https://www.facebook.com/reel/1846890679773530",
+      "title": "",
+      "cover": "reel-8.jpg"
+    }
+  ],
+  "sections": [
+    {
+      "id": "content",
+      "kind": "interests",
+      "title": "Content",
+      "items": [
+        {
+          "a": "Vlogs"
+        },
+        {
+          "a": "Live"
+        },
+        {
+          "a": "Travel"
+        },
+        {
+          "a": "Adventure"
+        },
+        {
+          "a": "Lifestyle"
+        }
+      ]
+    }
+  ],
+  "layout": [
+    {
+      "k": "about"
+    },
+    {
+      "k": "contact"
+    },
+    {
+      "k": "social"
+    },
+    {
+      "k": "content"
+    },
+    {
+      "k": "videos"
+    },
+    {
+      "k": "reels"
+    }
+  ],
+  "photo": "photo.jpg",
+  "color": "Amber",
+  "theme": "neon"
+}
